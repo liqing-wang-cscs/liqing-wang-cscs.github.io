@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>线性代数乐园 - 探索与迷雾</title>
+    <style>
+        body {
+            margin: 0; padding: 0;
+            background-color: #1a252f;
+            overflow: hidden;
+            font-family: 'Microsoft YaHei', sans-serif;
+            user-select: none;
+        }
+
+        #game-container {
+            display: flex;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        /* 左侧地图区域 */
+        #map-section {
+            flex: 2; 
+            position: relative;
+            background-color: #0d131a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            border-right: 4px solid #34495e;
+        }
+
+        #canvas-wrapper {
+            position: relative;
+            aspect-ratio: 4 / 3; 
+            max-width: 100%;
+            max-height: 100%;
+            width: 100%; 
+            box-shadow: 0 0 30px rgba(0,0,0,0.9);
+            overflow: hidden;
+            border-radius: 4px;
+            border: 2px solid #555;
+        }
+        
+        #bg-layer {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('guangfulin.jpg'); 
+            background-size: contain; 
+            background-repeat: no-repeat;
+            background-position: center;
+            background-color: #f0ecd8; 
+            filter: sepia(0.4) contrast(0.9);
+            z-index: 1;
+        }
+
+        #fog-canvas {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            cursor: crosshair;
+            z-index: 2;
+            mix-blend-mode: multiply;
+        }
+
+        #landmarks-layer {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .landmark {
+            position: absolute;
+            width: 20px; height: 20px;
+            background-color: #e74c3c;
+            border: 3px solid #fff;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 15px rgba(231, 76, 60, 0.8);
+            transition: all 0.3s ease;
+        }
+        .landmark.unlocked {
+            background-color: #2ecc71;
+            box-shadow: 0 0 20px #2ecc71;
+        }
+        .landmark-label {
+            position: absolute;
+            top: 25px; left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            font-size: 13px; font-weight: bold;
+            text-shadow: 1px 1px 3px #000, -1px -1px 3px #000;
+            white-space: nowrap;
+        }
+
+        /* 右侧面板区域 */
+        #sidebar-section {
+            flex: 1; 
+            background-color: #2c3e50;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+            z-index: 10;
+            min-width: 350px;
+        }
+
+        #header-info {
+            padding: 20px;
+            background-color: #1a252f;
+            border-bottom: 2px solid #34495e;
+        }
+        #header-info h1 { margin: 0 0 15px 0; font-size: 22px; color: #f1c40f; letter-spacing: 1px;}
+        .info-item { margin: 8px 0; font-size: 14px; color: #bdc3c7; line-height: 1.5; }
+        .info-item span { color: #ecf0f1; font-weight: bold; }
+
+        #npc-panel {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        #npc-idle {
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            height: 100%; color: #7f8c8d; text-align: center;
+            position: absolute; top:0; left:0; width:100%; height:100%;
+        }
+        #npc-idle h2 { color: #95a5a6; margin-bottom: 10px; font-weight: normal; }
+
+        #dialog-content {
+            display: none; flex-direction: column; animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #dlg-title { color: #f1c40f; margin: 0 0 10px 0; font-size: 20px; border-bottom: 1px solid #34495e; padding-bottom: 10px;}
+        
+        .progress-text {
+            font-size: 14px; color: #3498db; margin-bottom: 15px; font-weight: bold;
+        }
+
+        .npc-desc { color: #1abc9c; font-style: italic; margin-bottom: 20px; padding: 15px; background: rgba(26, 188, 156, 0.1); border-left: 4px solid #1abc9c; border-radius: 4px; line-height: 1.6; font-size: 14px;}
+        .question { font-size: 16px; margin-bottom: 20px; font-weight: bold; line-height: 1.5; }
+        
+        .option-btn {
+            display: block; width: 100%; padding: 12px 15px; margin-bottom: 12px;
+            background: #34495e; color: white; border: 1px solid #7f8c8d; border-radius: 6px;
+            text-align: left; font-size: 15px; cursor: pointer; transition: all 0.2s; line-height: 1.4;
+        }
+        .option-btn:hover:not(:disabled) { background: #4a6076; border-color: #3498db; }
+        .option-btn:disabled { cursor: not-allowed; opacity: 0.8; }
+        
+        #feedback { margin-top: 10px; font-weight: bold; display: none; padding: 15px; border-radius: 6px; line-height: 1.5;}
+        .feedback-correct { color: #2ecc71; background: rgba(46, 204, 113, 0.1); border: 1px solid #2ecc71;}
+        .feedback-wrong { color: #e74c3c; background: rgba(231, 76, 60, 0.1); border: 1px solid #e74c3c;}
+
+        .close-btn {
+            margin-top: 20px; padding: 12px 20px; background: #f1c40f; color: #000;
+            border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 16px;
+            display: none; transition: background 0.2s;
+        }
+        .close-btn:hover { background: #e67e22; }
+
+        /* 底部固定进度条 */
+        #global-progress {
+            padding: 15px 20px;
+            background-color: #1a252f;
+            border-top: 2px solid #34495e;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        #progress-count { color: #2ecc71; font-size: 20px;}
+        #reset-btn {
+            background: #c0392b; color: white; border: none; padding: 8px 12px; border-radius: 4px;
+            cursor: pointer; font-size: 12px; transition: background 0.2s;
+        }
+        #reset-btn:hover { background: #e74c3c; }
+    </style>
+</head>
+<body>
+
+<div id="game-container">
+    <!-- 左侧：地图 -->
+    <div id="map-section">
+        <div id="canvas-wrapper">
+            <div id="bg-layer"></div>
+            <canvas id="fog-canvas"></canvas>
+            <div id="landmarks-layer"></div>
+        </div>
+    </div>
+    
+    <!-- 右侧：面板 -->
+    <div id="sidebar-section">
+        <div id="header-info">
+            <h1>广富林 - 矩阵探险</h1>
+            <div class="info-item"><span>操作：</span>在左侧地图拖动拨开迷雾，寻找知识点。</div>
+            <div class="info-item"><span>目标：</span>连续答对每个景点的 3 道题，获取大片视野。</div>
+        </div>
+
+        <div id="npc-panel">
+            <div id="npc-idle">
+                <h2>🧙‍♂️ 等待探索...</h2>
+                <p>点击地图上发现的红点，<br>开始答题闯关。</p>
+            </div>
+
+            <div id="dialog-content">
+                <h2 id="dlg-title">景点名称</h2>
+                <div class="progress-text" id="dialog-progress">当前进度: 1 / 3</div>
+                <div id="dlg-desc" class="npc-desc">NPC介绍...</div>
+                <div id="dlg-question" class="question">题目...</div>
+                <div id="options-container"></div>
+                <div id="feedback"></div>
+                <button class="close-btn" id="leave-btn">全部答对，获得视野！</button>
+            </div>
+        </div>
+
+        <!-- 底部全局计数器 -->
+        <div id="global-progress">
+            <div>已解锁景点: <span id="progress-count">0 / 7</span></div>
+            <button id="reset-btn" onclick="resetGame()">重置游戏</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const canvas = document.getElementById('fog-canvas');
+    const ctx = canvas.getContext('2d');
+    const landmarksLayer = document.getElementById('landmarks-layer');
+    
+    const MAP_WIDTH = 1200;
+    const MAP_HEIGHT = 800;
+    canvas.width = MAP_WIDTH;
+    canvas.height = MAP_HEIGHT;
+
+    const brushRadius = 100; 
+    let isDrawing = false;
+    let lastX = 0, lastY = 0;
+
+    // --- 数据区：根据第七章内容改写的 7 个景点 ---
+    const landmarks = [
+        { 
+            id: 'l1', x: 300, y: 650, title: '1. 矩阵概念', 
+            desc: '矩阵不只是数字表格，它可以表示坐标旋转、二次曲线，甚至物资调运。',
+            questions: [
+                { 
+                    q: '在 Python 中，如果要将点 (1,0) 逆时针旋转 90 度，构造的旋转矩阵大约是怎样的？',
+                    options: ['A. [[1, 0], [0, 1]]', 'B. [[0, -1], [1, 0]]', 'C. [[0, 1], [1, 0]]'],
+                    answer: 1, hint: 'cos(90°)=0, sin(90°)=1，代入公式即可。'
+                },
+                { 
+                    q: '二次曲线方程对应的对称矩阵，其行列式代表二次曲线的不变量。如果矩阵是 3x3 的，在 numpy 中用什么计算行列式？',
+                    options: ['A. np.linalg.det()', 'B. np.linalg.inv()', 'C. np.dot()'],
+                    answer: 0, hint: 'det 是 determinant 的缩写。'
+                },
+                { 
+                    q: '在物资调运矩阵中，行代表产地，列代表销地。要计算每个产地的总运出量，应该对矩阵执行什么操作？',
+                    options: ['A. 按行求和', 'B. 按列求和', 'C. 求转置'],
+                    answer: 0, hint: '每一行代表一个产地的所有去向。'
+                }
+            ]
+        },
+        { 
+            id: 'l2', x: 500, y: 300, title: '2. 矩阵运算', 
+            desc: '矩阵的加法要求同型，乘法要求前列等于后行，且乘法不满足交换律。',
+            questions: [
+                { 
+                    q: '矩阵 A (2x3) 和 矩阵 B (3x2) 相乘，结果矩阵 C 的尺寸是多少？',
+                    options: ['A. 2x2', 'B. 3x3', 'C. 不能相乘'],
+                    answer: 0, hint: '取第一个矩阵的行数，第二个矩阵的列数。'
+                },
+                { 
+                    q: '在 Python 的 numpy 中，计算矩阵乘法最简洁的运算符是什么？',
+                    options: ['A. *', 'B. @', 'C. +'],
+                    answer: 1, hint: '@ 在 Python 3.5 以后被专门用于矩阵乘法。'
+                },
+                { 
+                    q: '关于矩阵转置的性质，以下哪个是正确的？',
+                    options: ['A. (AB)^T = A^T B^T', 'B. (AB)^T = B^T A^T', 'C. (AB)^T = AB'],
+                    answer: 1, hint: '转置后，乘积的顺序要反过来。'
+                }
+            ]
+        },
+        { 
+            id: 'l3', x: 800, y: 200, title: '3. 行列式与秩', 
+            desc: '矩阵乘积的行列式等于行列式的乘积；乘积的秩不超过因子的秩。',
+            questions: [
+                { 
+                    q: '如果两个矩阵 A 和 B 都是方阵，那么 |AB| 等于什么？',
+                    options: ['A. |A| + |B|', 'B. |A| * |B|', 'C. |A| - |B|'],
+                    answer: 1, hint: '这是定理 1 的核心公式。'
+                },
+                { 
+                    q: '如果 B 是一个退化矩阵（行列式为 0），那么 AB 和 BA 的行列式会怎样？',
+                    options: ['A. 一定不为 0', 'B. 一定为 0', 'C. 有可能不为 0'],
+                    answer: 1, hint: '0 乘任何数还是 0。'
+                },
+                { 
+                    q: '关于矩阵的秩，公式 rank(AB) 与 rank(A) 和 rank(B) 的关系是什么？',
+                    options: ['A. rank(AB) = rank(A) + rank(B)', 'B. rank(AB) >= min(rank(A), rank(B))', 'C. rank(AB) <= min(rank(A), rank(B))'],
+                    answer: 2, hint: '乘积的秩不会超过任何一个因子的秩。'
+                }
+            ]
+        },
+        { 
+            id: 'l4', x: 950, y: 450, title: '4. 逆矩阵', 
+            desc: '方阵可逆的充要条件是行列式不为 0。逆矩阵满足 AA^-1 = E。',
+            questions: [
+                { 
+                    q: '在 numpy 中，判断一个矩阵是否可逆并求解，通常会用到什么函数？',
+                    options: ['A. np.linalg.inv()', 'B. np.transpose()', 'C. np.dot()'],
+                    answer: 0, hint: 'inv 是 inverse 的缩写。'
+                },
+                { 
+                    q: '对于伴随矩阵 A*，它与原矩阵 A 满足什么关系？',
+                    options: ['A. A * A* = |A|E', 'B. A * A* = A', 'C. A * A* = E'],
+                    answer: 0, hint: 'A 乘以它的伴随矩阵，等于其行列式乘以单位阵。'
+                },
+                { 
+                    q: '如果 A 和 B 都可逆，(AB)^-1 等于什么？',
+                    options: ['A. A^-1 * B^-1', 'B. B^-1 * A^-1', 'C. (A*B)^-1'],
+                    answer: 1, hint: '就像脱衣服，先穿的后脱，顺序要反过来。'
+                }
+            ]
+        },
+        { 
+            id: 'l5', x: 750, y: 600, title: '5. 矩阵分块', 
+            desc: '把大矩阵看作小矩阵组成的，分块乘法要求分法匹配，对准对角矩阵求逆就是分别求逆。',
+            questions: [
+                { 
+                    q: '在 numpy 中，把分块矩阵重新拼接成一个完整的大矩阵，用哪个函数最方便？',
+                    options: ['A. np.hstack()', 'B. np.vstack()', 'C. np.block()'],
+                    answer: 2, hint: 'block 可以接受嵌套的二维列表。'
+                },
+                { 
+                    q: '对于形如 [[A, O], [C, B]] 的下三角分块矩阵，其逆矩阵的左下角块是什么？',
+                    options: ['A. -B^-1 * C * A^-1', 'B. -A^-1 * C * B^-1', 'C. C^-1'],
+                    answer: 0, hint: '注意夹在中间的 C 左右的逆矩阵分别是 B 和 A 的。'
+                },
+                { 
+                    q: '准对角矩阵 [[A, O], [O, B]] 的逆矩阵等于什么？',
+                    options: ['A. [[A^-1, O], [O, B^-1]]', 'B. [[B^-1, O], [O, A^-1]]', 'C. 整体求逆比较特殊'],
+                    answer: 0, hint: '对角线上各自的块求逆即可。'
+                }
+            ]
+        },
+        { 
+            id: 'l6', x: 500, y: 650, title: '6. 初等矩阵', 
+            desc: '初等变换等价于左乘或右乘初等矩阵。初等矩阵的逆还是初等矩阵。',
+            questions: [
+                { 
+                    q: '对矩阵 A 进行“交换第 1 行和第 2 行”的初等行变换，相当于在 A 的哪边乘上初等矩阵？',
+                    options: ['A. 左边', 'B. 右边', 'C. 不需要乘'],
+                    answer: 0, hint: '左乘初等矩阵对应行变换。'
+                },
+                { 
+                    q: '交换两行的初等矩阵 P(i,j)，它的逆矩阵是什么？',
+                    options: ['A. P(i,j) 的负数', 'B. 它本身 P(i,j)', 'C. 单位矩阵 E'],
+                    answer: 1, hint: '交换两次就变回原样了。'
+                },
+                { 
+                    q: '用增广矩阵 (A | E) 求逆矩阵时，经过初等行变换，最终变成什么形式？',
+                    options: ['A. (E | A^-1)', 'B. (A^-1 | E)', 'C. (A | A^-1)'],
+                    answer: 0, hint: '左边的 A 变成了 E，右边的 E 自然就变成了 A 的逆。'
+                }
+            ]
+        },
+        { 
+            id: 'l7', x: 300, y: 400, title: '7. 分块初等变换', 
+            desc: '将分块矩阵和初等变换结合。分块初等矩阵左乘相当于块行变换。',
+            questions: [
+                { 
+                    q: '分块初等矩阵 [[E, O], [P, E]] 左乘分块矩阵 [[A, B], [C, D]] 后，左下角会变成什么？',
+                    options: ['A. C + PA', 'B. C - PA', 'C. P + CA'],
+                    answer: 0, hint: '相当于把第一行左乘 P 加到第二行。'
+                },
+                { 
+                    q: '形如 [[A, B], [C, D]] 的矩阵求逆时，如果 D 可逆，会用到舒尔补。舒尔补的公式是什么？',
+                    options: ['A. A - BD^-1C', 'B. D - CA^-1B', 'C. A + BC'],
+                    answer: 0, hint: 'A 减去 B 乘 D 的逆乘 C。'
+                },
+                { 
+                    q: '通过左乘初等矩阵，可以把一个矩阵化为上三角矩阵。这在本质上等价于什么计算方法？',
+                    options: ['A. 随机模拟', 'B. 高斯消元法', 'C. 矩阵加法'],
+                    answer: 1, hint: '消元的过程本质上就是不断地做行变换。'
+                }
+            ]
+        }
+    ];
+
+    let unlockedCount = 0;
+    let currentLandmark = null;
+    let currentQuestionIndex = 0;
+    let isLocked = false; // 防止玩家在答题时乱点其他地标
+
+    function initFog() {
+        ctx.clearRect(0, 0, MAP_WIDTH, MAP_HEIGHT);
+        ctx.fillStyle = 'rgba(10, 15, 25, 0.92)'; 
+        ctx.fillRect(0, 0, MAP_WIDTH, MAP_HEIGHT);
+        for(let i=0; i<MAP_WIDTH; i+=20) {
+            for(let j=0; j<MAP_HEIGHT; j+=20) {
+                if(Math.random() > 0.7) {
+                    ctx.fillStyle = 'rgba(0,0,0,0.1)';
+                    ctx.fillRect(i, j, 20, 20);
+                }
+            }
+        }
+    }
+    initFog();
+
+    function eraseFog(x, y, radius = brushRadius) {
+        ctx.globalCompositeOperation = 'destination-out';
+        const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
+        gradient.addColorStop(0, 'rgba(0, 0, 0, 1)');
+        gradient.addColorStop(0.6, 'rgba(0, 0, 0, 0.8)');
+        gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.fillStyle = gradient;
+        ctx.fill();
+        ctx.globalCompositeOperation = 'source-over';
+    }
+
+    function eraseFogSmooth(x, y) {
+        if (lastX !== 0 && lastY !== 0) {
+            const dist = Math.hypot(x - lastX, y - lastY);
+            if (dist > brushRadius / 2) {
+                const midX = (x + lastX) / 2;
+                const midY = (y + lastY) / 2;
+                eraseFog(midX, midY);
+            }
+        }
+        eraseFog(x, y);
+        lastX = x; lastY = y;
+    }
+
+    function getMousePos(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+            x: (e.clientX - rect.left) / rect.width * canvas.width,
+            y: (e.clientY - rect.top) / rect.height * canvas.height
+        };
+    }
+
+    canvas.addEventListener('mousedown', (e) => {
+        if (isLocked) return;
+        isDrawing = true;
+        lastX = 0; lastY = 0;
+        const pos = getMousePos(e);
+        eraseFogSmooth(pos.x, pos.y);
+    });
+
+    canvas.addEventListener('mousemove', (e) => {
+        if (!isDrawing || isLocked) return;
+        const pos = getMousePos(e);
+        eraseFogSmooth(pos.x, pos.y);
+    });
+
+    window.addEventListener('mouseup', () => {
+        isDrawing = false;
+        lastX = 0; lastY = 0;
+    });
+
+    // --- 交互与答题逻辑 ---
+    const npcIdle = document.getElementById('npc-idle');
+    const dialogContent = document.getElementById('dialog-content');
+    const dlgTitle = document.getElementById('dlg-title');
+    const dialogProgress = document.getElementById('dialog-progress');
+    const dlgDesc = document.getElementById('dlg-desc');
+    const dlgQuestion = document.getElementById('dlg-question');
+    const optionsContainer = document.getElementById('options-container');
+    const feedbackDiv = document.getElementById('feedback');
+    const leaveBtn = document.getElementById('leave-btn');
+    const progressCountText = document.getElementById('progress-count');
+
+    canvas.addEventListener('click', (e) => {
+        if (isLocked) return;
+
+        const pos = getMousePos(e);
+        for (let landmark of landmarks) {
+            const dist = Math.hypot(pos.x - landmark.x, pos.y - landmark.y);
+            // 如果点击了地标
+            if (dist < 50) {
+                // 检查是否已经通关过了
+                const dom = document.getElementById(`lm-${landmark.id}`);
+                if(dom.classList.contains('unlocked')) {
+                    // 如果已经解锁，直接擦除一下迷雾，不弹题
+                    eraseFog(landmark.x, landmark.y);
+                    return;
+                }
+
+                eraseFog(landmark.x, landmark.y); 
+                startLandmark(landmark);
+                break;
+            }
+        }
+    });
+
+    function startLandmark(landmark) {
+        currentLandmark = landmark;
+        currentQuestionIndex = 0;
+        isLocked = true; // 锁定地图操作
+        
+        npcIdle.style.display = 'none';
+        dialogContent.style.display = 'flex';
+        dlgTitle.innerText = landmark.title;
+        dlgDesc.innerText = `NPC：“${landmark.desc}”`;
+        
+        showNextQuestion();
+    }
+
+    function showNextQuestion() {
+        if (currentQuestionIndex >= currentLandmark.questions.length) {
+            // 如果题目全部答完
+            finishLandmark();
+            return;
+        }
+
+        const qData = currentLandmark.questions[currentQuestionIndex];
+        dialogProgress.innerText = `当前进度: ${currentQuestionIndex + 1} / ${currentLandmark.questions.length}`;
+        dlgQuestion.innerText = qData.q;
+        
+        feedbackDiv.style.display = 'none';
+        leaveBtn.style.display = 'none';
+        optionsContainer.innerHTML = '';
+
+        qData.options.forEach((optText, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerText = optText;
+            btn.onclick = () => checkAnswer(index, btn, qData);
+            optionsContainer.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(selectedIndex, btnElement, qData) {
+        if (selectedIndex === qData.answer) {
+            // 答对了
+            btnElement.style.background = '#2ecc71';
+            btnElement.style.borderColor = '#2ecc71';
+            feedbackDiv.innerHTML = '✅ 回答正确！';
+            feedbackDiv.className = 'feedback-correct';
+            feedbackDiv.style.display = 'block';
+            
+            document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+
+            // 停 1 秒后自动进入下一题
+            setTimeout(() => {
+                currentQuestionIndex++;
+                showNextQuestion();
+            }, 800);
+
+        } else {
+            // 答错了
+            btnElement.style.background = '#e74c3c';
+            btnElement.style.borderColor = '#e74c3c';
+            feedbackDiv.innerHTML = `❌ 不对哦。提示：${qData.hint}`;
+            feedbackDiv.className = 'feedback-wrong';
+            feedbackDiv.style.display = 'block';
+            
+            btnElement.style.transform = 'translateX(5px)';
+            setTimeout(() => btnElement.style.transform = 'translateX(0)', 150);
+        }
+    }
+
+    function finishLandmark() {
+        dialogProgress.innerText = `🎉 景点解锁成功！`;
+        dlgQuestion.innerText = "你已经完全掌握了该小节的知识点，地图上的迷雾被驱散了！";
+        optionsContainer.innerHTML = '';
+        feedbackDiv.style.display = 'none';
+        
+        leaveBtn.innerText = "返回地图";
+        leaveBtn.style.display = 'inline-block';
+
+        // 核心奖励：炸开迷雾
+        rewardReveal(currentLandmark.x, currentLandmark.y);
+
+        // 地标变绿
+        const dom = document.getElementById(`lm-${currentLandmark.id}`);
+        if(dom && !dom.classList.contains('unlocked')) {
+            dom.classList.add('unlocked');
+            unlockedCount++;
+            progressCountText.innerText = `${unlockedCount} / 7`;
+        }
+    }
+
+    function rewardReveal(cx, cy) {
+        const radius = 200;
+        eraseFog(cx, cy, radius);
+        for(let i=0; i<10; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const dist = Math.random() * radius;
+            const x = cx + Math.cos(angle) * dist;
+            const y = cy + Math.sin(angle) * dist;
+            eraseFog(x, y, radius * 0.6);
+        }
+    }
+
+    leaveBtn.onclick = () => {
+        dialogContent.style.display = 'none';
+        npcIdle.style.display = 'flex';
+        currentLandmark = null;
+        isLocked = false; // 解锁地图
+    };
+
+    function renderLandmarks() {
+        landmarksLayer.innerHTML = ''; 
+        landmarks.forEach(landmark => {
+            const dot = document.createElement('div');
+            dot.className = 'landmark';
+            dot.id = `lm-${landmark.id}`;
+            dot.style.left = (landmark.x / MAP_WIDTH) * 100 + '%';
+            dot.style.top = (landmark.y / MAP_HEIGHT) * 100 + '%';
+            
+            const label = document.createElement('div');
+            label.className = 'landmark-label';
+            label.innerText = landmark.title;
+            dot.appendChild(label);
+
+            landmarksLayer.appendChild(dot);
+        });
+    }
+    renderLandmarks();
+
+    // 重置游戏
+    function resetGame() {
+        if(!confirm("确定要重置所有进度吗？")) return;
+        unlockedCount = 0;
+        progressCountText.innerText = `0 / 7`;
+        isLocked = false;
+        currentLandmark = null;
+        dialogContent.style.display = 'none';
+        npcIdle.style.display = 'flex';
+        
+        // 恢复所有地标状态
+        document.querySelectorAll('.landmark').forEach(dom => {
+            dom.classList.remove('unlocked');
+        });
+
+        // 重置迷雾
+        initFog();
+    }
+
+    document.addEventListener('dragstart', e => e.preventDefault());
+</script>
+</body>
+</html>
