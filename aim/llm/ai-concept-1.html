@@ -1,0 +1,613 @@
+<!-- 人工智能基础概念选择题一 -->
+<div class="practice-container">
+    <h1 class="practice-title">人工智能基础概念选择题一</h1>
+    <p class="practice-instructions">多项选择题：每题有1-4个正确选项，请选出所有正确项。</p>
+
+    <div id="questions-container-2">
+        <!-- 问题将通过JavaScript动态生成 -->
+    </div>
+</div>
+
+<style>
+    .practice-container {
+        font-family: Arial, sans-serif;
+        padding: 0;
+        margin: 0;
+    }
+
+    .practice-container .practice-title {
+        text-align: center;
+        color: blue;
+        font-size: 1.5rem;
+        margin-top: 0;
+        margin-bottom: 0.5rem;
+    }
+
+    .practice-container .practice-instructions {
+        text-align: center;
+        margin-bottom: 30px;
+        font-style: italic;
+        color: #555;
+    }
+
+    .practice-container .question-container {
+        margin-bottom: 30px;
+        padding: 20px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        background: #fff;
+    }
+
+    .practice-container .options {
+        margin-top: 10px;
+    }
+
+    .practice-container .option {
+        display: block;
+        margin: 8px 0;
+        padding: 10px;
+        background-color: #f9f9f9;
+        border: 1px solid #ccc;
+        border-radius: 3px;
+        cursor: pointer;
+    }
+
+    .practice-container .option:hover {
+        background-color: #eef7ff;
+    }
+
+    .practice-container .option.selected {
+        background-color: #e3f2fd;
+        border-color: #2196F3;
+    }
+
+    .practice-container .option.correct {
+        background-color: #e8f5e8 !important;
+        border-color: #4CAF50 !important;
+    }
+
+    .practice-container .option.incorrect {
+        background-color: #fdeeee !important;
+        border-color: #f44336 !important;
+    }
+
+    .practice-container .explanation {
+        margin-top: 10px;
+        padding: 10px;
+        background-color: #f0f8e0;
+        border-left: 4px solid #4CAF50;
+        display: none;
+    }
+
+    .practice-container .submit-btn {
+        margin-top: 12px;
+        padding: 8px 18px;
+        font-size: 0.95rem;
+        color: #fff;
+        background-color: #2196F3;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .practice-container .submit-btn:hover {
+        background-color: #1976D2;
+    }
+
+    .practice-container .submit-btn:disabled {
+        background-color: #9e9e9e;
+        cursor: not-allowed;
+    }
+
+    .practice-container .result-tip {
+        margin-top: 10px;
+        font-weight: bold;
+    }
+
+    .practice-container .result-tip.correct {
+        color: #2e7d32;
+    }
+
+    .practice-container .result-tip.incorrect {
+        color: #c62828;
+    }
+
+    .practice-container h3 {
+        font-size: 1rem;
+        line-height: 1.6;
+        margin-bottom: 0.5rem;
+    }
+</style>
+
+<script>
+    MathJax = {
+        tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']]
+        },
+        svg: { fontCache: 'global' }
+    };
+</script>
+<script id="MathJax-script-2" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+
+<script>
+    (function() {
+        const questions = [
+        {
+            id: 1,
+            topic: "机器学习",
+            question: "关于“机器学习”，下列说法正确的是（ ）。",
+            options: {
+            A: "机器学习是让计算机从数据中学习规律",
+            B: "机器学习模型在训练集和测试集上的表现是一样的",
+            C: "监督学习和无监督学习是机器学习的常见类型",
+            D: "机器学习的目标之一是使模型具有泛化能力"
+            },
+            answer: "ACD",
+            explanation: "A正确：机器学习的核心就是从数据中自动学习规律，而不是靠人手工写死规则。<br> B错误：模型在训练集上通常表现更好，测试集上未必一样，二者表现不同正是过拟合等问题的来源。<br> C正确：监督学习、无监督学习（以及强化学习）是机器学习的常见类型。<br> D正确：泛化能力指模型对未见数据的适应能力，是机器学习的重要目标。"
+        },
+        {
+            id: 2,
+            topic: "监督学习",
+            question: "下列任务中，通常属于监督学习的是（ ）。",
+            options: {
+            A: "根据房屋面积、位置等特征预测房价",
+            B: "将无标签的客户数据分成若干簇",
+            C: "根据邮件内容判断是否为垃圾邮件",
+            D: "让智能体通过试错学习玩游戏的策略"
+            },
+            answer: "AC",
+            explanation: "A正确：房价预测有输入特征和对应的房价标签，属于监督学习中的回归任务。<br> B错误：无标签数据分簇是聚类，属于无监督学习。<br> C正确：垃圾邮件判断有“是/否”标签，属于监督学习中的分类任务。<br> D错误：通过试错和奖励学习策略是强化学习，不是监督学习。"
+        },
+        {
+            id: 3,
+            topic: "无监督学习",
+            question: "关于无监督学习，下列说法正确的是（ ）。",
+            options: {
+            A: "训练数据通常没有人工标注的标签",
+            B: "聚类和降维是无监督学习的典型任务",
+            C: "无监督学习一定需要奖励信号",
+            D: "无监督学习可以用于发现数据中的潜在结构"
+            },
+            answer: "ABD",
+            explanation: "A正确：无监督学习不使用人工标注标签，直接从无标签数据中学习。<br> B正确：聚类和降维是无监督学习最典型的两类任务。<br> C错误：奖励信号是强化学习的概念，无监督学习不需要奖励信号。<br> D正确：无监督学习常用于发现数据的潜在结构，如簇结构和低维表示。"
+        },
+        {
+            id: 4,
+            topic: "强化学习",
+            question: "关于强化学习，下列说法正确的是（ ）。",
+            options: {
+            A: "智能体通过与环境交互、根据奖励信号调整行为",
+            B: "强化学习通常需要大量带标签的样本",
+            C: "探索与利用的权衡是强化学习的重要问题",
+            D: "马尔可夫决策过程是强化学习的常见数学框架"
+            },
+            answer: "ACD",
+            explanation: "A正确：强化学习的核心就是智能体与环境交互，依据奖励信号调整策略。<br> B错误：强化学习依赖奖励信号而非带标签样本，不需要大量人工标注。<br> C正确：探索（尝试新动作）与利用（选当前最优动作）的权衡是强化学习的关键问题。<br> D正确：马尔可夫决策过程（MDP）是强化学习最常用的数学框架。"
+        },
+        {
+            id: 5,
+            topic: "神经网络",
+            question: "关于神经网络，下列说法正确的是（ ）。",
+            options: {
+            A: "神经网络由多层神经元组成，层之间通过权重连接",
+            B: "激活函数为神经网络引入非线性能力",
+            C: "反向传播是训练神经网络常用的梯度计算方法",
+            D: "神经网络层数越多，模型一定越不容易过拟合"
+            },
+            answer: "ABC",
+            explanation: "A正确：神经网络由多层神经元构成，层与层之间通过带权重的连接相连。<br> B正确：激活函数引入非线性，使网络能拟合复杂的非线性关系。<br> C正确：反向传播是计算梯度的常用方法，配合梯度下降训练网络。<br> D错误：层数越多模型容量越大，反而更容易过拟合，并非一定更不容易过拟合。"
+        },
+        {
+            id: 6,
+            topic: "深度学习",
+            question: "关于深度学习，下列说法正确的是（ ）。",
+            options: {
+            A: "深度学习通常指使用多层神经网络进行表示学习",
+            B: "深度学习完全不需要数据",
+            C: "CNN和Transformer是深度学习中的模型结构",
+            D: "深度学习模型的训练通常依赖梯度优化方法"
+            },
+            answer: "ACD",
+            explanation: "A正确：深度学习通常指用多层神经网络自动学习数据的层次化表示。<br> B错误：深度学习高度依赖数据，数据是训练模型的基础，并非不需要数据。<br> C正确：CNN和Transformer都是深度学习中广泛使用的模型结构。<br> D正确：深度学习模型训练通常依赖梯度下降等梯度优化方法。"
+        },
+        {
+            id: 7,
+            topic: "过拟合",
+            question: "关于过拟合，下列说法正确的是（ ）。",
+            options: {
+            A: "过拟合指模型在训练集表现好但在新数据表现差",
+            B: "增加训练数据通常有助于缓解过拟合",
+            C: "正则化是缓解过拟合的常见手段",
+            D: "过拟合说明模型容量一定太小"
+            },
+            answer: "ABC",
+            explanation: "A正确：过拟合的典型表现就是训练集表现好、新数据（测试集）表现差。<br> B正确：增加训练数据通常能让模型学到更普遍的规律，从而缓解过拟合。<br> C正确：正则化通过约束模型复杂度来抑制过拟合，是常见手段。<br> D错误：过拟合通常说明模型容量相对数据过大，而不是容量太小。"
+        },
+        {
+            id: 8,
+            topic: "泛化",
+            question: "关于泛化，下列说法正确的是（ ）。",
+            options: {
+            A: "泛化能力指模型对未见数据的适应能力",
+            B: "测试集常用于评估模型的泛化性能",
+            C: "训练误差越低，泛化误差一定越低",
+            D: "交叉验证可用于更稳健地估计泛化性能"
+            },
+            answer: "ABD",
+            explanation: "A正确：泛化能力就是模型对训练时未见过的数据的适应能力。<br> B正确：测试集不参与训练，常用于评估模型泛化性能。<br> C错误：训练误差低不等于泛化误差低，过拟合时训练误差很低但泛化误差反而高。<br> D正确：交叉验证通过多次划分数据评估模型，能更稳健地估计泛化性能。"
+        },
+        {
+            id: 9,
+            topic: "损失函数",
+            question: "关于损失函数，下列说法正确的是（ ）。",
+            options: {
+            A: "损失函数衡量模型预测与目标之间的差异",
+            B: "训练模型通常通过最小化损失函数来更新参数",
+            C: "交叉熵和均方误差都是常见的损失函数",
+            D: "损失函数的值越小，模型在测试集上的准确率越高"
+            },
+            answer: "ABC",
+            explanation: "A正确：损失函数用于衡量模型预测值与真实目标之间的差异。<br> B正确：训练通常通过最小化损失函数来更新模型参数。<br> C正确：交叉熵常用于分类，均方误差常用于回归，都是常见损失函数。<br> D错误：损失值小只说明在对应数据上拟合好，测试集准确率不一定更高，可能过拟合。"
+        },
+        {
+            id: 10,
+            topic: "梯度下降",
+            question: "关于梯度下降，下列说法正确的是（ ）。",
+            options: {
+            A: "梯度下降沿负梯度方向更新参数以减小损失",
+            B: "学习率决定每次参数更新的步长",
+            C: "随机梯度下降每次只使用一个或一小批样本",
+            D: "梯度下降保证任何损失函数都能找到全局最优解"
+            },
+            answer: "ABC",
+            explanation: "A正确：梯度下降沿负梯度方向更新参数，使损失下降。<br> B正确：学习率控制每次参数更新的步长大小。<br> C正确：随机梯度下降每次用一个或一小批样本估计梯度。<br> D错误：梯度下降只保证收敛到局部最优或驻点，非凸损失函数不保证找到全局最优。"
+        },
+        {
+            id: 11,
+            topic: "卷积神经网络",
+            question: "关于卷积神经网络（CNN），下列说法正确的是（ ）。",
+            options: {
+            A: "卷积层通过局部感受野和权重共享提取特征",
+            B: "池化层常用于降低特征图的空间尺寸",
+            C: "CNN最初在图像识别任务中取得显著成功",
+            D: "CNN只能处理图像，不能处理其他类型数据"
+            },
+            answer: "ABC",
+            explanation: "A正确：卷积层利用局部感受野和权重共享提取局部特征，减少参数量。<br> B正确：池化层通过下采样降低特征图空间尺寸，减少计算量。<br> C正确：CNN最初在图像识别任务（如ImageNet）上取得显著成功。<br> D错误：CNN也可处理文本、音频、时序等数据，并非只能处理图像。"
+        },
+        {
+            id: 12,
+            topic: "Transformer",
+            question: "关于Transformer，下列说法正确的是（ ）。",
+            options: {
+            A: "自注意力机制是Transformer的核心组件之一",
+            B: "Transformer可以并行处理序列中的多个位置",
+            C: "大语言模型通常以Transformer结构为基础",
+            D: "Transformer完全依赖循环结构建模序列"
+            },
+            answer: "ABC",
+            explanation: "A正确：自注意力机制是Transformer的核心组件，用于建模序列内元素间的关系。<br> B正确：Transformer不依赖循环，可并行处理序列中多个位置。<br> C正确：当前大语言模型通常以Transformer结构为基础。<br> D错误：Transformer恰恰不依赖循环结构，而是用自注意力建模序列。"
+        },
+        {
+            id: 13,
+            topic: "大语言模型",
+            question: "关于大语言模型，下列说法正确的是（ ）。",
+            options: {
+            A: "大语言模型通常在海量文本上训练，参数量较大",
+            B: "大语言模型可以用于文本生成、问答等任务",
+            C: "大语言模型的幻觉是指生成内容看似合理但不真实",
+            D: "大语言模型的理解和推理能力与人类完全等同"
+            },
+            answer: "ABC",
+            explanation: "A正确：大语言模型通常在海量文本上训练，参数量较大。<br> B正确：大语言模型可用于文本生成、问答、摘要等多种任务。<br> C正确：幻觉指模型生成看似合理但不符合事实的内容。<br> D错误：大语言模型的理解和推理能力与人类并不完全等同，仍存在明显局限。"
+        },
+        {
+            id: 14,
+            topic: "智能体",
+            question: "关于人工智能中的“智能体”（Agent），下列说法正确的是（ ）。",
+            options: {
+            A: "智能体是以目标为导向、能够自主采取行动的系统",
+            B: "智能体可以调用外部工具来完成任务",
+            C: "智能体通常具备感知、推理和行动等环节",
+            D: "智能体与只回答单个问题的聊天机器人完全一样"
+            },
+            answer: "ABC",
+            explanation: "A正确：智能体以目标为导向，能自主采取行动。<br> B正确：智能体可调用外部工具（如搜索、计算器）完成任务。<br> C正确：智能体通常包含感知、推理和行动等环节。<br> D错误：智能体与只回答单个问题的聊天机器人不同，前者更强调自主性和目标导向。"
+        },
+        {
+            id: 15,
+            topic: "多智能体系统",
+            question: "关于多智能体系统，下列说法正确的是（ ）。",
+            options: {
+            A: "多智能体系统由多个相互交互的智能体组成",
+            B: "智能体之间可以协作、竞争或协商",
+            C: "多智能体系统不需要考虑通信问题",
+            D: "多智能体系统可用于模拟社会、交通等复杂系统"
+            },
+            answer: "ABD",
+            explanation: "A正确：多智能体系统由多个相互交互的智能体组成。<br> B正确：智能体之间可以协作、竞争或协商。<br> C错误：多智能体系统必须考虑通信问题，通信直接影响协作效果。<br> D正确：多智能体系统可用于模拟社会、交通等复杂系统。"
+        },
+        {
+            id: 16,
+            topic: "提示工程",
+            question: "关于提示工程，下列说法正确的是（ ）。",
+            options: {
+            A: "提示工程指设计输入提示以引导模型产生期望输出",
+            B: "清晰的指令和示例通常有助于改善模型输出",
+            C: "提示工程需要重新训练模型参数",
+            D: "思维链提示是一种常见的提示策略"
+            },
+            answer: "ABD",
+            explanation: "A正确：提示工程就是设计输入提示，引导模型产生期望输出。<br> B正确：清晰指令和示例通常能改善模型输出质量。<br> C错误：提示工程只改输入提示，不需要重新训练模型参数。<br> D正确：思维链提示让模型分步推理，是常见提示策略。"
+        },
+        {
+            id: 17,
+            topic: "检索增强生成",
+            question: "关于检索增强生成（RAG），下列说法正确的是（ ）。",
+            options: {
+            A: "RAG在生成回答前先检索外部知识",
+            B: "RAG可以缓解大语言模型知识过时或缺乏的问题",
+            C: "RAG必须从头训练一个大语言模型",
+            D: "检索到的文档质量会影响RAG的最终效果"
+            },
+            answer: "ABD",
+            explanation: "A正确：RAG在生成回答前先检索外部知识，再结合检索结果生成。<br> B正确：RAG可引入外部最新知识，缓解模型知识过时或缺乏的问题。<br> C错误：RAG不需要从头训练大模型，通常复用已有模型加检索模块。<br> D正确：检索文档质量直接影响生成效果，质量差会拖累最终回答。"
+        },
+        {
+            id: 18,
+            topic: "概率分布",
+            question: "关于概率分布，下列说法正确的是（ ）。",
+            options: {
+            A: "概率分布描述随机变量取值的可能性规律",
+            B: "正态分布和高斯分布是同一种分布",
+            C: "离散型随机变量和连续型随机变量都有概率分布",
+            D: "期望是概率分布的一个数字特征"
+            },
+            answer: "ABCD",
+            explanation: "A正确：概率分布描述随机变量取各值的可能性规律。<br> B正确：正态分布和高斯分布是同一种分布的不同叫法。<br> C正确：离散型和连续型随机变量都有各自的概率分布。<br> D正确：期望是概率分布的重要数字特征，反映平均取值。"
+        },
+        {
+            id: 19,
+            topic: "贝叶斯定理",
+            question: "关于贝叶斯定理，下列说法正确的是（ ）。",
+            options: {
+            A: "贝叶斯定理描述条件概率之间的关系",
+            B: "贝叶斯定理可用于根据新证据更新先验信念",
+            C: "贝叶斯定理要求所有事件相互独立",
+            D: "朴素贝叶斯分类器基于贝叶斯定理和条件独立假设"
+            },
+            answer: "ABD",
+            explanation: "A正确：贝叶斯定理描述条件概率之间的关系。<br> B正确：贝叶斯定理可根据新证据把先验更新为后验。<br> C错误：贝叶斯定理不要求所有事件相互独立。<br> D正确：朴素贝叶斯分类器基于贝叶斯定理并假设特征条件独立。"
+        },
+        {
+            id: 20,
+            topic: "最大似然估计",
+            question: "关于最大似然估计（MLE），下列说法正确的是（ ）。",
+            options: {
+            A: "最大似然估计寻找使观测数据出现概率最大的参数",
+            B: "最大似然估计常用于估计概率模型的参数",
+            C: "最大似然估计在分类问题中等价于最小化交叉熵",
+            D: "最大似然估计一定得到无偏估计"
+            },
+            answer: "ABC",
+            explanation: "A正确：MLE寻找使观测数据出现概率最大的参数值。<br> B正确：MLE常用于估计概率模型的参数。<br> C正确：在分类问题中，MLE等价于最小化交叉熵损失。<br> D错误：MLE不一定得到无偏估计，某些情况下是有偏的。"
+        },
+        {
+            id: 21,
+            topic: "信息熵",
+            question: "关于信息熵，下列说法正确的是（ ）。",
+            options: {
+            A: "信息熵衡量随机变量或分布的不确定性",
+            B: "交叉熵和KL散度都与信息熵有关",
+            C: "均匀分布的信息熵通常高于确定性分布",
+            D: "信息熵可以为负值"
+            },
+            answer: "ABC",
+            explanation: "A正确：信息熵衡量随机变量或分布的不确定性。<br> B正确：交叉熵和KL散度都由信息熵引申而来，与熵密切相关。<br> C正确：均匀分布不确定性最大，其信息熵通常高于确定性分布。<br> D错误：离散信息熵非负，不会为负值。"
+        },
+        {
+            id: 22,
+            topic: "数据集",
+            question: "关于数据集，下列说法正确的是（ ）。",
+            options: {
+            A: "数据集通常划分为训练集、验证集和测试集",
+            B: "数据泄漏指测试信息不应在训练阶段被模型使用",
+            C: "数据清洗是构建高质量数据集的重要步骤",
+            D: "数据集越大，模型性能一定越好"
+            },
+            answer: "ABC",
+            explanation: "A正确：数据集通常划分为训练集、验证集和测试集。<br> B正确：数据泄漏指测试信息在训练阶段被模型使用，导致评估偏乐观。<br> C正确：数据清洗能去除噪声和错误，是构建高质量数据集的重要步骤。<br> D错误：数据集越大不一定性能越好，还取决于数据质量和模型等因素。"
+        },
+        {
+            id: 23,
+            topic: "评价指标",
+            question: "关于机器学习评价指标，下列说法正确的是（ ）。",
+            options: {
+            A: "准确率、精确率、召回率和F1值常用于分类任务",
+            B: "均方误差常用于回归任务",
+            C: "混淆矩阵可以展示分类结果的具体分布",
+            D: "评价指标越复杂，模型一定越好"
+            },
+            answer: "ABC",
+            explanation: "A正确：准确率、精确率、召回率和F1值常用于分类任务评价。<br> B正确：均方误差常用于回归任务。<br> C正确：混淆矩阵可展示分类结果的具体分布。<br> D错误：评价指标复杂与否与模型好坏无必然关系，模型好坏要看任务适配和实际表现。"
+        },
+        {
+            id: 24,
+            topic: "可解释性",
+            question: "关于可解释性，下列说法正确的是（ ）。",
+            options: {
+            A: "可解释性关注人类能否理解模型的决策依据",
+            B: "可解释AI旨在提高模型决策的透明度",
+            C: "所有深度学习模型都天然完全可解释",
+            D: "可解释性在医疗、金融等高风险领域尤为重要"
+            },
+            answer: "ABD",
+            explanation: "A正确：可解释性关注人类能否理解模型的决策依据。<br> B正确：可解释AI旨在提高模型决策的透明度。<br> C错误：深度学习模型通常是黑箱，并非天然完全可解释。<br> D正确：医疗、金融等高风险领域对可解释性要求更高。"
+        },
+        {
+            id: 25,
+            topic: "对齐问题",
+            question: "关于人工智能中的“对齐问题”，下列说法正确的是（ ）。",
+            options: {
+            A: "对齐问题关注AI的目标与人类价值观是否一致",
+            B: "对齐方法要使大语言模型避免生成有害内容",
+            C: "人类反馈强化学习是模型对齐的常见方法之一",
+            D: "对齐问题只涉及技术，不涉及伦理和社会因素"
+            },
+            answer: "ABC",
+            explanation: "A正确：对齐问题关注AI的目标是否与人类价值观一致。<br> B正确：对齐方法要使大语言模型避免生成有害内容。<br> C正确：人类反馈强化学习（RLHF）是模型对齐的常见方法之一。<br> D错误：对齐问题不仅涉及技术，还涉及伦理和社会因素。"
+        }
+        ];
+
+        function convertOptionsToArray(optionsObj) {
+            return [optionsObj.A, optionsObj.B, optionsObj.C, optionsObj.D];
+        }
+
+        // 将 "ACD" 转成 Set
+        function answerToSet(answerStr) {
+            return new Set(answerStr.toUpperCase().replace(/[^A-D]/g, '').split(''));
+        }
+
+        function setsEqual(a, b) {
+            if (a.size !== b.size) return false;
+            for (const x of a) {
+                if (!b.has(x)) return false;
+            }
+            return true;
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questions-container-2');
+            if (!container) return;
+            if (container.dataset.rendered === 'true') return;
+            container.dataset.rendered = 'true';
+
+            questions.forEach((q, index) => {
+                const qDiv = document.createElement('div');
+                qDiv.className = 'question-container';
+
+                const optionsArray = convertOptionsToArray(q.options);
+                let optionsHtml = '';
+
+                optionsArray.forEach((opt, optIndex) => {
+                    optionsHtml += `
+                        <label class="option" id="option2-${index}-${optIndex}">
+                            <input type="checkbox" name="q2-${index}" value="${optIndex}" onclick="toggleOption2(${index}, ${optIndex})">
+                            ${String.fromCharCode(65 + optIndex)}. ${opt}
+                        </label>
+                    `;
+                });
+
+                qDiv.innerHTML = `
+                    <h3>${index + 1}. [${q.topic}] ${q.question}</h3>
+                    <div class="options">
+                        ${optionsHtml}
+                    </div>
+                    <button type="button" class="submit-btn" id="submit2-${index}" onclick="submitQuestion2(${index})">提交本题</button>
+                    <div class="result-tip" id="result-tip2-${index}"></div>
+                    <div id="explanation2-${index}" class="explanation"></div>
+                `;
+
+                container.appendChild(qDiv);
+            });
+
+            setTimeout(() => {
+                if (typeof MathJax !== 'undefined') {
+                    MathJax.typeset();
+                }
+            }, 100);
+        }
+
+        // 切换选项选中样式
+        window.toggleOption2 = function(questionIndex, optIndex) {
+            const label = document.getElementById(`option2-${questionIndex}-${optIndex}`);
+            const checkbox = label.querySelector('input[type="checkbox"]');
+            if (checkbox.checked) {
+                label.classList.add('selected');
+            } else {
+                label.classList.remove('selected');
+            }
+        };
+
+        // 提交并判分
+        window.submitQuestion2 = function(questionIndex) {
+            const question = questions[questionIndex];
+            const correctSet = answerToSet(question.answer);
+            const optionLabels = document.querySelectorAll(`[id^="option2-${questionIndex}-"]`);
+
+            // 收集用户选择
+            const userSet = new Set();
+            optionLabels.forEach((label, idx) => {
+                const checkbox = label.querySelector('input[type="checkbox"]');
+                if (checkbox.checked) {
+                    userSet.add(String.fromCharCode(65 + idx));
+                }
+            });
+
+            if (userSet.size === 0) {
+                const tip = document.getElementById(`result-tip2-${questionIndex}`);
+                tip.textContent = '请至少选择一个选项后再提交。';
+                tip.className = 'result-tip incorrect';
+                return;
+            }
+
+            // 清除旧样式
+            optionLabels.forEach(label => {
+                label.classList.remove('correct', 'incorrect', 'selected');
+            });
+
+            const isCorrect = setsEqual(userSet, correctSet);
+
+            // 逐项标注：正确选项标绿，错误选项若被选中标红
+            optionLabels.forEach((label, idx) => {
+                const letter = String.fromCharCode(65 + idx);
+                const checkbox = label.querySelector('input[type="checkbox"]');
+                if (correctSet.has(letter)) {
+                    label.classList.add('correct');
+                } else if (checkbox.checked) {
+                    label.classList.add('incorrect');
+                }
+                // 提交后锁定本题，避免重复修改
+                checkbox.disabled = true;
+            });
+
+            // 得分提示
+            const tip = document.getElementById(`result-tip2-${questionIndex}`);
+            if (isCorrect) {
+                tip.textContent = '本题完全正确！';
+                tip.className = 'result-tip correct';
+            } else {
+                tip.textContent = `本题有误。正确答案是 ${question.answer}。`;
+                tip.className = 'result-tip incorrect';
+            }
+
+            // 显示解释
+            const explanationDiv = document.getElementById(`explanation2-${questionIndex}`);
+            const answerText = question.answer
+                .toUpperCase()
+                .replace(/[^A-D]/g, '')
+                .split('')
+                .map(letter => `${letter}. ${question.options[letter]}`)
+                .join('；');
+
+            explanationDiv.innerHTML = `<strong>${isCorrect ? '正确！' : '错误。'}</strong> 正确答案是 ${question.answer}：${answerText}<br><br>${question.explanation}`;
+            explanationDiv.style.borderLeftColor = isCorrect ? '#4CAF50' : '#f44336';
+            explanationDiv.style.display = 'block';
+
+            // 禁用提交按钮
+            const btn = document.getElementById(`submit2-${questionIndex}`);
+            if (btn) btn.disabled = true;
+
+            setTimeout(() => {
+                if (typeof MathJax !== 'undefined') {
+                    MathJax.typeset();
+                }
+            }, 50);
+        };
+
+        renderQuestions();
+    })();
+</script>
