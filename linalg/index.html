@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1324">
+  <meta name="description" content="用判断题与选择题练习行列式、线性方程组、矩阵和二次型。">
+  <link rel="icon" href="data:,">
+  <title>高等代数闯关</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      --bg: #0d1324;
+      --panel: #151e33;
+      --panel-deep: #121a2d;
+      --line: #2c3852;
+      --text: #f3f5ff;
+      --muted: #aab7d0;
+      --green: #a5f2bc;
+      --red: #ffb7b9;
+      --accent: #a5f2bc;
+      --radius: 18px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      min-width: 280px;
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background: radial-gradient(ellipse at 50% 0%, #172139 0, transparent 680px), var(--bg);
+      line-height: 1.55;
+    }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { color: inherit; font: inherit; cursor: pointer; }
+    button:disabled { cursor: default; }
+    button:focus-visible, a:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+    a { color: var(--green); text-underline-offset: .22em; }
+    h1, h2, h3, p { margin: 0; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(1140px, calc(100% - 56px)); margin: 0 auto; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+    }
+    .skip {
+      position: fixed; left: 12px; top: 12px; z-index: 5; transform: translateY(-160%);
+      padding: 8px 14px; border-radius: 8px; background: var(--panel); color: var(--text);
+    }
+    .skip:focus { transform: none; }
+    .site-header { border-bottom: 1px solid #28334b; }
+    .header-inner { display: flex; gap: 30px; align-items: center; min-height: 76px; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 11px; padding: 0;
+      font-weight: 750; letter-spacing: .05em; background: none; border: 0; white-space: nowrap;
+    }
+    .brand-mark {
+      width: 36px; height: 36px; border: 1px solid #638c82; border-radius: 10px;
+      background: #223b40; display: grid; grid-template-columns: repeat(2, 5px);
+      grid-template-rows: repeat(2, 5px); gap: 4px; place-content: center;
+    }
+    .brand-mark i { border-radius: 1px; background: var(--green); }
+    .brand-mark i:nth-child(2) { opacity: .52; }
+    .brand-mark i:nth-child(3) { opacity: .68; }
+    .nav { display: flex; gap: 5px; align-items: center; }
+    .nav-btn, .quiet {
+      background: transparent; border: 1px solid transparent; border-radius: 9px;
+      color: var(--muted); padding: 8px 11px; font-size: .91rem;
+    }
+    .nav-btn:hover, .quiet:hover, .nav-btn[aria-current="page"] { background: #202a43; color: var(--text); }
+    .badge {
+      display: inline-grid; place-items: center; margin-left: 4px; min-width: 21px; height: 21px;
+      padding: 0 5px; background: #314057; border-radius: 6px; color: #e4ecff; font-size: .71rem;
+    }
+    .hud {
+      margin-left: auto; display: flex; align-items: center; gap: 8px; white-space: nowrap;
+      font-size: .83rem; color: var(--muted); font-variant-numeric: tabular-nums;
+    }
+    .hud b { color: var(--text); }
+    .hud-star { color: #ffda83; font-size: .96rem; }
+    main { min-height: 58vh; padding-top: 36px; }
+    .hero {
+      position: relative; isolation: isolate; display: grid; grid-template-columns: 1.05fr .95fr;
+      align-items: center; overflow: hidden; min-height: 350px; padding: 42px 48px;
+      border: 1px solid #354363; border-radius: 24px;
+      background: linear-gradient(118deg, #202f4a, #1b2540 52%, #212746);
+    }
+    .hero-copy { position: relative; z-index: 1; }
+    .hero h1 {
+      font-size: clamp(3.1rem, 6.6vw, 5.2rem); font-weight: 800; line-height: 1.06;
+      letter-spacing: -.06em; margin: 0 0 17px;
+    }
+    .hero h1 span { display: block; color: var(--green); }
+    .hero-edition { margin: 0 0 7px; color: #b9c8e1; font-size: .92rem; }
+    .hero-description { color: #d3dded; font-size: 1rem; max-width: 27em; }
+    .actions { margin-top: 24px; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 11px 16px;
+      min-height: 44px; border-radius: 10px; background: #222e48; border: 1px solid #40506f;
+      font-weight: 720; font-size: .92rem; text-decoration: none;
+      transition: background .15s, border-color .15s, transform .15s;
+    }
+    .btn:hover { background: #2d3c5b; border-color: #607599; transform: translateY(-1px); }
+    .btn-primary { background: var(--green); color: #10261c; border-color: var(--green); }
+    .btn-primary:hover { background: #c8ffda; border-color: #c8ffda; }
+    .btn:disabled { opacity: .56; transform: none; }
+    .hero-art {
+      position: absolute; z-index: 0; top: 0; right: 0; width: 55%; height: 100%; overflow: hidden;
+      background: radial-gradient(ellipse at 53% 52%, #505a9c90 0, transparent 59%);
+    }
+    .blueprint {
+      position: absolute; inset: 0; opacity: .7;
+      background-image: linear-gradient(#a0aee426 1px, transparent 1px), linear-gradient(90deg, #a0aee426 1px, transparent 1px);
+      background-size: 30px 30px; mask-image: radial-gradient(ellipse at 55% 49%, #000 12%, transparent 72%);
+    }
+    .tiles {
+      position: absolute; top: 50%; left: 53%; display: grid; grid-template-columns: repeat(2, 82px);
+      gap: 12px; transform: translate(-50%, -54%) rotate(-13deg) skew(-8deg, 5deg);
+    }
+    .tile {
+      height: 75px; display: grid; place-content: center; font: 32px/1 Georgia, serif;
+      border: 1px solid #aab8ff90; border-radius: 14px; background: #474e89;
+      color: #f2f2ff; box-shadow: 0 9px 0 #272f5b, 0 10px 0 1px #8994dc70, 2px 16px 18px #12182e86;
+    }
+    .tile:nth-child(1) { transform: translateY(-17px); background: #a5f2bc; color: #162c29; border-color: #cbffdb; box-shadow: 0 9px 0 #478573, 0 10px 0 1px #9ae8bb80, 2px 16px 18px #12182e86; }
+    .tile:nth-child(2) { background: #706cb1; transform: translateY(1px); }
+    .tile:nth-child(3) { background: #3e627f; transform: translateY(-5px); }
+    .tile:nth-child(4) { background: #70567e; transform: translateY(6px); }
+    .orbit { position: absolute; width: 365px; height: 208px; left: 54%; top: 52%; border: 1px solid #c2ccff35; border-radius: 50%; transform: translate(-50%, -50%) rotate(-18deg); }
+    .orbit.second { width: 428px; height: 240px; transform: translate(-50%, -50%) rotate(23deg); border-color: #c2ccff28; }
+    .spark { position: absolute; width: 7px; height: 7px; transform: rotate(45deg); background: #c8bbff; box-shadow: 0 0 15px #c8bbff; border-radius: 1px; }
+    .spark.one { top: 21%; left: 76%; }
+    .spark.two { top: 69%; left: 22%; width: 5px; height: 5px; background: var(--green); }
+    .spark.three { top: 75%; left: 79%; width: 4px; height: 4px; }
+    .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 30px 0 14px; }
+    .section-heading h2 { font-size: 1.35rem; }
+    .section-heading p, .muted { color: var(--muted); font-size: .88rem; }
+    .chapter-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .chapter-card {
+      display: grid; width: 100%; text-align: left; gap: 9px; padding: 16px;
+      min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+      transition: border-color .17s, background .17s, transform .17s;
+    }
+    .chapter-card:hover, .level-card:not(:disabled):hover { border-color: var(--accent); background: #1d2942; transform: translateY(-2px); }
+    .card-head, .card-progress { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .symbol {
+      min-width: 52px; height: 43px; display: inline-grid; place-content: center; padding: 0 7px;
+      background: var(--tone, #264640); border: 1px solid color-mix(in srgb, var(--accent) 37%, transparent); border-radius: 10px;
+      color: var(--accent); font: 700 .95rem Consolas, monospace; white-space: nowrap;
+    }
+    .chapter-ref { color: var(--muted); font-size: .74rem; }
+    .card-title { font-size: 1.14rem; font-weight: 750; }
+    .card-description { color: var(--muted); font-size: .85rem; min-height: 2.65em; }
+    .card-progress { color: var(--muted); font-size: .79rem; }
+    .card-progress b { color: var(--accent); font-variant-numeric: tabular-nums; }
+    .track { display: block; height: 5px; border-radius: 20px; background: #303b55; overflow: hidden; }
+    .track > span { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width .2s; }
+    .site-footer {
+      padding: 19px 0 28px; margin-top: 32px; border-top: 1px solid #293550;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 7px 20px;
+      color: var(--muted); font-size: .78rem;
+    }
+    .source-links { display: flex; gap: 10px; }
+    .source-links a { color: #c6d3ef; }
+    .back { margin: -8px 0 14px -9px; text-align: left; }
+    .chapter-banner {
+      border: 1px solid var(--line); border-radius: var(--radius); padding: 23px 24px;
+      background: linear-gradient(120deg, var(--tone, #243741), var(--panel) 68%);
+      display: flex; gap: 13px; align-items: center; flex-wrap: wrap;
+    }
+    .chapter-banner h1 { font-size: clamp(1.65rem, 4.8vw, 2.55rem); letter-spacing: -.04em; }
+    .banner-copy { flex: 1 1 225px; }
+    .chapter-banner .symbol { min-width: 59px; height: 51px; font-size: 1.12rem; }
+    .banner-progress { min-width: 128px; }
+    .banner-progress .track { margin-top: 8px; }
+    .level-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .level-card {
+      display: grid; grid-template-columns: 36px minmax(0,1fr) auto; align-items: center; gap: 10px;
+      min-height: 70px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px;
+      text-align: left; background: var(--panel-deep); transition: border-color .17s, background .17s, transform .17s;
+    }
+    .level-card.challenge { grid-column: 1 / -1; background: var(--tone, #243741); }
+    .level-card:disabled { opacity: .75; }
+    .level-number {
+      display: inline-grid; place-items: center; height: 34px; border-radius: 8px;
+      background: #25324d; color: var(--accent); font: 700 .85rem Consolas, monospace;
+    }
+    .level-title { display: block; font-weight: 720; line-height: 1.35; }
+    .level-meta { display: block; margin-top: 4px; font-size: .77rem; color: var(--muted); }
+    .stars { display: inline-flex; gap: 3px; color: #7f8aa5; font-size: .9rem; white-space: nowrap; }
+    .stars .lit { color: #ffda83; }
+    .demo {
+      margin-top: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel-deep);
+    }
+    .demo summary { padding: 14px 17px; cursor: pointer; color: var(--accent); font-weight: 700; }
+    .demo-panel { padding: 0 17px 16px; }
+    .demo-panel h3 { font-size: 1rem; margin: 5px 0 7px; }
+    .demo-example { min-height: 4.8em; color: #e6ecfb; overflow-wrap: anywhere; }
+    .demo-footer { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-top: 12px; }
+    .demo-footer .btn { padding: 7px 11px; min-height: 41px; }
+    .quiz-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(210px, 270px); gap: 16px; align-items: start; }
+    .quiz-card, .note-card, .result-card, .review-card { border: 1px solid var(--line); background: var(--panel); border-radius: var(--radius); }
+    .quiz-card, .result-card, .review-card { padding: clamp(16px, 3.6vw, 30px); }
+    .quiz-header { display: flex; justify-content: space-between; align-items: start; gap: 9px; margin-bottom: 12px; }
+    .quiz-header h1 { font-size: clamp(1.23rem, 3.6vw, 1.75rem); }
+    .quiz-header .muted { margin-bottom: 2px; }
+    .question-count {
+      font: 700 .95rem Consolas, monospace; flex: 0 0 auto; color: var(--accent);
+      border: 1px solid var(--line); background: var(--panel-deep); border-radius: 8px; padding: 6px 9px;
+    }
+    .question-type { font-size: .81rem; color: var(--accent); margin-top: 21px; font-weight: 700; }
+    .prompt {
+      margin: 7px 0 16px; color: var(--text); font-size: clamp(1.05rem, 2.7vw, 1.29rem); font-weight: 650;
+      line-height: 1.7; overflow-wrap: anywhere;
+    }
+    .options { display: grid; gap: 9px; }
+    .options.binary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .option {
+      display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 11px;
+      width: 100%; min-height: 53px; text-align: left; padding: 10px 12px; border: 1px solid #3b4967;
+      border-radius: 11px; background: var(--panel-deep); overflow-wrap: anywhere;
+    }
+    .option:not(:disabled):hover { background: #24324e; border-color: var(--accent); }
+    .option-label {
+      display: inline-grid; place-items: center; flex: 0 0 27px; height: 27px; min-width: 27px;
+      border-radius: 6px; background: #263550; color: #d7e1f8; font: 750 .82rem Consolas, monospace;
+    }
+    .option.correct { border-color: #6baf8d; background: #213d37; }
+    .option.incorrect { border-color: #a66271; background: #3c2638; }
+    .option-mark { color: var(--green); font-size: .79rem; text-align: right; }
+    .option.incorrect .option-mark { color: var(--red); }
+    .hint-bar { margin-top: 13px; display: flex; flex-wrap: wrap; gap: 5px 15px; align-items: center; }
+    .hint-bar .quiet { margin-left: -9px; color: var(--accent); }
+    .hint { margin-top: 6px; padding: 10px 12px; background: #212d48; border-radius: 8px; color: #d7e5ff; }
+    .feedback {
+      margin-top: 14px; padding: 12px 14px; border: 1px solid #608977; background: #1d332e;
+      border-radius: 10px; color: #ecf9f3; overflow-wrap: anywhere;
+    }
+    .feedback.miss { border-color: #875766; background: #382533; color: #fae8ed; }
+    .feedback strong { display: block; color: var(--green); margin-bottom: 3px; }
+    .feedback.miss strong { color: var(--red); }
+    .next-row { margin-top: 13px; display: flex; justify-content: flex-end; }
+    .note-card { padding: 16px; }
+    .note-card h2 { color: var(--accent); font-size: 1rem; margin-bottom: 8px; }
+    .note-card p { color: #d6def0; font-size: .9rem; overflow-wrap: anywhere; }
+    .form-array {
+      display: inline-flex; vertical-align: middle; max-width: 100%; margin: .19em .22em; align-items: center;
+      font: 500 .91em/1.18 "Cambria Math", "Times New Roman", serif; white-space: nowrap;
+      border-inline: .09em solid currentColor; border-radius: .2em; overflow-x: auto;
+    }
+    .form-array.determinant { border-radius: 0; }
+    .array-grid { min-width: max-content; display: grid; align-items: center; gap: .22em .48em; padding: .22em .4em; text-align: center; }
+    .array-bar { align-self: stretch; width: .06em; background: currentColor; opacity: .6; }
+    .result-card, .review-card { max-width: 760px; }
+    .result-stars { font-size: 2.1rem; letter-spacing: .02em; margin: 7px 0; }
+    .result-card h1, .review-card h1 { font-size: clamp(1.65rem, 5vw, 2.25rem); }
+    .result-copy { margin-top: 7px; color: var(--muted); }
+    .review-list { list-style: none; margin: 17px 0 0; padding: 0; display: grid; gap: 8px; }
+    .review-list li { padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel-deep); overflow-wrap: anywhere; }
+    .review-list .muted { display: block; margin-bottom: 3px; }
+    .score-stat { font-variant-numeric: tabular-nums; font-weight: 750; color: var(--text); }
+
+    @media (max-width: 900px) {
+      .chapter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero { padding: 32px; }
+      .card-description { min-height: auto; }
+    }
+    @media (max-width: 650px) {
+      .wrap { width: calc(100% - 32px); }
+      .header-inner { min-height: 60px; gap: 7px; justify-content: space-between; }
+      .nav { gap: 0; }
+      .nav-btn { padding: 7px 5px; font-size: .81rem; }
+      .brand { font-size: .92rem; gap: 7px; }
+      .brand-mark { width: 29px; height: 29px; border-radius: 8px; }
+      .hud { display: none; }
+      main { padding-top: 19px; }
+      .hero { min-height: 295px; display: flex; padding: 23px; border-radius: 18px; }
+      .hero h1 { font-size: clamp(2.5rem, 10vw, 3.8rem); }
+      .hero-edition, .hero-description { font-size: .85rem; max-width: 27ch; }
+      .hero-actions { margin-top: 17px; }
+      .hero-art { width: 57%; opacity: .82; pointer-events: none; }
+      .tiles { left: 67%; top: 31%; grid-template-columns: repeat(2, 56px); gap: 8px; }
+      .tile { height: 48px; border-radius: 10px; font-size: 23px; }
+      .orbit { width: 175px; height: 110px; left: 66%; top: 34%; }
+      .orbit.second { width: 210px; height: 140px; }
+      .spark.two { display: none; }
+      .section-heading { margin-top: 23px; }
+      .section-heading h2 { font-size: 1.17rem; }
+      .section-heading p { font-size: .77rem; }
+      .chapter-grid { gap: 9px; }
+      .chapter-card { padding: 11px; gap: 6px; }
+      .card-head { flex-wrap: wrap; }
+      .card-title { font-size: 1.01rem; }
+      .card-description { font-size: .8rem; min-height: 2.65em; }
+      .card-progress { font-size: .73rem; }
+      .chapter-banner { padding: 16px; }
+      .level-grid, .quiz-layout { grid-template-columns: minmax(0, 1fr); }
+      .option { gap: 8px; }
+    }
+    @media (max-width: 360px) {
+      .wrap { width: calc(100% - 24px); }
+      .hero { padding: 16px; }
+      .hero-art { opacity: .57; }
+      .options.binary { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到练习内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <button class="brand" type="button" data-action="home" aria-label="高等代数闯关首页">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>代数闯关
+      </button>
+      <nav class="nav" aria-label="主导航">
+        <button class="nav-btn" id="map-nav" type="button" data-action="home">章节地图</button>
+        <button class="nav-btn" id="review-nav" type="button" data-action="review">错题本 <span id="review-count" class="badge">0</span></button>
+      </nav>
+      <div class="hud"><span class="hud-star" aria-hidden="true">★</span><b id="hud-count">0 / 44</b><span>关已通关</span></div>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1"></main>
+  <footer class="site-footer wrap">
+    <span id="save-status">进度保存在当前浏览器</span>
+    <span class="source-links">
+      <a href="https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=66d9e3c7e4efbc722ba4831e" target="_blank" rel="noopener noreferrer">上册目录</a>
+      <a href="https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=66ca131d74ce561611bda64d" target="_blank" rel="noopener noreferrer">下册目录</a>
+    </span>
+  </footer>
+  <noscript><p class="wrap">请启用浏览器的 JavaScript 后开始练习。</p></noscript>
+  <script id="question-bank" type="application/json">
+[{"id":"det","title":"行列式","subtitle":"从排列的符号出发，练会消元、展开，再用行列式解方程和算体积。","reference":"上册第 2 章","levels":[{"title":"映射与置换","summary":"映射给每个输入指定唯一输出。集合到自身的双射叫置换，记号 (3,1,2) 表示 1→3、2→1、3→2。","questions":[{"prompt":"一个置换中，每个编号恰好出现一次作为输出。","options":["正确","错误"],"answer":0,"help":"回想置换既是单射又是满射。","explanation":"置换是集合到自身的双射，因此每个输出都有且仅有一个原像。"},{"prompt":"置换 σ=(3,1,4,2) 的 σ(3) 是多少？","options":["1","2","3","4"],"answer":3,"help":"括号里的位置代表输入。","explanation":"第三个位置写的是 4，因此 3 被送到 4。"},{"prompt":"只要每个输入有唯一输出，{1,2,3} 到自身的映射就一定是置换。","options":["正确","错误"],"answer":1,"help":"考虑所有输入都送到同一个数的情形。","explanation":"例如 (1,1,1) 是一个映射，但输出重复，2 和 3 也没有原像，因此它不是置换。"},{"prompt":"置换 σ=(2,4,1,3) 的逆置换是哪一个？","options":["(4,2,3,1)","(3,1,4,2)","(2,4,1,3)","(1,3,2,4)"],"answer":1,"help":"依次找输出 1、2、3、4 来自哪个位置。","explanation":"1、2、3、4 的原像依次为 3、1、4、2，所以 σ⁻¹=(3,1,4,2)。"},{"prompt":"设 σ=(2,3,1)，τ=(2,1,3)。先做 τ 再做 σ，所得置换是什么？","options":["(2,3,1)","(1,3,2)","(3,2,1)","(2,1,3)"],"answer":2,"help":"分别追踪输入 1、2、3，写出两步箭头。","explanation":"三个输入的路径依次为 1→2→3、2→1→2、3→3→1，所以结果是 (3,2,1)。"}]},{"title":"逆序数与奇偶性","summary":"排列中，若左边的数大于右边的数，这一对就构成逆序。符号为 (−1) 的逆序数次幂，交换任意两个元素会改变奇偶性。","questions":[{"prompt":"计算逆序数时，只需要检查相邻的两个元素。","options":["正确","错误"],"answer":1,"help":"想一想排列 (3,1,2) 中，3 和 2 是否构成逆序。","explanation":"只要较大的元素出现在较小的元素左侧，就算一个逆序。两者不必相邻。"},{"prompt":"排列 (3,1,4,2) 的逆序数是多少？","options":["2","3","4","5"],"answer":1,"help":"从左到右，数每个数右边比它小的数。","explanation":"逆序对为 (3,1)、(3,2)、(4,2)，共 3 对。"},{"prompt":"即使交换的两个元素不相邻，排列的奇偶性也会改变。","options":["正确","错误"],"answer":0,"help":"用相邻交换把 (1,2,3) 变为 (3,2,1)，同时恢复中间元素。","explanation":"若两个位置之间有 k 个元素，先把左者移到右者的位置，再把右者移回原左位置，共做 (k+1)+k=2k+1 次相邻交换，所以奇偶性改变。"},{"prompt":"排列 (6,5,4,3,2,1) 的逆序数是多少？","options":["6","12","15","30"],"answer":2,"help":"每两个不同位置都形成一个逆序，数无序位置对。","explanation":"按左端点计数为 5+4+3+2+1=15。该排列为奇排列。"},{"prompt":"把排列 (2,5,1,4,3) 的第 2 和第 4 个元素交换后，新排列的符号是什么？","options":["+1","−1","0","由交换位置的距离决定"],"answer":0,"help":"先数原排列的逆序，再利用一次交换对奇偶性的影响。","explanation":"原排列的逆序数为 1+3+0+1=5，符号为 −1。交换一次使符号反转，新符号为 +1。"}]},{"title":"矩阵读法与低阶行列式","summary":"aᵢⱼ 表示第 i 行第 j 列的元素，一阶行列式就是其唯一元素。二阶行列式用主对角线乘积减去副对角线乘积，三阶可用六项对角线法。","questions":[{"prompt":"一阶行列式 det [[-4]] 的值是 4。","options":["正确","错误"],"answer":1,"help":"一阶行列式的定义是否取绝对值？","explanation":"一阶行列式等于其唯一元素，因此这里的值是 −4。行列式可以为负。"},{"prompt":"设 A=[[2,4,6;1,3,5]]，则 a₂₃ 等于多少？","options":["3","4","5","6"],"answer":2,"help":"先找到第二行，再往右数到第三列。","explanation":"第二行为 (1,3,5)，第三个元素是 5。A 为 2×3 矩阵。"},{"prompt":"三阶行列式的六项对角线法可以直接类推到四阶行列式。","options":["正确","错误"],"answer":1,"help":"比较四阶行列式的展开项数与类推的对角线条数。","explanation":"四阶展开共有 4!=24 个排列项。直接沿对角线选取的少量项会漏掉其他合法排列。"},{"prompt":"计算 det [[3,-2;4,1]]。","options":["−11","−5","5","11"],"answer":3,"help":"副对角线乘积带负号，行列式还要减去这个乘积。","explanation":"3×1−(−2)×4=3+8=11。"},{"prompt":"计算 det [[1,2,3;0,1,4;2,0,1]]。","options":["11","−11","23","7"],"answer":0,"help":"可用六项对角线法，先划掉含零的项。","explanation":"保留下来的正项是 1×1×1 和 2×4×2，负项是 3×1×2，因此结果为 1+16−6=11。"}]},{"title":"n 阶行列式的定义","summary":"按每行选一个元素，所选列号必须组成 1 到 n 的排列。把所有这类乘积加起来，每项的符号取决于列号排列的奇偶性。","questions":[{"prompt":"n 阶行列式定义中的每个乘积项，在每行、每列都恰好选一个元素。","options":["正确","错误"],"answer":0,"help":"观察定义中列号如何取遍。","explanation":"乘积按行逐个取元素，列号由置换给出。置换恰好用到每一列一次。"},{"prompt":"按定义写出四阶行列式的排列和，合并同类项和去掉零项之前共有几项？","options":["4","8","16","24"],"answer":3,"help":"为第一行选一列后，下一行可选列数少一个。","explanation":"依次选择列号时有 4、3、2、1 种选择。列号排列共有 4!=24 个。"},{"prompt":"一个矩阵即使每行都有非零元素，行列式的排列展开仍可能没有任何非零项。","options":["正确","错误"],"answer":0,"help":"设两行的非零元素都在第一列，能否同时选择这两个非零元素？","explanation":"例如 [[1,0;2,0]] 每行都有一个非零元素，但两个都在第一列。每项都必须从第二列再取一个元素，因此每项为零。"},{"prompt":"四阶行列式展开中，a₁₃a₂₁a₃₄a₄₂ 前面的符号是什么？","options":["+","−","取决于矩阵元素","该项不存在"],"answer":1,"help":"按行读出所选列号，再数逆序。","explanation":"列号为 (3,1,4,2)，共有 3 个逆序，所以该项前的符号为负。"},{"prompt":"用排列定义计算 det [[1,2,0,0;3,4,0,0;0,0,5,0;0,0,0,-2]]。","options":["−20","−100","20","0"],"answer":2,"help":"后两行各只有一个非零元素，前两行只剩两种选法。","explanation":"只有 (1,2,3,4) 和 (2,1,3,4) 不含零元素，两项符号相反，结果为 (1×4−2×3)×5×(−2)=20。"}]},{"title":"行列式的基本性质","summary":"交换两行会变号，某行乘 k 会让行列式乘 k，把一行的倍数加到另一行则保持原值。列也有相同性质，转置保持行列式。","questions":[{"prompt":"把一行的 3 倍加到另一行，行列式的值保持不变。","options":["正确","错误"],"answer":0,"help":"把被替换的一行拆成两项，比较新出现的行。","explanation":"按被替换行的线性性拆开，新增的行列式有两行成比例，新增项为零。"},{"prompt":"某行列式值为 −3。先交换两行，再把其中一行乘以 −2，新行列式是多少？","options":["6","3","−3","−6"],"answer":3,"help":"每次变换分别产生一个乘法因子。","explanation":"交换两行后为 3，接下来一行乘 −2 后为 −6。"},{"prompt":"同阶方阵 A、B 总有 det(A+B)=det(A)+det(B)。","options":["正确","错误"],"answer":1,"help":"试取 A=B 为二阶单位矩阵。","explanation":"若 A=B=I₂，左边 det(2I₂)=4，右边为 2。线性性适用于固定其他行后的一行。"},{"prompt":"二阶行列式以 u、v 为两行时等于 5，以 u、w 为两行时等于 −2。以 2u、3v−w 为两行时等于多少？","options":["26","34","17","13"],"answer":1,"help":"先提出第一行的 2，再把第二行拆开。","explanation":"由逐行线性性，结果为 2×(3×5−(−2))=34。"},{"prompt":"三阶方阵 A 满足 det(A)=2，求 det(−3Aᵀ)。","options":["−6","−18","−54","54"],"answer":2,"help":"转置与整体乘常数分别有什么影响？","explanation":"转置保持行列式，矩阵整体乘 −3 相当于三行各乘 −3，因此得到 (−3)³×2=−54。"}]},{"title":"消元与三角形行列式","summary":"三角形矩阵的行列式等于主对角线元素的乘积。消元计算时，行倍加可直接使用，交换与数乘则分别记录符号或倍数。","questions":[{"prompt":"上三角形矩阵的行列式只由主对角线元素决定。","options":["正确","错误"],"answer":0,"help":"从最后一行观察，什么列能给出非零项？","explanation":"最后一行只能选最后一列才可能得到非零项，接下来逐行同理。唯一可能留下的是对角线乘积。"},{"prompt":"计算 det [[2,3,1;0,-1,4;0,0,5]]。","options":["10","−5","−10","6"],"answer":2,"help":"认出矩阵的形状，再选需要相乘的三个数。","explanation":"这是上三角形矩阵，结果为 2×(−1)×5=−10。"},{"prompt":"行消元中可以把主元所在行除以主元而不记录倍数，最后的对角线乘积仍等于原行列式。","options":["正确","错误"],"answer":1,"help":"一阶行列式从 2 变成 1 时，值发生了什么变化？","explanation":"除以非零主元会使行列式也除以该主元。要恢复原值，就必须补回相应因子。"},{"prompt":"用行消元计算 det [[1,2,3;2,5,8;3,7,12]]。","options":["0","1","−1","5"],"answer":1,"help":"用第一行消去第一列下方的两个数，再看后二行的第二列。","explanation":"第二行减第一行的 2 倍得 (0,1,2)，第三行减第一行的 3 倍得 (0,1,3)。第三行再减第二行，得到对角线 (1,1,1)，全程行列式不变。"},{"prompt":"计算 det [[0,1,2;2,3,1;4,7,5]]。","options":["2","0","−1","−2"],"answer":3,"help":"先交换前两行获得非零主元。记住这一步的符号。","explanation":"交换前两行，第三行减新第一行的 2 倍，再减新第二行。新矩阵的对角线为 (2,1,1)，其行列式为 2，原行列式是 −2。"}]},{"title":"代数余子式与按行列展开","summary":"删去第 i 行和第 j 列所得行列式是余子式 Mᵢⱼ，再乘 (−1)ⁱ⁺ʲ 得到代数余子式。按任意一行或一列，把元素与对应代数余子式的乘积相加即可。","questions":[{"prompt":"当 i+j 为奇数时，代数余子式总与相应的余子式相等。","options":["正确","错误"],"answer":1,"help":"按位置判断展开符号。","explanation":"代数余子式带有因子 (−1)ⁱ⁺ʲ，奇数指数给出 −1。此时代数余子式等于余子式的相反数。"},{"prompt":"矩阵 [[1,2,3;4,5,6;7,8,10]] 的第 2 行第 1 列元素对应的代数余子式是多少？","options":["−4","4","−2","2"],"answer":1,"help":"删去第 2 行第 1 列，最后再补位置符号。","explanation":"余子式为 2×10−3×8=−4。行列号之和为 3，需变号，故代数余子式为 4。"},{"prompt":"把第 1 行元素分别乘以第 2 行对应列的代数余子式后相加，结果总是 0。","options":["正确","错误"],"answer":0,"help":"想象把第 2 行替换成第 1 行，再沿第 2 行展开。","explanation":"改后的第 2 行具有原第 2 行的那些代数余子式，但两行相同，行列式为 0。因此这个交叉乘积和恒为 0。"},{"prompt":"按含零最多的一行展开 det [[1,2,3;0,0,4;5,6,7]]。结果是多少？","options":["−16","−4","16","12"],"answer":2,"help":"沿第 2 行，只需要求第 3 列位置的一个代数余子式。","explanation":"第 2 行第 3 列的余子式为 1×6−2×5=−4，位置符号为负，因此这一项为 4×4=16。"},{"prompt":"已知 det [[t,2,1;0,3,0;4,0,1]]=6。求 t。","options":["2","4","8","6"],"answer":3,"help":"第 2 行只有中央元素非零，展开后解一元一次方程。","explanation":"沿第二行展开得 3(t×1−1×4)=3(t−4)。令 3(t−4)=6，得到 t=6。"}]},{"title":"克拉默法则","summary":"未知量与方程个数相等且系数行列式 D 非零时，唯一解的第 j 个分量是 Dⱼ/D。Dⱼ 由常数列替换系数矩阵的第 j 列得到。","questions":[{"prompt":"对于方程个数和未知量个数相等的线性方程组，系数行列式非零可保证唯一解。","options":["正确","错误"],"answer":0,"help":"回想克拉默法则要求分母满足什么条件。","explanation":"方阵的行列式非零时可逆。克拉默法则给出每个未知量的唯一取值。"},{"prompt":"对方程组 2x+y=5，x−y=1，克拉默公式中求 x 的分子是哪一个？","options":["det [[2,5;1,1]]","det [[2,1;1,-1]]","det [[5,1;1,-1]]","det [[5,2;1,1]]"],"answer":2,"help":"找到 x 的系数所在列，用常数列原顺序替换它。","explanation":"x 位于系数矩阵的第 1 列，将其替换成 (5,1) 后，得到题中第三个行列式，值为 −6。"},{"prompt":"如果系数行列式为零，方程组一定无解。","options":["正确","错误"],"answer":1,"help":"试构造两个完全相同的方程。","explanation":"例如 x+y=1 写两次，系数行列式为零，所有满足 x+y=1 的数对都解这个方程组。"},{"prompt":"对方程组 x+2y=7，3x−y=0，按克拉默法则求 y。","options":["−3","1","−1","3"],"answer":3,"help":"对 y 替换第二列，然后与系数行列式相除。","explanation":"D=1×(−1)−2×3=−7，Dᵧ=1×0−7×3=−21，所以 y=(−21)/(−7)=3。"},{"prompt":"方程组 tx+y=2，x+ty=2 的解随实参数 t 如何变化？","options":["t=1 时无解，t=−1 时无穷多解，其余唯一","t=1 时无穷多解，t=−1 时无解，其余唯一","t=±1 时都无解，其余唯一","t=±1 时都有无穷多解，其余唯一"],"answer":1,"help":"先求 D=0 的参数值，再逐个代回原方程。","explanation":"D=t²−1。t=1 时两式都为 x+y=2；t=−1 时两式左侧互为相反数，右侧却同为 2，发生矛盾。其余 t 有唯一解。"}]},{"title":"拉普拉斯定理与分块三角","summary":"拉普拉斯定理可以固定若干行，按所选列组展开，符号由行号与列号之和的奇偶性决定。分块三角矩阵的对角块为方阵时，行列式等于各对角块行列式的乘积。","questions":[{"prompt":"分块上三角矩阵的两个对角块都是方阵，则右上块无论取何值，都不影响整个行列式。","options":["正确","错误"],"answer":0,"help":"看固定下面几行时，哪些列组选法不会立即出现零子式。","explanation":"下面各行只能在右侧对角块中给出非零子式。其互补子式恰好来自左上块，所以结果只取决于两个对角块。"},{"prompt":"计算 det [[2,1,3,0;1,3,0,2;0,0,-1,2;0,0,3,1]]。","options":["35","−12","−35","−7"],"answer":2,"help":"用前两行和后两行分成两个对角块。","explanation":"左下块为零。左上块行列式为 2×3−1×1=5，右下块行列式为 (−1)×1−2×3=−7，乘积为 −35。"},{"prompt":"只要对角块是方阵，任意分块矩阵的行列式都是对角块行列式的乘积。","options":["正确","错误"],"answer":1,"help":"试用四个 1×1 块，例如元素全为 1 的二阶矩阵。","explanation":"全 1 的二阶矩阵行列式为 0，两个对角块行列式的乘积却是 1。两个非对角块同时存在时不能直接套用分块三角公式。"},{"prompt":"在 det [[0,2,0,1;4,5,1,0;0,1,0,3;2,0,1,4]] 中固定第 1、3 行作拉普拉斯展开，唯一非零项是多少？","options":["10","−10","5","−5"],"answer":0,"help":"只保留第 2、4 列，再算两行的子式、互补子式及符号。","explanation":"所选子式为 2×3−1×1=5，互补子式为 4×1−1×2=2。行列号之和为 1+3+2+4=10，符号为正，故结果为 10。"},{"prompt":"将 det [[2,1,1;0,1,3;4,2,5]] 用一次行倍加化为 2×2 与 1×1 分块上三角形，再求其值。","options":["−6","10","3","6"],"answer":3,"help":"用第一行消去第三行前两列，注意第三列也要更新。","explanation":"第三行减第一行的 2 倍后为 (0,0,3)。左上二阶块的行列式为 2×1=2，故原值为 2×3=6。"}]},{"title":"范德蒙德行列式与有向体积","summary":"第 i 行依次为 1、xᵢ、xᵢ² 等时，范德蒙德行列式等于所有 i\u003cj 的因子 (xⱼ−xᵢ) 相乘。以向量为列的行列式给出有向体积，普通体积是其绝对值。","questions":[{"prompt":"范德蒙德矩阵只要有一个节点是 0，行列式就一定为 0。","options":["正确","错误"],"answer":1,"help":"范德蒙德的乘积公式中，因子是节点本身还是节点差？","explanation":"使行列式为零的是相等的节点。例如节点 0、1 生成的二阶矩阵为 [[1,0;1,1]]，行列式是 1。"},{"prompt":"节点依次为 0、2、5 的三阶范德蒙德行列式是多少？","options":["10","30","−30","21"],"answer":1,"help":"一共取三个差，每个差都用后面的节点减前面的节点。","explanation":"乘积为 (2−0)(5−0)(5−2)=2×5×3=30。"},{"prompt":"交换两个生成向量，有向面积变号，但普通面积保持不变。","options":["正确","错误"],"answer":0,"help":"普通面积取的是有向面积的哪一部分？","explanation":"交换两个生成向量会让行列式乘 −1，绝对值保持，所以普通面积相同。"},{"prompt":"三角形顶点 P=(1,1)、Q=(4,2)、R=(2,4)。按 P→Q→R 计算的有向面积是多少？","options":["8","−4","−8","4"],"answer":3,"help":"以 P 为起点取两个边向量，先求平行四边形的有向面积。","explanation":"Q−P=(3,1)，R−P=(1,3)。以其为列的行列式为 3×3−1×1=8，有向三角形面积是 8/2=4。"},{"prompt":"设 u=(1,0,1)、v=(0,2,0)、w=(0,0,3)。把三个生成向量依次改为 (v,u,w+u)，新的有向体积与普通体积是多少？","options":["有向 −6，普通 6","有向 6，普通 6","有向 −6，普通 −6","有向 −12，普通 12"],"answer":0,"help":"分别考虑交换两列，以及给一列加另一列。","explanation":"原列顺序 (u,v,w) 的行列式为 1×2×3=6。交换前两列使其变成 −6，再把 u 加到第三列不改变值，普通体积取绝对值 6。"}]},{"title":"行列式章末挑战","summary":"遇到分块零结构可先分块，遇到重复行列可先消元。处理参数时逐一代入临界值；把行列式用作比值时先检查分母。","questions":[{"prompt":"对方阵 A，若 det(AᵀA)>0，就一定有 det(A)>0。","options":["正确","错误"],"answer":1,"help":"分别使用乘积规则与转置性质，再看平方保留了什么信息。","explanation":"det(AᵀA)=det(Aᵀ)det(A)=(det A)²。它为正可以推出 det(A)≠0，但 det(A) 也可以为负，例如 A=[[-1,0;0,1]]。"},{"prompt":"计算 det [[1,2,0,0;3,4,0,0;5,0,2,1;0,2,0,3]]。","options":["12","6","−2","−12"],"answer":3,"help":"这里的零块在右上角，仍属于分块三角矩阵。","explanation":"两个对角块的行列式分别是 1×4−2×3=−2 和 2×3−1×0=6。分块下三角行列式为 −12。"},{"prompt":"先交换第 1、2 行，再交换第 1、2 列，行列式保持原值。","options":["正确","错误"],"answer":0,"help":"把行交换与列交换作为两步，分别记录符号。","explanation":"行交换使行列式乘 −1，列交换再乘 −1。两个符号抵消，行列式保持原值。"},{"prompt":"哪些实数 t 使 det [[1,t,1;1,1,t;t,1,1]]=0？","options":["只有 t=1","t=1 或 t=−2","t=−1 或 t=2","t=−1 或 t=1"],"answer":1,"help":"展开后发现 t=1 是根，尝试提取因子 (t−1)。","explanation":"沿第一行展开得 (1−t)−t(1−t²)+(1−t)=t³−3t+2=(t−1)²(t+2)。零点是 1 和 −2。"},{"prompt":"设 f(x,y)=ax+by+c，且 f(1,0)=1、f(0,2)=2、f(2,1)=5。用克拉默法则求 a。","options":["−7/3","5/3","7/3","4/3"],"answer":2,"help":"三行系数分别取 (x,y,1)，求 a 时用 (1,2,5) 替换第一列。","explanation":"系数行列式 det [[1,0,1;0,2,1;2,1,1]]=−3。替换第一列得 det [[1,0,1;2,2,1;5,1,1]]=−7，所以 a=7/3。"}]}]},{"id":"systems","title":"线性方程组","subtitle":"从消元求解出发，再用秩、基和维数读懂解的结构。","reference":"上册第 3 章","levels":[{"title":"增广矩阵与同解变换","summary":"增广矩阵按固定变量顺序记录系数，竖线右边是常数列。交换两行、一行乘非零数、给一行加上另一行的倍数都是可逆操作，作用于整行时保持解集。","questions":[{"prompt":"对增广矩阵做行变换时，竖线右侧的常数项也要随同一行一起变换。","options":["正确","错误"],"answer":0,"help":"想想给方程两边同时减去另一个方程的含义。","explanation":"增广矩阵的每一行代表一道等式。等式两边都要实行同一运算，例如用第二个方程减第一个方程时两边都做减法。"},{"prompt":"对 [[1,2,|,4;3,7,|,13]] 作 R₂ ← R₂ − 3R₁，新第二行表示什么方程？","options":["y = −1","x + y = 1","y = 1","y = 13"],"answer":2,"help":"把第二行的三个数分别减去第一行对应数的 3 倍。","explanation":"新第二行是 (3−3, 7−6 | 13−12) = (0, 1 | 1)，因此 y = 1。"},{"prompt":"在变量次序固定为 (x, y) 时，只交换增广矩阵中 x 和 y 的系数列，原解集一定保持不变。","options":["正确","错误"],"answer":1,"help":"可以试着交换 x + 2y = 3 中的两个系数。","explanation":"交换后的方程是 2x + y = 3。(3, 0) 满足原式但不满足新式。列交换必须配合变量重新编号才能正确读回解。"},{"prompt":"对 [[1,3,|,1;1,-1,|,2]] 作 R₁ ← R₁ + 2R₂ 后，哪条是新的第一条方程？","options":["3x + y = 5","3x + y = 1","x + y = 5","3x − y = 5"],"answer":0,"help":"操作只改变第一行，系数项和常数项都按同一规则计算。","explanation":"得到 (1+2, 3−2 | 1+4) = (3, 1 | 5)，第二个方程保持原样。"},{"prompt":"消元把增广矩阵化为 [[1,1,|,2;0,0,|,0]]，哪个选项恰好给出全部解？","options":["只有 (1, 1)","没有解","任意 (x, y)","(x, y) = (2 − t, t)，t 为任意实数"],"answer":3,"help":"把零行读成等式，再看非零行限制了什么。","explanation":"第二行是恒等式 0 = 0。第一行限制 x + y = 2，因此任取 y = t 后必须取 x = 2 − t。"}]},{"title":"高斯消元","summary":"高斯消元使用行初等变换，使非零行的首项逐行右移，零行置于底部。化成阶梯形后即可回代。把主元化为 1，并消去各主元上方的同列元素，会得到最简行阶梯形。","questions":[{"prompt":"行阶梯形的每个主元都必须等于 1。","options":["正确","错误"],"answer":1,"help":"比较行阶梯形和最简行阶梯形各自的条件。","explanation":"行阶梯形只要求主元为非零数并且位置逐行右移。例如 [[2,1;0,3]] 已经是阶梯形。最简行阶梯形才要求主元为 1 且主元列其余位置为零。"},{"prompt":"对 [[2,1,|,5;4,3,|,11]] 消去第二行首项。只做 R₂ ← R₂ − 2R₁，新的第二条方程是什么？","options":["y = 6","y = 1","3y = 1","0 = 1"],"answer":1,"help":"第一列的消元倍数是 4 ÷ 2。","explanation":"第二行变为 (4−4, 3−2 | 11−10) = (0, 1 | 1)，即 y = 1。"},{"prompt":"如果当前主元候选位置为 0，但该位置下方同列有非零项，可以交换这两行后继续在该列消元。","options":["正确","错误"],"answer":0,"help":"思考哪些初等行变换能把可用的非零项移到候选位置。","explanation":"交换两行是可逆变换。新候选位置变成非零项，因而可以利用这一行消去下方同列元素。"},{"prompt":"增广矩阵已化成 [[1,1,1,|,6;0,1,1,|,5;0,0,1,|,3]]。按顺序 (x, y, z) 写出解。","options":["(3, 2, 1)","(1, 5, 3)","(1, 2, 3)","(2, 1, 3)"],"answer":2,"help":"先从最后一行得到一个变量，再逐行向上代入。","explanation":"第三行给出 z = 3。第二行得 y = 5 − 3 = 2，第一行得 x = 6 − 2 − 3 = 1。"},{"prompt":"对 [[1,1,1,|,3;2,3,1,|,5;1,2,0,|,2]] 做消元。下列哪项给出全部解？t 为任意实数。","options":["(4 − 2t, t − 1, t)","(4, −1, 0) 是唯一解","(2 − t, 1, t)","无解"],"answer":0,"help":"用第二行减两倍第一行、第三行减第一行，再看这两条新方程的关系。","explanation":"后两行都化为 (0, 1, −1 | −1)，其中一行可消成零行。令 z = t，就有 y = t − 1，再由第一行得到 x = 4 − 2t。"}]},{"title":"主元与自由变量","summary":"相容方程组消元后，系数部分有主元的列对应主变量，其余列对应自由变量。自由变量可以独立任取，主变量由阶梯形方程确定。","questions":[{"prompt":"对相容方程组，在阶梯形中识别出的自由变量可以独立取任意实数。","options":["正确","错误"],"answer":0,"help":"先固定所有自由变量，再从最后一个主变量开始回代。","explanation":"每条非零行的主元非零。给定自由变量后，可以逐层回代，依次解出所有主变量。"},{"prompt":"阶梯形增广矩阵为 [[1,2,0,-1,|,3;0,0,1,4,|,-2]]。自由变量是哪些？","options":["x₁ 和 x₃","只有 x₄","x₁ 和 x₂","x₂ 和 x₄"],"answer":3,"help":"只看系数部分，从每个非零行找到最靠左的非零项。","explanation":"主元位于第 1 列与第 3 列。第 2 列、第 4 列没有主元，因此对应 x₂、x₄ 是自由变量。"},{"prompt":"只要变量在全部方程里出现过，消元后它就一定是主变量。","options":["正确","错误"],"answer":1,"help":"从只有一条方程、含两个变量的例子找反例。","explanation":"在 x + y = 1 中，x 和 y 都出现，但只有 x 的列有主元。y 可任取，x = 1 − y。"},{"prompt":"已知 x₁ + 2x₂ − x₄ = 3、x₃ + 4x₄ = −2。令自由变量 x₂ = 1、x₄ = −1，对应的 (x₁, x₃) 是什么？","options":["(2, 2)","(0, −6)","(0, 2)","(1, −2)"],"answer":2,"help":"把两个自由变量的值分别代入两式，注意 x₄ 的负号。","explanation":"第一式变成 x₁ + 2 + 1 = 3，所以 x₁ = 0。第二式变成 x₃ − 4 = −2，所以 x₃ = 2。"},{"prompt":"一个相容方程组有 4 个方程、5 个未知数，系数矩阵的秩为 3。它的解需要几个独立的自由参数？","options":["1 个","2 个","3 个","4 个"],"answer":1,"help":"自由参数数目等于未知数个数减去系数部分的主元数。","explanation":"秩为 3 说明有 3 个主变量。5 个变量中余下 2 个可自由指定，因此需要 2 个独立参数。"}]},{"title":"解的三种情况","summary":"设 n 为未知数个数。两秩不等时无解。系数秩和增广秩相等时，若共同的秩等于 n 则有唯一解，若小于 n 则有无穷多解。","questions":[{"prompt":"只要系数矩阵的秩等于增广矩阵的秩，方程组就一定有唯一解。","options":["正确","错误"],"answer":1,"help":"秩相等首先确定是否有解，再比较秩与未知数数量。","explanation":"两秩相等只说明有解。例如 x + y = 1 的两秩都为 1，但有 2 个未知数，y 可任取。"},{"prompt":"若 rank(A) = 2、rank([A | b]) = 3，Ax = b 有多少解？","options":["无穷多解","唯一解","缺少未知数个数，无法判断","无解"],"answer":3,"help":"思考右端常数列是否会产生系数部分没有的额外主元。","explanation":"两秩相差 1。消元时出现系数全为 0 而常数非零的行，相当于 0 等于一个非零数，因此无解。"},{"prompt":"系数矩阵的秩等于未知数个数，但方程组仍可能无解。","options":["正确","错误"],"answer":0,"help":"考虑一个变量配两道互相矛盾的方程。","explanation":"x = 1 和 x = 2 同时成立的解不存在。系数矩阵的秩为 1，等于未知数个数，但增广矩阵的秩为 2。"},{"prompt":"增广矩阵 [[1,1,|,2;2,2,|,4;3,3,|,7]] 对应的 (系数秩, 增广秩) 是什么？","options":["(2, 2)","(1, 2)","(1, 1)","(2, 3)"],"answer":1,"help":"将后两行分别减去首行的相应倍数。","explanation":"后两行分别化为 (0, 0 | 0) 与 (0, 0 | 1)。系数部分只有 1 个主元，连同常数列的主元共有 2 个。"},{"prompt":"A 是 2 行 3 列矩阵且 rank(A) = 2。对于任意两行一列的 b，下列哪项一定成立？","options":["每个 b 都只有唯一解","有些 b 无解，其余 b 都唯一有解","每个 b 都有无穷多解","只有 b = 0 时有解"],"answer":2,"help":"增广矩阵仍只有两行。确定两秩之后再数自由变量。","explanation":"增广秩至少为 2，且不超过行数 2，所以对任意 b 都相容。未知数有 3 个，主元只有 2 个，因而总有 1 个自由参数。"}]},{"title":"向量组的线性相关性","summary":"若存在一组不全为零的系数，使向量组的线性组合等于零，该向量组线性相关。把各向量作为矩阵的列，可用相应齐次方程组有无非零解判断相关性。","questions":[{"prompt":"如果 α₁、α₂、α₃ 的某个系数不全为零的线性组合等于零，那么三个向量线性相关。","options":["正确","错误"],"answer":0,"help":"回忆线性相关的定义里对系数的条件。","explanation":"线性相关就是存在这样一组非零系数向量。系数可以有一部分为零，只需其中至少一个非零。"},{"prompt":"下面哪组二维向量线性相关？","options":["(1, 0)，(0, 1)","(1, 1)，(1, −1)","(1, 0)，(1, 2)","(1, 2)，(−2, −4)"],"answer":3,"help":"对一对非零向量，检查第二个是否是第一个的倍数。","explanation":"(−2, −4) = −2(1, 2)，因此 2(1, 2) + (−2, −4) = 0 给出非平凡线性关系。其他各对向量都不成比例。"},{"prompt":"只要一个向量组含有零向量，即使其他向量全都非零，这个向量组也一定线性相关。","options":["正确","错误"],"answer":0,"help":"试着只给其中的零向量分配非零系数。","explanation":"令零向量的系数为 1，其余系数为 0，就得到一个和为零且系数不全为零的线性组合。"},{"prompt":"设 α = (1, 0, 1)，β = (0, 1, 1)，γ = (2, −3, −1)。哪个等式成立？","options":["γ = 2α + 3β","γ = 2α − 3β","γ = 2α − β","γ = −2α + 3β"],"answer":1,"help":"先由 γ 的第一、第二个分量确定两个系数，再核对第三个分量。","explanation":"第一分量要求 α 的系数为 2，第二分量要求 β 的系数为 −3。此时第三分量为 2 − 3 = −1，正好相符。"},{"prompt":"α、β 线性无关，且 γ 不能表示为 α、β 的线性组合。对 α、β、γ 的整体，以下哪项成立？","options":["一定线性相关","可能相关也可能无关","线性无关，且 γ 的加入使张成空间维数增加 1","线性无关，但加入 γ 前后的张成空间相同"],"answer":2,"help":"在 k₁α + k₂β + k₃γ = 0 中分别考虑 k₃ 等于零和非零。","explanation":"若 k₃ ≠ 0，可解出 γ 是 α、β 的线性组合，矛盾。于是 k₃ = 0，再用 α、β 无关得 k₁ = k₂ = 0。三个向量都无关，张成空间由二维增至三维。"}]},{"title":"线性子空间","summary":"向量集合成为线性子空间，需要包含零向量，且对加法和数乘封闭。齐次线性方程组的解集和任意向量组的张成空间都是子空间。","questions":[{"prompt":"实向量空间的任一线性子空间都含有零向量。","options":["正确","错误"],"answer":0,"help":"把子空间内任一向量乘以 0。","explanation":"子空间非空且对数乘封闭。任选其中一个向量并乘以 0，可知零向量也在这个集合内。"},{"prompt":"以下哪个集合是 ℝ² 的线性子空间？","options":["所有满足 x + y = 1 的 (x, y)","所有满足 x + y = 0 的 (x, y)","所有满足 x ≥ 0 的 (x, y)","所有满足 xy = 0 的 (x, y)"],"answer":1,"help":"从零向量、数乘封闭、加法封闭三个方面逐个检查。","explanation":"x + y = 0 的解，即向量 (t, −t)，组成一条过原点的直线。其余选项分别在零向量、乘以 −1、两坐标轴向量相加这一关不满足条件。"},{"prompt":"两个线性子空间的并集总是线性子空间。","options":["正确","错误"],"answer":1,"help":"在平面取 x 轴与 y 轴作为两个子空间。","explanation":"x 轴与 y 轴的并集包含 (1, 0)、(0, 1)，却不包含它们的和 (1, 1)，因而对加法不封闭。"},{"prompt":"W 由 (1, 1, 0) 和 (0, 1, 1) 张成。以下哪个向量属于 W？","options":["(2, 0, −1)","(1, 1, 1)","(2, 1, 1)","(2, 1, −1)"],"answer":3,"help":"将一般线性组合写成 (s, s + t, t)，观察分量必须满足什么式子。","explanation":"属于 W 的向量必须满足第二分量等于第一与第三分量之和。只有 (2, 1, −1) 满足，它等于 2(1, 1, 0) − (0, 1, 1)。"},{"prompt":"设 W₁ 满足 x + y + z = 0，W₂ 满足 x − y = 0。下面哪个集合是 W₁ 与 W₂ 的交集？","options":["由 (1, 1, −2) 张成的直线","由 (1, −1, 0) 张成的直线","由 (1, 1, 2) 张成的直线","只有零向量"],"answer":0,"help":"交集中的向量要同时满足两条方程，可以先写出 x 与 y 的关系。","explanation":"第二式给 x = y。取 x = y = t，第一式给 z = −2t。交集恰好由所有 t(1, 1, −2) 组成。"}]},{"title":"基与维数","summary":"一组向量成为空间的基，需要线性无关并且张成整个空间。有限维空间的任意一组基向量个数相同，这个数是维数。向量组的任一个极大线性无关组是其张成空间的基，维数就是向量组的秩。","questions":[{"prompt":"某向量组即使线性相关，只要它张成整个空间，也可以成为这个空间的基。","options":["正确","错误"],"answer":1,"help":"基对生成能力和冗余性各有一个要求。","explanation":"基既要张成空间也要线性无关。例如 (1,0)、(0,1)、(1,1) 张成平面，但第三个是前两个之和，这组三个向量不是基。"},{"prompt":"在 ℝ³ 中，W 由方程 x + z = 0 定义。下列哪组向量是 W 的一组基？","options":["(1, 0, 1)，(0, 1, 0)","(1, 0, −1)，(2, 0, −2)","(1, 0, −1)，(0, 1, 0)","(1, 0, −1)"],"answer":2,"help":"令 x、y 分别自由变化，把 W 中的一般向量拆成两个方向。","explanation":"W 中的任意向量可写作 (s,t,−s) = s(1,0,−1) + t(0,1,0)。两个方向不成比例，能生成 W 且无关。"},{"prompt":"二维空间中任意两个线性无关的向量都能成为这个空间的一组基。","options":["正确","错误"],"answer":0,"help":"比较无关向量的个数与空间的维数。","explanation":"这两个无关向量张成一个二维子空间。它与原空间同维数，必须就是原空间，因此这组向量是基。"},{"prompt":"按顺序取基 β = ((1, 1), (1, −1))。向量 (5, 1) 在这组基下的坐标是什么？","options":["(3, 2)","(2, 3)","(5, 1)","(4, 1)"],"answer":0,"help":"令 s(1, 1) + t(1, −1) = (5, 1)，由两个分量列方程。","explanation":"有 s + t = 5、s − t = 1。两式相加得 s = 3，再得 t = 2。坐标的次序要与基向量次序一致。"},{"prompt":"矩阵 [[1,0,1,2;0,1,1,-1;1,1,2,1]] 的列向量依次记为 v₁、v₂、v₃、v₄。哪项给出它们张成空间的维数及一组基？","options":["维数 3，基为 v₁、v₂、v₃","维数 1，基为 v₃","维数 4，基为四个列向量","维数 2，基为 v₁、v₄"],"answer":3,"help":"先用前两列表示后两列，再检查 v₄ 是否能和 v₁ 一起表示 v₂。","explanation":"v₃ = v₁ + v₂，v₄ = 2v₁ − v₂，而 v₁、v₂ 线性无关，所以维数是 2。又 v₂ = 2v₁ − v₄，因此 v₁、v₄ 也生成同一个空间，构成一组基。"}]},{"title":"齐次方程组与基础解系","summary":"Ax = 0 的解集是线性子空间，其任意一组基叫作基础解系。基础解系的向量个数为 n − rank(A)，其中 n 是未知数个数。构造时依次令一个自由变量为 1、其余为 0，只有零解时基础解系为空。","questions":[{"prompt":"齐次线性方程组的右端全为零，所以其解集只能包含零向量。","options":["正确","错误"],"answer":1,"help":"试试 x − y = 0，观察能否给两个变量同时取一个非零值。","explanation":"零向量一定是解，但可能还有非零解。比如 x − y = 0 的全部解是 (t,t)，t 可非零。是否有非零解取决于系数秩是否小于未知数个数。"},{"prompt":"齐次方程组有 5 个未知数，系数矩阵的秩为 3。基础解系中有几个向量？","options":["0 个","3 个","5 个","2 个"],"answer":3,"help":"基础解系每个向量对应一个独立的自由方向。","explanation":"解空间维数为 n − rank(A) = 5 − 3 = 2，任意一组基础解系都恰有 2 个向量。"},{"prompt":"若系数矩阵的秩等于方程个数，齐次方程组一定只有零解。","options":["正确","错误"],"answer":1,"help":"考虑有两个变量却只有一条独立方程的情形。","explanation":"例如 x = 0 含一个独立方程（系数为 (1,0)），秩确为 1，但 y 可任取。唯一零解要求秩等于未知数的数量。"},{"prompt":"齐次方程组为 x₁ + 2x₃ = 0、x₂ − x₃ = 0。哪一组是它的基础解系？","options":["{(2, −1, 1)}","{(−2, 1, 1)}","{(0, 0, 1)}","{(0, 0, 0)}"],"answer":1,"help":"令唯一的自由变量 x₃ 取 1，再由两式求其余分量。","explanation":"令 x₃ = t，有 x₁ = −2t、x₂ = t，整个解空间由 (−2,1,1) 的数乘生成。这个向量非零，单独构成一组基。"},{"prompt":"齐次方程组的系数矩阵为 [[1,2,-1;2,4,-2]]。以下哪组向量构成基础解系？","options":["(−2, 1, 0)，(1, 0, 1)","(−2, 1, 0)，(−4, 2, 0)","(1, 0, 1)","(2, 1, 0)，(1, 0, 1)"],"answer":0,"help":"两个方程等价，取 y、z 为自由变量，依次设为 (1,0) 与 (0,1)。","explanation":"独立约束是 x + 2y − z = 0，所以 x = −2y + z。令 (y,z) 分别取两组单位坐标，得到 (−2,1,0) 和 (1,0,1)，它们无关且生成所有解。"}]},{"title":"非齐次通解与线性流形","summary":"相容的 Ax = b 的通解等于一个特解加上 Ax = 0 的全部解。这个解集是齐次解空间的一次平移，也称仿射子空间（线性流形）。","questions":[{"prompt":"同一非齐次方程组 Ax = b 的两个解相减，所得向量仍满足 Ax = b。","options":["正确","错误"],"answer":1,"help":"对两个解的差施加矩阵 A，看看右端发生什么。","explanation":"若 Ax₁ = Ax₂ = b，则 A(x₁ − x₂) = b − b = 0。差落在对应的齐次解空间中。"},{"prompt":"Ax = b 的一个特解是 (1, 0, 1)，Ax = 0 的基础解系为 {(1, −1, 0)}。哪个式子给出非齐次通解？t 为任意实数。","options":["(t, −t, 0)","(1, 0, 1) 是唯一解","(1 + t, −t, 1)","(1 + t, −t, 1 + t)"],"answer":2,"help":"通解由固定的特解加上齐次解向量构成。","explanation":"通解是 (1,0,1) + t(1,−1,0)，按分量相加得到 (1+t,−t,1)。"},{"prompt":"当 b ≠ 0 且方程组相容时，Ax = b 的解集仍是一个线性子空间。","options":["正确","错误"],"answer":1,"help":"直接把零向量代入。","explanation":"A0 = 0，而 b ≠ 0，所以零向量不属于解集。这个解集是齐次解空间的平移。"},{"prompt":"求 x + y + z = 2、y − z = 1 的一个特解，并令 z = 0。","options":["(1, 1, 0)","(2, 1, 0)","(1, 0, 1)","(0, 1, 1)"],"answer":0,"help":"将 z = 0 代入第二式得 y，再代回第一式。","explanation":"由 y − z = 1 得 y = 1，再用 x + y + z = 2 得 x = 1，所以该特解为 (1,1,0)。"},{"prompt":"已知相容方程组 Ax = b 有两个不同解 p = (2, 1, 0)、q = (0, 2, 1)，且 Ax = 0 的解空间为一维。下列哪项给出全部解？t 可取任意实数。","options":["t(−2, 1, 1)","(2, 1, 0) + t(0, 2, 1)","只有 p、q 两点","(2, 1, 0) + t(−2, 1, 1)"],"answer":3,"help":"由 p、q 求一个非零的齐次解，再利用齐次解空间只有一维。","explanation":"q − p = (−2,1,1) 是非零齐次解，因而生成整个一维齐次解空间。以 p 为固定特解，加上该方向的任意倍数即得全体解。"}]},{"title":"含参方程组","summary":"先使用在所有参数取值下都合法的行变换，找出可能为零的候选主元。在这些临界值处分情况检查系数秩和增广秩，再用回代写解。","questions":[{"prompt":"消元遇到 λ − 1 作为候选主元时，若下一步需要除以它，应先把 λ = 1 单独列为一种情况。","options":["正确","错误"],"answer":0,"help":"初等行变换中，给一行乘以某数的前提是什么？","explanation":"当 λ = 1 时，1/(λ−1) 无定义。取 λ ≠ 1 可以继续做除法，取 λ = 1 则需直接检查消元后的那一行。"},{"prompt":"使系数矩阵 [[1,1;1,λ]] 有两个主元的 λ 的完整取值范围是什么？","options":["λ = 0","λ = 1","λ ≠ 0","λ ≠ 1"],"answer":3,"help":"用第二行减第一行，检查第二个候选主元。","explanation":"第二行变成 (0, λ−1)。第一主元为 1，第二主元存在当且仅当 λ−1 ≠ 0。"},{"prompt":"方阵的行列式在某个参数值处为 0 时，该参数值下的非齐次方程组仍可能有无穷多解。","options":["正确","错误"],"answer":0,"help":"想两条完全相同且都带非零常数项的方程。","explanation":"例如两行都是 x + y = 2，系数行列式为 0，但方程组相容并有一个自由参数。行列式为零只说明不存在唯一解。"},{"prompt":"方程组 x + y = 2、x + λy = 3 如何随 λ 变化？","options":["λ = 1 时唯一解，其余无解","λ ≠ 1 时唯一解，λ = 1 时无解","λ ≠ 1 时无穷多解，λ = 1 时唯一解","λ = 1 时无穷多解，其余唯一解"],"answer":1,"help":"第二式减第一式，比较 y 的系数和右端常数。","explanation":"作差得到 (λ−1)y = 1。λ ≠ 1 时先唯一确定 y 再唯一确定 x。λ = 1 时变为 0 = 1，因此无解。"},{"prompt":"含实参数 λ、μ 的增广矩阵为 [[1,0,1,|,1;0,1,-1,|,2;1,1,λ,|,μ]]。哪项完整写对解的分类？","options":["λ ≠ 0 时无解。λ = 0 时总有无穷多解。","λ ≠ 0 时唯一解。λ = 0 时总无解。","λ ≠ 0 时唯一解。λ = 0 且 μ = 3 时无穷多解，λ = 0 且 μ ≠ 3 时无解。","λ ≠ 0 时唯一解。λ = 0 且 μ = 3 时无解，λ = 0 且 μ ≠ 3 时无穷多解。"],"answer":2,"help":"将第三行依次减去第一、第二行，检查最后得到的是确定变量、恒等式还是矛盾式。","explanation":"第三行化为 (0,0,λ | μ−3)。λ 非零时可唯一求出 z，继而确定 x、y。λ = 0 时，μ = 3 给恒等式且 z 可自由取值，μ ≠ 3 给矛盾式。"}]},{"title":"线性方程组章末挑战","summary":"先消元判断相容性，再数自由变量。相容时，用一个特解定位解集，再用齐次解空间的基写出它的所有自由方向。","questions":[{"prompt":"若 Ax = b 有两个不同的解，则 Ax = 0 必有一个非零解。","options":["正确","错误"],"answer":0,"help":"将两个不同的解相减，观察差是否为零。","explanation":"若 p、q 是不同解，p − q ≠ 0，且 A(p − q) = Ap − Aq = b − b = 0，因此得到非零齐次解。"},{"prompt":"增广矩阵 [[1,1,0,|,1;2,2,0,|,2;0,1,1,|,3]] 对应的方程组有几个自由参数？","options":["1 个","0 个","2 个","无解"],"answer":0,"help":"查看第二行与第一行的关系，再数剩余系数行中的主元。","explanation":"第二行恰为第一行的两倍，可化成零行。其余两条独立方程给出 2 个主元，常数列没有额外主元，所以相容且有 3 − 2 = 1 个自由参数。"},{"prompt":"当 b ≠ 0 时，Ax = b 的任意两个解相加，和也一定满足原方程组。","options":["正确","错误"],"answer":1,"help":"若 p 和 q 都是解，试计算 A(p + q)。","explanation":"A(p+q) = Ap+Aq = 2b。当 b ≠ 0 时 2b ≠ b，因此和不在原解集中。"},{"prompt":"增广矩阵为 [[1,1,0,|,2;0,1,-1,|,1;1,2,-1,|,3]]。选出全部解，t 为任意实数。","options":["(1 + t, 1 − t, t)","(1, 1, 0) 是唯一解","(1 − t, 1 + t, t)","(2 − t, t, 1)"],"answer":2,"help":"比较第三行与前两行之和，再令 z = t 并回代。","explanation":"第三行恰是前两行之和，没有新增约束。第二行给 y − z = 1，第一行给 x + y = 2。令 z = t，则 y = 1+t，x = 1−t。"},{"prompt":"方程组的增广矩阵为 [[1,0,1,|,2;0,1,1,|,1;1,1,λ,|,3]]。哪项同时给出使系数矩阵降秩的 λ，以及该值下对应齐次方程组的一组基础解系？","options":["λ = 0，{(1, −1, 0)}","λ = 1，{(−1, −1, 1)}","λ = 2，{(1, 1, 1)}","λ = 2，{(−1, −1, 1)}"],"answer":3,"help":"第三行减去前两行。候选主元为零时，将常数列全设为 0，令 z = 1 求齐次方向。","explanation":"第三行变为 (0,0,λ−2 | 0)，所以降秩时 λ = 2。齐次方程在此时只有 x + z = 0 与 y + z = 0 两道独立约束，令 z = 1 得到基向量 (−1,−1,1)。"}]}]},{"id":"matrix","title":"矩阵","subtitle":"从线性映射理解矩阵的乘法、秩和逆。","reference":"上册第 5 章","levels":[{"title":"矩阵与线性映射","summary":"一个 m 行 n 列的矩阵可把 n 维列向量送到 m 维空间。矩阵第 j 列是定义域第 j 个基向量的像在目标空间所选基下的坐标。","questions":[{"prompt":"给定定义域和目标空间的基，线性映射的矩阵第 j 列可通过计算第 j 个基向量的像得到。","options":["正确","错误"],"answer":0,"help":"想想把第 j 个单位列向量乘在矩阵右边会取出什么。","explanation":"第 j 个基向量的坐标就是 eⱼ，乘 A 得到 Aeⱼ，它恰好是第 j 列。"},{"prompt":"在标准基下，F(x, y, z) = (x, z) 的矩阵是哪一个？","options":["[[1,0;0,0;0,1]]","[[1,0,0;0,1,0]]","[[1,0,0;0,0,1]]","[[1,0,1;0,0,0]]"],"answer":2,"help":"输入有三个坐标。分别代入三个标准基向量。","explanation":"三个像为 (1,0)、(0,0)、(0,1)，按顺序放成三列。矩阵有 2 行、3 列。"},{"prompt":"即使知道基中每个向量的像，也不能唯一确定线性映射。","options":["正确","错误"],"answer":1,"help":"把任意输入拆成基向量的线性组合。","explanation":"若 v = ∑ⱼ cⱼeⱼ，则 F(v) = ∑ⱼ cⱼF(eⱼ)。每个 F(eⱼ) 已知就确定了所有输入的像。"},{"prompt":"对 F(x,y) = (x − y, 2x + y, x)，标准基下的矩阵是什么？","options":["[[1,2,1;-1,1,0]]","[[1,-1;2,1;1,0]]","[[1,2;-1,1;1,0]]","[[1,-1;1,2;0,1]]"],"answer":1,"help":"把 x 的系数放在同一列，再看 y 的系数。","explanation":"第 1 列是 F(1,0) = (1,2,1)，第 2 列是 F(0,1) = (−1,1,0)。"},{"prompt":"恒等映射从标准基坐标送到基 ((1,1),(1,−1)) 下的坐标。这个映射的矩阵是什么？","options":["[[1,1;1,-1]]","[[1,0;0,1]]","[[1/2,-1/2;1/2,1/2]]","[[1/2,1/2;1/2,-1/2]]"],"answer":3,"help":"用 (1,1) 和 (1,−1) 分别表示 (1,0) 与 (0,1)。","explanation":"(1,0) 是两个新基向量和的一半，(0,1) 是两者差的一半，因此两列分别为 (1/2,1/2) 与 (1/2,−1/2)。"}]},{"title":"加法数乘与转置","summary":"同型矩阵按对应位置相加，数乘时每个元素都乘相同系数。转置交换行与列，实方阵可拆成对称部分 (A + Aᵀ)/2 和反对称部分 (A − Aᵀ)/2。","questions":[{"prompt":"只要两个矩阵的元素总数相同，它们就能相加。","options":["正确","错误"],"answer":1,"help":"比较 1×4 与 2×2。","explanation":"逐项相加要求每一个行列位置一一对应，所以行数和列数须分别相等。"},{"prompt":"A = [[1,-2;3,0]]，B = [[2,4;-1,5]]。A + 2B 等于什么？","options":["[[5,6;1,10]]","[[3,2;2,5]]","[[4,4;4,10]]","[[5,10;1,6]]"],"answer":0,"help":"先把 B 的每一项乘 2。","explanation":"2B = [[4,8;-2,10]]。逐项相加得 [[5,6;1,10]]。"},{"prompt":"对任意实方阵 A，A + Aᵀ 一定是对称矩阵。","options":["正确","错误"],"answer":0,"help":"对整个和式取一次转置。","explanation":"(A + Aᵀ)ᵀ = Aᵀ + A = A + Aᵀ，满足对称矩阵的定义。"},{"prompt":"若 A = [[1,-2;3,0]]，则 A − Aᵀ 等于什么？","options":["[[0,5;-5,0]]","[[0,1;1,0]]","[[2,1;1,0]]","[[0,-5;5,0]]"],"answer":3,"help":"检查 (1,2) 位置：从 a₁₂ 减去 a₂₁。","explanation":"Aᵀ = [[1,3;-2,0]]，故矩阵上下非对角元分别为 −5、5，对角元为零。"},{"prompt":"A = [[2,3;-1,4]]。把 A 拆成对称矩阵与反对称矩阵之和时，对称部分是哪一个？","options":["[[2,2;2,4]]","[[2,1;1,4]]","[[0,2;-2,0]]","[[4,2;2,8]]"],"answer":1,"help":"将 A 与 Aᵀ 相加后，还需要一次数乘。","explanation":"A + Aᵀ = [[4,2;2,8]]，再除以 2 得 [[2,1;1,4]]。"}]},{"title":"矩阵乘法与映射复合","summary":"AB 要求 A 的列数等于 B 的行数，结果的每项是 A 的一行与 B 的一列作乘积求和。作用在列向量上时，AB 表示先做 B，再做 A。","questions":[{"prompt":"若 A 为 2×3、B 为 3×4，则 AB 为 2×4。","options":["正确","错误"],"answer":0,"help":"把尺寸写成 (2×3)(3×4)，看哪两个维数负责匹配。","explanation":"中间两个 3 相等，乘积存在。外侧的 2 和 4 决定结果的行数与列数。"},{"prompt":"计算 [[1,2;0,-1]] [[3,1;2,4]]。","options":["[[3,2;0,-4]]","[[3,5;2,0]]","[[7,9;-2,-4]]","[[7,5;2,-4]]"],"answer":2,"help":"左上角由第一行与第一列相乘求和。","explanation":"第一行得到 (1×3 + 2×2, 1×1 + 2×4) = (7,9)，第二行是右矩阵第二行的相反数。"},{"prompt":"只要 AB 有定义，BA 就有定义。","options":["正确","错误"],"answer":1,"help":"试试刚好能相乘的 2×3 与 3×4 矩阵。","explanation":"若 A 为 2×3、B 为 3×4，AB 存在，而 BA 的中间尺寸是 4 与 2，无法相乘。"},{"prompt":"A = [[1,1;0,1]]，B = [[1,0;2,1]]。AB 的左上角与 BA 的左上角分别是多少？","options":["1 和 3","3 和 1","3 和 3","1 和 1"],"answer":1,"help":"两个结果都取第一个因子的第一行与第二个因子的第一列。","explanation":"AB 的左上角是 1×1 + 1×2 = 3，BA 的左上角是 1×1 + 0×0 = 1。"},{"prompt":"F(x,y) = (x + y,y)，G(x,y) = (x,x − y)。先做 F，再做 G，结果是什么？","options":["(2x − y,x − y)","(x + y,x + 2y)","(x,x − y)","(x + y,x)"],"answer":3,"help":"把 F 的两个输出作为 G 的两个输入。","explanation":"G(F(x,y)) = ((x+y),(x+y)−y) = (x+y,x)。使用矩阵时，乘积次序为 G 的矩阵乘 F 的矩阵。"}]},{"title":"向量组的秩","summary":"向量组的秩是其极大线性无关组所含向量个数，也就是所张成空间的维数。一个向量若能由组内其他向量线性表示，删去它会保持张成空间。","questions":[{"prompt":"同一向量组的两个极大线性无关组，可以含有不同数目的向量。","options":["正确","错误"],"answer":1,"help":"每个极大线性无关组都张成哪个空间？","explanation":"两组都张成原向量组的张成空间，且各自线性无关，都是同一空间的基，元素个数相同。"},{"prompt":"向量组 (1,0,1)、(0,1,1)、(1,1,2) 的秩是？","options":["1","2","3","0"],"answer":1,"help":"看第三个能否由前两个得到。","explanation":"第三个向量等于前两个之和。前两个线性无关，因此秩是 2。"},{"prompt":"从向量组删去一个能被其余向量线性表示的成员，秩保持不变。","options":["正确","错误"],"answer":0,"help":"删去后，原来能拼出的向量是否仍能拼出？","explanation":"被删成员可由保留成员表示，因而两组张成同一空间，维数也相同。"},{"prompt":"设 v₁=(1,2,3)，v₂=(2,4,6)，v₃=(0,1,1)，v₄=(1,3,4)。哪一组是这四个向量的极大线性无关组？","options":["{v₁,v₂}","{v₁,v₃,v₄}","{v₃}","{v₂,v₄}"],"answer":3,"help":"先找出 v₂ 与 v₁、v₄ 与前面向量的关系。","explanation":"v₂ = 2v₁，v₄ = v₁ + v₃，因此秩为 2。v₂、v₄ 不成比例，且可反推出 v₁ 与 v₃。"},{"prompt":"若 v₁、v₂ 线性无关，v₃ = 2v₁ − v₂，哪一条一定成立？","options":["{v₁,v₃} 与 {v₁,v₂} 张成同一空间","{v₂,v₃} 的秩为 1","{v₁,v₂,v₃} 的秩为 3","v₃ 必为零向量"],"answer":0,"help":"试着从 v₁、v₃ 解出 v₂。","explanation":"由 v₂ = 2v₁ − v₃ 可知两组互相线性表示。它们张成同一二维空间。"}]},{"title":"矩阵的秩与子式","summary":"矩阵的行秩和列秩相等，都等于最大非零子式的阶数，也可用阶梯形的主元数计算。对可乘的 A、B，r(AB) ≤ min(r(A),r(B))。","questions":[{"prompt":"一个矩阵秩为 3，当且仅当它的所有 3 阶子式都非零。","options":["正确","错误"],"answer":1,"help":"秩要求某个子式非零，还是要求同阶子式全部非零？","explanation":"只需存在一个非零的 3 阶子式，并且更高阶子式全为零。比如 [[1,0,0,0;0,1,0,0;0,0,1,0]] 的秩为 3，但含第 4 列的三阶子式都为零。"},{"prompt":"矩阵 [[1,2,0;0,0,1;2,4,1]] 的秩为多少？","options":["3","1","2","0"],"answer":2,"help":"试着从前两行拼出第三行。","explanation":"第 3 行等于第 1 行的 2 倍加第 2 行，第 1、2 行线性无关，所以秩是 2。"},{"prompt":"即使一个矩阵的行数与列数不同，它的行秩与列秩仍相等。","options":["正确","错误"],"answer":0,"help":"比较两种秩和最大非零子式阶数的关系。","explanation":"两种秩均等于矩阵最大非零子式的阶数，所以任意形状的矩阵都满足行秩等于列秩。"},{"prompt":"当 t 为多少时，[[1,2;t,4]] 的秩为 1？","options":["t = 2","t = 0","t = 4","t = −2"],"answer":0,"help":"先保证二阶行列式为零，再找非零元素。","explanation":"二阶行列式为 4 − 2t，只有 t = 2 时为零。左上角元素 1 非零，因此秩恰为 1。"},{"prompt":"A 为 3×4 矩阵、B 为 4×3 矩阵，且 r(A)=r(B)=3。r(AB) 的所有可能值是什么？","options":["仅 3","仅 2","0、1、2、3","2 或 3"],"answer":3,"help":"把 A 限制在 B 的像空间上，那里最多有多少维会被 A 映成零？","explanation":"B 的像维数为 3，A 的核维数为 1，故 A 在该像空间上的秩是 3 或 2。取 A=[I₃ 0]，B 的像分别取 span(e₁,e₂,e₃) 或 span(e₁,e₂,e₄)，两种秩都能实现。"}]},{"title":"用秩判断方程组的解","summary":"Ax = b 有解当且仅当 r(A) = r([A | b])。有解时，秩等于未知数个数则唯一解，否则有自由变量，自由变量个数为未知数个数减秩。","questions":[{"prompt":"给 Ax = b 增添一列 b 得到增广矩阵，若秩变大，则 b 不在 A 的列空间。","options":["正确","错误"],"answer":0,"help":"列空间是系数矩阵的列所能张成的空间。","explanation":"已有列无法线性表示 b 时，把 b 加入列向量组会让其张成空间维数增 1，因此无解。"},{"prompt":"Ax = b 有 3 个未知数，r(A) = r([A | b]) = 2。在实数域上，解的情况是什么？","options":["无解","无穷多解，有 2 个自由变量","唯一解","无穷多解，有 1 个自由变量"],"answer":3,"help":"先用两个秩判断有解，再用未知数个数减秩。","explanation":"秩相等，方程组相容。3 − 2 = 1，只有一个自由变量。"},{"prompt":"方阵 A 的行列式为零，就能断定对给定的 b，Ax = b 无解。","options":["正确","错误"],"answer":1,"help":"把 b 设为零试试。","explanation":"b = 0 时 x = 0 总是解。det A = 0 只能排除唯一解，是否有解仍要看 b 是否在 A 的列空间。"},{"prompt":"增广矩阵为 [[1,2,|,1;2,4,|,t]]，在哪个条件下方程组有解？","options":["t ≠ 2","t = 2","t = 4","对所有实数 t"],"answer":1,"help":"做 R₂ − 2R₁，看右端需满足什么。","explanation":"消元后末行是 (0,0 | t−2)。它与 0 = t−2 对应，故仅当 t = 2 时有解。"},{"prompt":"A 是 3×2 实矩阵且 r(A) = 2。b 遍取 ℝ³ 时，下列哪项正确？","options":["有些 b 有唯一解，其余 b 无解","有些 b 有无穷多解，其余 b 无解","每个 b 都有唯一解","每个 b 都有无穷多解"],"answer":0,"help":"用列空间判断哪些 b 有解，再用秩判断解是否唯一。","explanation":"A 的列空间维数为 2，只有 b 位于这个二维子空间时才有解。由于两个未知数都有主元，相容时的解唯一。"}]},{"title":"乘积的行列式与求逆","summary":"同阶方阵满足 det(AB) = det(A)det(B)。det(A) 非零时可用 A⁻¹ = adj(A)/det(A)，也可把 [A | I] 用行变换化为 [I | A⁻¹]。","questions":[{"prompt":"若方阵 A 可逆，则对任意同阶方阵 B，AB 都可逆。","options":["正确","错误"],"answer":1,"help":"试取 B 为零矩阵。","explanation":"det(AB) = det(A)det(B)。B 为零矩阵时 AB 也是零矩阵，因而不可逆。"},{"prompt":"A = [[2,1;3,2]]，A⁻¹ 等于什么？","options":["[[2,1;3,2]]","[[2,-3;-1,2]]","[[2,-1;-3,2]]","[[2,1;-3,2]]"],"answer":2,"help":"二阶求逆时交换两个对角元，改变两个非对角元的符号，再除以行列式。","explanation":"det A = 4 − 3 = 1，伴随矩阵为 [[2,-1;-3,2]]，这就是 A 的逆。"},{"prompt":"若 A、B 是同阶可逆方阵，则 (AB)⁻¹ = B⁻¹A⁻¹。","options":["正确","错误"],"answer":0,"help":"把候选逆矩阵接在 AB 的右侧，从中间约去相邻因子。","explanation":"AB(B⁻¹A⁻¹) = AIA⁻¹ = I，反向相乘同样为 I，所以给出的式子是逆矩阵。"},{"prompt":"同阶方阵 A、B 满足 det A = −2、det B = 3。det(A⁻¹Bᵀ) 是多少？","options":["−3/2","−6","3/2","−2/3"],"answer":0,"help":"逆矩阵的行列式取倒数；转置对行列式有什么影响？","explanation":"det(A⁻¹) = −1/2，det(Bᵀ) = det B = 3。相乘得到 −3/2。"},{"prompt":"设 A = [[1,1;0,1]]，B = [[3,4;1,2]]。解矩阵方程 AX = B，X 等于什么？","options":["[[3,1;1,1]]","[[2,2;1,2]]","[[4,6;1,2]]","[[3,4;0,0]]"],"answer":1,"help":"从左侧乘 A⁻¹，或者把 B 看成 AX 的两列分别消元。","explanation":"A⁻¹ = [[1,-1;0,1]]。X = A⁻¹B，相当于用 B 的第一行减第二行，得到 [[2,2;1,2]]。"}]},{"title":"分块矩阵","summary":"分块矩阵按行、列切成相容的小块；分块乘法仍遵循第 i 块行与第 j 块列的乘积和。方块上三角矩阵的行列式等于对角方块行列式的乘积。","questions":[{"prompt":"只要 AB 可乘，无论怎样对 A、B 分块，都能直接按块相乘。","options":["正确","错误"],"answer":1,"help":"A 的列分界要和 B 的哪条分界对齐？","explanation":"分块乘法要求 A 的列分块尺寸和 B 的行分块尺寸一致，否则对应的块不能一一相乘。"},{"prompt":"设 M = [[1,2,4;0,3,5;0,0,-2]]，它的左上角 2×2 子块与 −2 是对角块。det M 等于多少？","options":["6","−12","−6","−2"],"answer":2,"help":"先求左上角方块的行列式，再结合右下角。","explanation":"左上角块的行列式为 1×3=3。M 是分块上三角矩阵，所以 det M = 3×(−2)=−6。"},{"prompt":"分块矩阵 [[A,B;0,D]] 的 A、D 为可逆方块时，无论 B 的取值如何，整个矩阵都可逆。","options":["正确","错误"],"answer":0,"help":"观察分块三角行列式是否含 B。","explanation":"其行列式为 det A·det D，两者均非零，因此整块矩阵可逆。"},{"prompt":"I 和 0 均为相容的块，M = [[I,B;0,I]]。M 的逆矩阵是什么？","options":["[[I,-B;0,I]]","[[I,0;B,I]]","[[I,B;0,I]]","[[-I,B;0,-I]]"],"answer":0,"help":"在相乘结果的右上块，找一个能与 B 相消的项。","explanation":"逆的右上块取 −B，则乘积右上块为 I(−B)+BI=0，另外三块分别为 I、0、I。"},{"prompt":"对 M = [[2,1,1;2,3,1;0,1,2]]，若以左上角的 2 为主元消去它下方的 2，得到的 det M 是多少？","options":["4","6","10","8"],"answer":3,"help":"第 2 行减第 1 行后，剩余的右下 2×2 块是什么？","explanation":"对第 2 行做倍加变换后为 (0,2,0)。右下块 [[2,0;1,2]] 的行列式为 4，再乘左上块的 2，得 8。"}]},{"title":"初等矩阵与相抵","summary":"若 E 由 Rᵢ ← Rᵢ + kRⱼ 得到，EA 给 A 做同样的行变换，AE 则做 Cⱼ ← Cⱼ + kCᵢ。同型矩阵相抵当且仅当秩相同。","questions":[{"prompt":"用初等矩阵 E 左乘 A，等效于对 A 做与 E 形成方式相同的初等行变换。","options":["正确","错误"],"answer":0,"help":"把 E 的每一行看成组合 A 各行的系数。","explanation":"乘积 EA 的第 i 行是用 E 第 i 行的系数对 A 的各行作线性组合，因此和在 I 上进行的那次行变换相同。"},{"prompt":"给 2 行矩阵 A 做 R₂ ← R₂ − 3R₁，应在左边乘哪个初等矩阵？","options":["[[1,-3;0,1]]","[[1,0;-3,1]]","[[1,0;3,1]]","[[0,1;1,-3]]"],"answer":1,"help":"直接在 2 阶单位矩阵上做同样变换。","explanation":"I₂ 的第 2 行 (0,1) 减去 (1,0) 的 3 倍，变成 (−3,1)。"},{"prompt":"对 2 阶方阵 A，EA 与 AE 即使乘的是同一个初等矩阵，也总会得到相同的结果。","options":["正确","错误"],"answer":1,"help":"左乘动行，右乘动列。挑一个不与 E 交换的对角矩阵。","explanation":"取 E = [[1,0;1,1]]，A = [[1,0;0,2]]，则 EA 左下角是 1，AE 左下角是 2。"},{"prompt":"矩阵 A = [[1,2;2,4]] 通过初等行、列变换能化成哪个秩标准形？","options":["[[1,0;0,1]]","[[0,0;0,0]]","[[1,0;0,0]]","[[1,1;0,1]]"],"answer":2,"help":"找出一个非零行，再检查另一行是不是它的倍数。","explanation":"第 2 行减第 1 行的 2 倍后为零行，再用第 2 列减第 1 列的 2 倍，即得 [[1,0;0,0]]。"},{"prompt":"把可逆方阵 A 先按 E₁、再按 E₂ 所代表的初等行变换化为单位矩阵。哪个式子必等于 A⁻¹？","options":["E₂E₁","E₁E₂","E₁⁻¹E₂⁻¹","A E₂E₁"],"answer":0,"help":"第二次行变换左乘在第一次结果的外侧。","explanation":"两次变换给出 E₂E₁A = I，故整个左乘因子 E₂E₁ 就是 A⁻¹。"}]},{"title":"像空间与核空间","summary":"线性映射 T 的像空间由所有 T(v) 构成，矩阵表示中就是列空间。核空间是 T(v)=0 的解空间。像空间维数加核空间维数等于定义域维数。","questions":[{"prompt":"核空间是定义域的子空间，像空间是目标空间的子空间。","options":["正确","错误"],"answer":0,"help":"想想零向量与线性组合在映射下会得到什么。","explanation":"线性性保证核、像都含零向量并对线性组合封闭。核由输入组成，像由输出组成。"},{"prompt":"A = [[1,0,2;0,1,-1]]。下面哪个向量可以作为 ker A 的一组基中唯一的向量？","options":["(2, −1, 1)","(−2, 1, 0)","(0, 0, 1)","(−2, 1, 1)"],"answer":3,"help":"Ax=0 的两个方程给出 x₁、x₂ 与第三个坐标的关系。","explanation":"令 x₃=t，则 x₁=−2t、x₂=t，所有解都是 t(−2,1,1)。"},{"prompt":"每个线性映射的像空间都等于它的目标空间。","options":["正确","错误"],"answer":1,"help":"对一个映射到二维空间的零映射试一试。","explanation":"零映射只输出零向量。一般只有满射才具有与目标空间相等的像。"},{"prompt":"矩阵 A = [[1,2,3;2,4,6]] 对应的映射，其像空间是哪一个？","options":["span{(1,2)}","span{(1,2,3)}","ℝ²","{0}"],"answer":0,"help":"找列空间而不是行空间。","explanation":"三列都是 (1,2) 的倍数，第一列非零，因此像空间是二维目标空间中经过 (1,2) 的一条直线。"},{"prompt":"T: ℝ⁴ → ℝ³，且 dim ker T = 1。T 具有哪种性质？","options":["单射且满射","单射，非满射","满射，非单射","既非单射也非满射"],"answer":2,"help":"先求像空间维数，再与目标空间比；看看核里有没有非零向量。","explanation":"dim im T = 4−1 = 3，与目标空间同维，因此满射。核有一维，包含非零向量，因此非单射。"}]},{"title":"矩阵章末挑战","summary":"尺寸决定等式能否成立，秩和可逆性决定能否解出未知量。遇到矩阵方程，可以改看它对每一个列向量分别做了什么。","questions":[{"prompt":"若两个同阶方阵 AB = 0，则 A、B 至少有一个是零矩阵。","options":["正确","错误"],"answer":1,"help":"尝试使 B 的所有列都为 A 的非零核方向。","explanation":"取 A = [[1,0;0,0]]、B = [[0,0;0,1]]。A、B 都非零，但相乘的结果为零。"},{"prompt":"可逆方阵 A 与同阶方阵 B 满足 det A = 2、det B = −3。det(A B A⁻¹) 为多少？","options":["6","−3","−6","−3/2"],"answer":1,"help":"把三个因子的行列式相乘，留意 A 与它的逆。","explanation":"det(A)det(A⁻¹)=2×1/2=1，剩下 det B = −3。"},{"prompt":"若 A 是 m×n 的满列秩矩阵，就存在 n×m 矩阵 L 使 LA = Iₙ。","options":["正确","错误"],"answer":0,"help":"想想满列秩矩阵能化成怎样的行简化阶梯形。","explanation":"行化简能将 A 化为上方 Iₙ、下方零行的矩阵。取整个行变换乘积矩阵的前 n 行组成 L，即得 LA=Iₙ。"},{"prompt":"A = [[1,0,2;0,1,3]]。要让三行矩阵 X 满足 AX = I₂，下面哪个 X 可行？","options":["[[1,0;0,1;0,1]]","[[0,0;0,0;1,1]]","[[1,-2;0,-2;0,1]]","[[0,1;1,0;0,0]]"],"answer":2,"help":"把 X 的两列分别乘 A，结果应为 (1,0) 和 (0,1)。","explanation":"对第三个选项，(1,0,0) 送到 (1,0)，(−2,−2,1) 送到 (0,1)。所以 AX 的两列正好是 I₂ 的两列。"},{"prompt":"对任意实矩阵 A，哪个结论总成立？","options":["ker(AᵀA) = ker(A)","ker(AᵀA) = {0}","AᵀA 的秩严格大于 A 的秩","AᵀA 总是可逆"],"answer":0,"help":"若 AᵀAx = 0，考虑 xᵀAᵀAx 能写成哪个向量的长度平方。","explanation":"Ax=0 自然推出 AᵀAx=0。反过来，AᵀAx=0 导致 (Ax)ᵀ(Ax)=0，在实数域上这意味着 Ax=0。"}]}]},{"id":"quadratics","title":"二次型","subtitle":"从交叉项读出矩阵，用换元和主轴看清一个式子的形状。","reference":"下册第 9 章及第 10 章相关内容","levels":[{"title":"对称双线性函数","summary":"双线性函数 B(x, y) 固定一个变量时，对另一个变量线性。若 B(x, y) = B(y, x)，则 q(x) = B(x, x) 可以通过 B(x, y) = (q(x + y) − q(x) − q(y)) / 2 还原 B。","questions":[{"prompt":"如果 B 是双线性函数，那么 B(2x, 3y) = 6B(x, y)。","options":["正确","错误"],"answer":0,"help":"先固定 y，再固定 2x，分别把倍数提出。","explanation":"双线性给出 B(2x, 3y) = 2·B(x, 3y) = 2·3·B(x, y)。"},{"prompt":"B(x, y) = 2x₁y₁ + x₁y₂ + x₂y₁ − x₂y₂。B((1, 2), (3, −1)) 等于多少？","options":["7","9","13","15"],"answer":2,"help":"分别计算四项，留意 y₂ = −1。","explanation":"四项依次为 6、−1、6、2，总和为 13。相同下标的两项也要分别代值。"},{"prompt":"B(x, y) = x₁ + y₁ 对 x 和 y 分别是一次式，所以它是双线性函数。","options":["正确","错误"],"answer":1,"help":"固定一个 y，试着把 x 取为零向量。","explanation":"线性函数必须把零向量映到 0。固定 y₁ = 1 时，B(0, y) = 1，因此这个函数对 x 不线性。"},{"prompt":"对称双线性函数 B 对应 q(x) = 3x₁² + 4x₁x₂ + x₂²。取 e₁ = (1, 0)、e₂ = (0, 1)，B(e₁, e₂) 是多少？","options":["2","4","8","1"],"answer":0,"help":"展开 q(e₁ + e₂)，找出其中来自两次交叉作用的部分。","explanation":"q(e₁ + e₂) = 8，q(e₁) = 3，q(e₂) = 1。由对称性，8 − 3 − 1 = 2B(e₁, e₂)，故结果为 2。"},{"prompt":"哪个实双线性函数自身非零，却满足对所有 x 都有 B(x, x) = 0？","options":["B(x, y) = x₁y₁","B(x, y) = x₁y₁ − x₂y₂","B(x, y) = x₁y₂ + x₂y₁","B(x, y) = x₁y₂ − x₂y₁"],"answer":3,"help":"令 y = x 后，找能把两项恒等抵消的符号。","explanation":"x₁x₂ − x₂x₁ 恒为 0，但 B((1, 0), (0, 1)) = 1。这里交换 x、y 会变号，因此它不满足对称双线性函数的还原公式。"}]},{"title":"二次型的矩阵表示","summary":"二次型可唯一写成 xᵀAx，其中 A 为对称矩阵。对角元素直接取平方项系数，两个对称位置共同承担一个交叉项，所以各取交叉项系数的一半。","questions":[{"prompt":"若 A 对称，则 xᵀAx 中 x₁x₂ 的系数就是矩阵元素 a₁₂。","options":["正确","错误"],"answer":1,"help":"列出矩阵乘积里产生 x₁x₂ 的两个下标组合。","explanation":"a₁₂x₁x₂ 与 a₂₁x₂x₁ 合并为 (a₁₂ + a₂₁)x₁x₂。由对称性知该系数为 2a₁₂。"},{"prompt":"q(x) = x₁² − 6x₁x₂ + 2x₂² 的对称矩阵中，a₁₂ 是多少？","options":["−6","−3","3","6"],"answer":1,"help":"右上和左下两个元素要共同生成同一个交叉项。","explanation":"a₁₂ = a₂₁，展开后的交叉项系数是 2a₁₂ = −6，因此 a₁₂ = −3。"},{"prompt":"任意两个不同的实方阵 A、B，都不可能满足对所有 x 有 xᵀAx = xᵀBx。","options":["正确","错误"],"answer":1,"help":"把一个矩阵的右上角和左下角分别加上互为相反数的量。","explanation":"取 A = [[0,1;−1,0]]、B = [[0,0;0,0]]。虽然 A ≠ B，两个式子都恒等于 0。二次型的矩阵唯一性需要对称这一条件。"},{"prompt":"哪个矩阵是 q = 2x₁² − x₂² + 4x₁x₃ − 2x₂x₃ 的对称矩阵？","options":["[[2,0,4;0,−1,−2;4,−2,0]]","[[2,2,0;2,−1,−1;0,−1,0]]","[[2,0,2;0,−1,1;2,1,0]]","[[2,0,2;0,−1,−1;2,−1,0]]"],"answer":3,"help":"先填三个对角位置，再检查 x₁x₃ 和 x₂x₃ 的符号。","explanation":"三个对角元是 2、−1、0。a₁₃ = a₃₁ = 2，a₂₃ = a₃₂ = −1，另外两个位置为 0。"},{"prompt":"q = x₁² + 2x₁x₂ + x₂² + 3x₃² 对应的对称矩阵秩是多少？","options":["1","3","2","0"],"answer":2,"help":"观察对称矩阵的前两行是否独立，再看第三行。","explanation":"A = [[1,1,0;1,1,0;0,0,3]]。前两行相同，第三行和第一行线性无关，因此秩为 2。也可从 q = (x₁ + x₂)² + 3x₃² 看出只有两个独立平方项。"}]},{"title":"换元与合同","summary":"把 x = Py 代入 xᵀAx，新矩阵是 PᵀAP。P 可逆时是可反解的坐标变换，A 与 PᵀAP 合同，也有同样的秩。","questions":[{"prompt":"在可逆代换 x = Py 下，二次型矩阵从 A 变为 PᵀAP。","options":["正确","错误"],"answer":0,"help":"将 Py 代入后，先对括号里的向量作转置。","explanation":"(Py)ᵀA(Py) = yᵀPᵀAPy。左边的 Pᵀ 来自乘积转置时的顺序反转。"},{"prompt":"A = [[2,0;0,3]]，令 x₁ = y₁ + y₂、x₂ = y₂。新二次型的矩阵是什么？","options":["[[2,0;0,5]]","[[2,2;2,5]]","[[2,4;4,3]]","[[5,2;2,2]]"],"answer":1,"help":"将两个替换代入 2x₁² + 3x₂²，再读平方项和交叉项。","explanation":"代入得 2(y₁ + y₂)² + 3y₂² = 2y₁² + 4y₁y₂ + 5y₂²。交叉项的一半是 2。"},{"prompt":"两个实对称矩阵合同，即使特征值不同，矩阵的秩也一定相同。","options":["正确","错误"],"answer":0,"help":"考虑用可逆矩阵左乘或右乘时，秩会怎么变化。","explanation":"P 和 Pᵀ 都可逆，左乘或右乘它们都保秩。例如 I 与 (2I)ᵀI(2I) = 4I 合同，特征值不同，秩相同。"},{"prompt":"代换 x₁ = 2y₁ − y₂、x₂ = y₁ + y₂。若写成 x = Py，P 和 det(P) 分别是什么？","options":["[[2,1;−1,1]]，3","[[2,−1;1,1]]，1","[[2,−1;1,1]]，3","[[1,1;2,−1]]，−3"],"answer":2,"help":"第一式的 y₁、y₂ 系数排在 P 的第一行。","explanation":"P 的两行是 (2, −1) 与 (1, 1)。det(P) = 2·1 − (−1)·1 = 3，代换可逆。"},{"prompt":"把 x₁ = y₁、x₂ = y₁ 代入 q = x₁² + x₂²（变量仍记为 y₁、y₂）。下面哪项成立？","options":["代换可逆，矩阵秩为 2","代换可逆，矩阵秩为 1","代换不可逆，但矩阵秩为 2","代换不可逆，新矩阵的秩为 1"],"answer":3,"help":"看能否从 x 恢复 y₂，再写出代入后的 q。","explanation":"两个 x 分量都不含 y₂，因而无法恢复 y₂。代入得 2y₁²，新矩阵为 [[2,0;0,0]]，秩由 2 降为 1。"}]},{"title":"配方法与同步行列变换","summary":"先从含平方项的变量配出一个完全平方，再处理剩余变量。对称矩阵也可对第 j 行做初等变换，随后对第 j 列作相同的对应变换，使矩阵仍保持合同。","questions":[{"prompt":"将第 1 行的 k 倍加到第 2 行后，再将第 1 列的 k 倍加到第 2 列，是一次合同变换。","options":["正确","错误"],"answer":0,"help":"若行变换是左乘 E，想想对应的列变换在右边乘什么。","explanation":"行变换为 E·A，配对列变换得到 EAEᵀ。取 P = Eᵀ 即得 PᵀAP，且 E 可逆。"},{"prompt":"把 x² + 6xy + 5y² 配方，结果是什么？","options":["(x + 3y)² + 5y²","(x + 6y)² − y²","(x + 3y)² − 4y²","(x + y)² + 4y²"],"answer":2,"help":"配方内 y 的系数取交叉项系数的一半，再核对多出多少 y²。","explanation":"(x + 3y)² = x² + 6xy + 9y²。原式只有 5y²，所以要减去 4y²。"},{"prompt":"只有交叉项的实二次型 2xy 无法通过可逆线性代换化为平方项的和或差。","options":["正确","错误"],"answer":1,"help":"利用平方差恒等式，将 x + y 和 x − y 组合在一起。","explanation":"2xy = ((x + y)² − (x − y)²) / 2。取新变量 u = x + y、v = x − y，两式可反解出 x、y。"},{"prompt":"对 q = 2xy 使用 x = u + v、y = u − v，得到什么？","options":["2u² − 2v²","u² − v²","2u² + 2v²","4uv"],"answer":0,"help":"代入后识别 (u + v)(u − v)，还要保留原式前面的系数。","explanation":"2xy = 2(u + v)(u − v) = 2u² − 2v²。两个平方项符号相反，因此 q 可取正值也可取负值。"},{"prompt":"从 A = [[1,2;2,3]] 出发，先做 R₂ ← R₂ − 2R₁，再做 C₂ ← C₂ − 2C₁，结果是什么？","options":["[[1,2;0,−1]]","[[1,0;0,−1]]","[[1,0;0,1]]","[[1,0;0,3]]"],"answer":1,"help":"先记下行变换后的第二行，再用更新后的第一列完成列变换。","explanation":"行变换得 [[1,2;0,−1]]。用第二列减第一列的 2 倍，得到 [[1,0;0,−1]]。配对操作同时消去了两个交叉位置。"}]},{"title":"规范形与惯性定理","summary":"实二次型可归一为若干 +1、−1、0 对角项，三种数目的组合在合同下保持不变。复数域可把每个非零平方项都归一为 +1，合同类由秩决定。","questions":[{"prompt":"在复数域上，变量数与秩都相同的两个二次型，仍需比较正、负惯性指数才能判断是否合同。","options":["正确","错误"],"answer":1,"help":"想想复数域中的 x² 和 −x² 能不能互换。","explanation":"复数域的非零系数都有非零平方根，可把所有非零平方项都缩放为系数 1。因此同变量数且同秩就合同。"},{"prompt":"实二次型的对角矩阵是 diag(−9, 4, −1, 0)。正、负、零平方项的个数依次是多少？","options":["(2, 1, 1)","(1, 3, 0)","(1, 1, 2)","(1, 2, 1)"],"answer":3,"help":"只数符号和零项，系数绝对值不会影响计数。","explanation":"4 为正，−9 与 −1 为负，最后一项为 0，因此计数为 (1, 2, 1)。实惯性定理保证可逆换元后计数不变。"},{"prompt":"在实数域上，两个同阶实对称矩阵秩相同就一定合同。","options":["正确","错误"],"answer":1,"help":"比较一元二次型 x² 与 −x²，考虑非零实数的平方符号。","explanation":"x² 和 −x² 的秩都为 1。任意实可逆换元 x = cy 都有 c² > 0，不能把平方项的正负号互换，因此二者不合同。"},{"prompt":"在复数域上，哪种代换能把 −4x² + 9y² 化成 u² + v²？这里 i² = −1。","options":["x = u/2，y = v/3","x = iu/2，y = v/3","x = iu/4，y = v/9","x = u/2，y = iv/3"],"answer":1,"help":"分别令 −4x² 和 9y² 的新系数等于 1，注意 i 的平方。","explanation":"−4(iu/2)² = u²，而 9(v/3)² = v²。两个缩放系数都非零，因此是可逆复线性代换。"},{"prompt":"在实数域上，哪一个矩阵与 diag(−2, 3, 0, 7) 合同？","options":["diag(0, 5, −8, 1)","diag(1, 5, 8, 0)","diag(0, 5, −8, −1)","diag(0, 0, −8, 1)"],"answer":0,"help":"给两边分别记下正、负和零对角元的个数。","explanation":"目标矩阵有 2 个正、1 个负、1 个零。diag(0, 5, −8, 1) 的计数相同，可通过交换变量和把非零系数缩放至 ±1 得到同一规范形。"}]},{"title":"正定与负定","summary":"实二次型对每个非零向量都严格为正时是正定，严格为负时是负定。对实对称矩阵，正定当且仅当所有顺序主子式为正；负定可对 −A 使用同一判据。","questions":[{"prompt":"若二次型 q 在每个非零向量上取值都大于 0，那么 q 是正定的，即使 q(0) = 0。","options":["正确","错误"],"answer":0,"help":"正定的严格不等式约束了哪些向量？","explanation":"任意二次型在零向量上都取 0。正定要求 q(x) > 0 只针对 x ≠ 0，因此符合条件。"},{"prompt":"实对称矩阵 [[2,2;2,t]] 在什么条件下正定？","options":["t ≥ 2","t > 0","t > 2","t \u003c 2"],"answer":2,"help":"检查一阶顺序主子式，以及整个矩阵的行列式。","explanation":"一阶顺序主子式为 2 > 0。二阶顺序主子式为 2t − 4，要严格大于 0，故 t > 2。t = 2 时存在非零向量使二次型取 0。"},{"prompt":"实对称矩阵的行列式大于 0，就可以判定对应二次型是正定的。","options":["正确","错误"],"answer":1,"help":"试找一个对角元都为负的二阶对角矩阵。","explanation":"A = diag(−1, −1) 有 det(A) = 1，但 q(x) = −x₁² − x₂² 对非零 x 严格为负。正定需要每个顺序主子式都大于 0。"},{"prompt":"A = [[−2,1,0;1,−2,0;0,0,−1]]。q(x) = xᵀAx 属于哪种类型？","options":["负定","半负定但不负定","正定","不定"],"answer":0,"help":"对 −A 检查前三个顺序主子式是否都大于 0。","explanation":"−A 的三个顺序主子式依次为 2、3、3，全都大于 0。所以 −q 正定，q 负定。"},{"prompt":"设 T 是实 m×n 矩阵。TᵀT 什么时候正定？","options":["只要 T 中有非零元素","当且仅当 T 的列向量线性无关","只要 T 有 n 列","当且仅当 T 的每一行都非零"],"answer":1,"help":"将 xᵀTᵀTx 看作 Tx 与自身的内积，考虑什么时候取零。","explanation":"xᵀTᵀTx = ‖Tx‖²。它对所有非零 x 严格为正，等价于 Tx = 0 只有零解，也等价于 T 的列向量线性无关。"}]},{"title":"半正定与不定","summary":"半正定允许非零向量取零值，不定则需要找到正值和负值。实对称矩阵半正定可由全部主子式非负判定，也可由特征值全非负判定。","questions":[{"prompt":"q(x, y) = (x − y)² 的二次型是半正定的。","options":["正确","错误"],"answer":0,"help":"平方可能是负的吗？试试 x = y ≠ 0。","explanation":"平方值总是非负。取 (1, 1) 时 q = 0，因此它半正定且不正定。"},{"prompt":"实二次型 q = −(x₁ − x₂)² 属于哪种类型？","options":["正定","负定","不定","半负定但不负定"],"answer":3,"help":"检查取值的符号，并试一个两个分量相等的非零向量。","explanation":"−(x₁ − x₂)² 始终不大于 0，并在非零向量 (1, 1) 上取 0。因此 q 半负定，在 (1, 1) 处达不到负定要求的严格不等式。"},{"prompt":"实对称矩阵的每个顺序主子式都非负，就可以判定它半正定。","options":["正确","错误"],"answer":1,"help":"考虑一个首行首列都为零的二阶对角矩阵。","explanation":"A = diag(0, −1) 的两个顺序主子式都是 0，仍有 q(0, 1) = −1。半正定的主子式判据要求检查所有主子式，包括第二个对角位置。"},{"prompt":"使矩阵 [[1,t;t,4]] 半正定的实数 t 的完整取值范围是什么？","options":["−2 \u003c t \u003c 2","t ≥ 0","−2 ≤ t ≤ 2","t ≤ 2"],"answer":2,"help":"它的两个一阶主子式固定为正，再看二阶主子式的非严格不等式。","explanation":"一阶主子式为 1 和 4。二阶主子式为 4 − t²，只有 |t| ≤ 2 时非负。边界值让秩下降，但二次型仍非负。"},{"prompt":"q = x² + 4xy + y² 的两个平方项系数都为正。哪一组选点能证实 q 不定？","options":["(1, 0) 与 (0, 1)","(1, 1) 与 (1, −1)","(1, 1) 与 (−1, −1)","(1, −1) 与 (−1, 1)"],"answer":1,"help":"试着让交叉项分别取较大的正值和较小的负值。","explanation":"q(1, 1) = 6，q(1, −1) = −2，正负值都存在，因此 q 不定。只看平方项的系数会忽略交叉项的作用。"}]},{"title":"对称变换与特征方向","summary":"实对称矩阵在标准内积下满足 ⟨Ax, y⟩ = ⟨x, Ay⟩。不同特征值的特征向量相互正交；同一特征空间中可以选取标准正交基。","questions":[{"prompt":"实对称矩阵的两个特征向量若分别对应不同特征值，就一定相互正交。","options":["正确","错误"],"answer":0,"help":"把 Ax = λx 和 Ay = μy 代入 ⟨Ax, y⟩ = ⟨x, Ay⟩。","explanation":"对称性给出 λ⟨x, y⟩ = μ⟨x, y⟩。由于 λ ≠ μ，只能有 ⟨x, y⟩ = 0。"},{"prompt":"对 A = [[2,1;1,2]]，向量 v = (1, −1) 对应的特征值是多少？","options":["−1","2","3","1"],"answer":3,"help":"先算 Av，再和 v 的每个分量对照。","explanation":"Av = (2 − 1, 1 − 2) = (1, −1) = v，因此特征值是 1。"},{"prompt":"同一特征值的两个线性无关的特征向量，可以在它们张成的空间内正交化，且所得非零向量仍对应原特征值。","options":["正确","错误"],"answer":0,"help":"正交化只用原来的两个向量作线性组合。想想这种组合是否留在原特征空间。","explanation":"原特征值为 λ 时，这两个向量都在 Ax = λx 的解空间里。正交化所得向量仍在该空间，因此仍对应 λ，并且可以归一化成单位向量。"},{"prompt":"在 x² + y² = 1 上，q = 3x² + 2xy + 3y² 的最大值是多少？","options":["3","4","5","6"],"answer":1,"help":"用 (x − y)² ≥ 0 约束 2xy，再选一点让等号成立。","explanation":"q = 3 + 2xy，而 (x − y)² ≥ 0 给出 2xy ≤ x² + y² = 1。在 x = y = 1/√2 时达到 q = 4，对应矩阵的最大特征值。"},{"prompt":"实对称矩阵 A、B 各自表示对称变换。复合矩阵 AB 什么时候也表示对称变换？","options":["总是","当且仅当 A = B","当且仅当 AB = BA","只要 A 和 B 的行列式都非零"],"answer":2,"help":"比较 AB 的转置与 AB 本身，利用 A 和 B 的对称性。","explanation":"(AB)ᵀ = BᵀAᵀ = BA。AB 对称恰好要求 (AB)ᵀ = AB，即 BA = AB。"}]},{"title":"正交对角化与主轴","summary":"实对称矩阵可选取一组标准正交的特征向量作 Q 的列，得到 QᵀAQ = Λ。因为 Q 不改变长度和角度，特征方向给出二次型的主轴。","questions":[{"prompt":"如果 Q 是正交矩阵，那么 QᵀAQ 既与 A 合同，也与 A 相似。","options":["正确","错误"],"answer":0,"help":"正交矩阵 Q 的转置和逆有什么关系？","explanation":"Qᵀ = Q⁻¹，因此同一个式子既有 QᵀAQ 的合同形式，也有 Q⁻¹AQ 的相似形式。"},{"prompt":"A = [[2,1;1,2]]。按特征值 3、1 的顺序，哪一组向量能作为正交对角化矩阵的两列？","options":["(1, 1)，(1, −1)","(1, −1)/√2，(1, 1)/√2","(1, 0)，(0, 1)","(1, 1)/√2，(1, −1)/√2"],"answer":3,"help":"检查特征值顺序、内积和两个向量的长度。","explanation":"A(1, 1) = 3(1, 1)，A(1, −1) = (1, −1)。它们的内积为 0、长度都为 √2，分别除以 √2 即得到所需两列。"},{"prompt":"任意可逆代换化出的二次型对角系数，都是原矩阵的特征值。","options":["正确","错误"],"answer":1,"help":"试对 q = x² 作普通缩放 x = 2u。","explanation":"x = 2u 后得到 4u²，原矩阵 [[1]] 的特征值为 1。正交对角化时得到的对角系数才必然是原矩阵的特征值。"},{"prompt":"A = [[4,2;2,4]]。Q 的两列依次为 (1, −1)/√2 和 (1, 1)/√2。QᵀAQ 是什么？","options":["diag(6, 2)","diag(4, 4)","diag(2, 6)","diag(−2, 6)"],"answer":2,"help":"分别对 Q 的两列计算 Av = λv，并保留原列顺序。","explanation":"A(1, −1) = 2(1, −1)，A(1, 1) = 6(1, 1)。Q 的列已归一化，因此 QᵀAQ = diag(2, 6)。"},{"prompt":"椭圆 3x² + 2xy + 3y² = 12 的长半轴沿哪个方向，长度是多少？","options":["(1, 1) 方向，√3","(1, −1) 方向，√6","(1, −1) 方向，√3","(1, 1) 方向，√6"],"answer":1,"help":"主轴方向是矩阵的特征方向，较小的正系数允许该坐标取得更大的绝对值。","explanation":"对应矩阵 [[3,1;1,3]] 在 (1, 1)、(1, −1) 方向的特征值分别是 4、2。沿后一主轴有 2v² = 12，所以长半轴长 √6。"}]},{"title":"二次曲线化简","summary":"先用正交坐标变换消交叉项，再对保有平方项的坐标配方。看剩余常数和线性项，就能区分椭圆、双曲线、抛物线及退化情形。","questions":[{"prompt":"只需平移坐标原点，就能消掉二次曲线方程中非零的 xy 交叉项。","options":["正确","错误"],"answer":1,"help":"把 x = u + a、y = v + b 代入 xy，观察 uv 的系数。","explanation":"(u + a)(v + b) 的二次项仍是 uv。平移只可能改变一次项和常数项，消交叉项通常要用正交坐标变换。"},{"prompt":"把 x² + 4y² − 2x + 8y = 11 化为中心形式，得到什么？","options":["(x − 1)² + 4(y + 1)² = 16","(x + 1)² + 4(y − 1)² = 16","(x − 1)² + 4(y + 1)² = 11","(x − 1)² + 4(y − 1)² = 6"],"answer":0,"help":"将 y 的两项先提出系数 4，再分别配方。","explanation":"x² − 2x = (x − 1)² − 1，4y² + 8y = 4(y + 1)² − 4。把 −1 与 −4 移到右边，常数变成 16。"},{"prompt":"二次部分的对称矩阵行列式小于 0，就能保证曲线是非退化双曲线。","options":["正确","错误"],"answer":1,"help":"看方程 xy = 0 的实际图像。矩阵的非对角元各是多少？","explanation":"xy = 0 的矩阵 [[0,1/2;1/2,0]] 的行列式是 −1/4。图像却是两条相交坐标轴，因此还要检查平移后的常数。"},{"prompt":"将 x² − 4y² − 2x − 8y − 7 = 0 配方后，哪一式与原方程等价？","options":["(x − 1)² − 4(y + 1)² = 4","(x − 1)² − 4(y − 1)² = 4","(x + 1)² − 4(y + 1)² = 0","(x − 1)² − 4(y + 1)² = 12"],"answer":0,"help":"对 −4y² − 8y 先提出 −4，留意补进去的常数乘了负系数。","explanation":"x² − 2x = (x − 1)² − 1，而 −4y² − 8y = −4(y + 1)² + 4。加上原来的 −7，左侧常数合计为 −4。"},{"prompt":"曲线 x² + 2xy + y² − 4x + 4y = 0 是哪种类型？","options":["椭圆","非退化双曲线","两条平行直线","抛物线"],"answer":3,"help":"用一个坐标表示 x + y，另一个表示 x − y。","explanation":"令 u = (x + y)/√2、v = (x − y)/√2。方程成为 2u² − 4√2v = 0，即 u² = 2√2v。一个坐标是二次而另一个是一次，这是抛物线。"}]},{"title":"二次型章末挑战","summary":"串联矩阵表示、合同、正定判别和曲线化简。遇到结论题，先确认数域、变换类型和是否允许零值。","questions":[{"prompt":"同阶的两个实对称矩阵，若秩和负惯性指数都相同，则两者合同。","options":["正确","错误"],"answer":0,"help":"给出秩和负平方项个数后，还能不能确定正平方项个数？","explanation":"秩 r 等于正、负平方项个数之和，因此正的个数等于 r 减去负的个数。阶数相同也保证了零项数相同，故两者有同一实规范形。"},{"prompt":"设 A = [[2,1;1,2]]，P = [[1,2;0,3]]。变换 x = Py 后的新矩阵行列式是多少？","options":["3","9","27","81"],"answer":2,"help":"用行列式的乘积规则计算 det(PᵀAP)，不用逐项乘出新矩阵。","explanation":"det(A) = 3，det(P) = 3，det(Pᵀ) = 3，因此 det(PᵀAP) = 3·3·3 = 27。"},{"prompt":"若一个实对称矩阵有正、负两种特征值，对应的二次型经过任意可逆实换元仍然不定。","options":["正确","错误"],"answer":0,"help":"将特征值符号与规范形的惯性指数对应起来，再考虑合同保留什么。","explanation":"正交对角化表明这种矩阵至少有一个正平方项和一个负平方项。可逆实换元保持这两个惯性指数，因此新变量下仍可取到正值和负值。"},{"prompt":"对哪些实数 t，q = 2x² + 4xy + (t + 2)y² 是正定二次型？","options":["t ≥ 0","t > 0","t > −2","t \u003c 0"],"answer":1,"help":"对 x 配方后，看剩余 y² 的系数何时严格为正。","explanation":"q = 2(x + y)² + ty²。变量 (x + y, y) 来自可逆代换，两项系数都严格为正当且仅当 t > 0。"},{"prompt":"下面哪一个矩阵与 q = x₁² + 2x₁x₂ + x₂² − x₃² 的对称矩阵在实数域合同？","options":["diag(1, 1, 0)","diag(1, −1, −1)","diag(0, −1, −1)","diag(1, −1, 0)"],"answer":3,"help":"先合并前三项，再补一个独立的坐标以确保换元可逆。","explanation":"q = (x₁ + x₂)² − x₃²。取 u = x₁ + x₂、v = x₃、w = x₂，可从 (u, v, w) 恢复原变量。新矩阵为 diag(1, −1, 0)。"}]}]}]
+</script>
+  <script>
+(function () {
+  "use strict";
+
+  const themes = {
+    det: { symbol: "|A|", accent: "#a5f2bc", tone: "#243b42" },
+    systems: { symbol: "Ax = b", accent: "#a9d9ff", tone: "#233a57" },
+    matrix: { symbol: "AB", accent: "#cdb9ff", tone: "#393054" },
+    quadratics: { symbol: "xᵀAx", accent: "#ffca91", tone: "#4b3543" },
+  };
+
+  const demos = {
+    det: [
+      ["从行列式开始", "D = det [[0,2,1;1,3,0;2,1,1]]。先把非零元素换到左上角，作为消元的主元。"],
+      ["交换两行并记一个负号", "交换第 1、2 行，得到 det [[1,3,0;0,2,1;2,1,1]] = −D。"],
+      ["用倍加把主元下方变成零", "第 3 行减去第 1 行的 2 倍，再加第 2 行的 5/2 倍。两次倍加都保持行列式的值，得到 det [[1,3,0;0,2,1;0,0,7/2]]。"],
+      ["乘对角线并恢复符号", "上三角行列式等于 1 × 2 × 7/2 = 7。只有第一步换行改变了符号，所以 D = −7。"],
+    ],
+    systems: [
+      ["写出增广矩阵", "x + 2y + z = 4，2x + 5y + 3z = 10。\n增广矩阵是 [[1,2,1,|,4;2,5,3,|,10]]。"],
+      ["消去主元下方的系数", "第 2 行减去第 1 行的 2 倍，得到 [[1,2,1,|,4;0,1,1,|,2]]。现在能先读出 y + z = 2。"],
+      ["让自由变量作参数", "x、y 所在的列有主元，z 所在的列没有主元。令 z = t，就得到 y = 2 − t。"],
+      ["回代并写出通解", "x = 4 − 2(2 − t) − t = t。因此 (x, y, z) = (0, 2, 0) + t(1, −1, 1)，t 为任意实数。"],
+    ],
+    matrix: [
+      ["把单位矩阵接到右边", "要求 A = [[1,2;1,3]] 的逆，先写成 [A | I] = [[1,2,|,1,0;1,3,|,0,1]]。"],
+      ["让左下角变成零", "第 2 行减第 1 行，得到 [[1,2,|,1,0;0,1,|,-1,1]]。右半边也执行同一次行变换。"],
+      ["把左边化成单位矩阵", "第 1 行减去第 2 行的 2 倍，得到 [[1,0,|,3,-2;0,1,|,-1,1]]。此时右半边是 A⁻¹ = [[3,-2;-1,1]]。"],
+      ["用矩阵乘法复核", "将 A 和右半边相乘，得到 [[1,2;1,3]] [[3,-2;-1,1]] = [[1,0;0,1]]。"],
+    ],
+    quadratics: [
+      ["识别交叉项", "在 q(x,y) = 2x² + 4xy + y² 中，4xy 是交叉项。先提出前两项的公因子 2。"],
+      ["配成完全平方", "2x² + 4xy = 2[(x + y)² − y²]，再与原来的 y² 合并，得到 q = 2(x + y)² − y²。"],
+      ["把平方里的式子当成新变量", "令 u = x + y，v = y。这个变换可逆，旧变量可以由 x = u − v，y = v 找回。"],
+      ["从标准形读出性质", "q = 2u² − v²。取 (u,v) = (1,0) 得正值，取 (0,1) 得负值，所以它是不定二次型。"],
+    ],
+  };
+
+  const bank = JSON.parse(document.querySelector("#question-bank").textContent);
+  const levelById = new Map();
+  const questionById = new Map();
+  const chapterById = new Map();
+
+  for (const chapter of bank) {
+    chapterById.set(chapter.id, chapter);
+    chapter.levels.forEach((level, index) => {
+      level.id = `${chapter.id}-${index + 1}`;
+      level.index = index;
+      level.chapter = chapter;
+      level.challenge = index === chapter.levels.length - 1;
+      levelById.set(level.id, level);
+      level.questions.forEach((question, questionIndex) => {
+        question.id = `${level.id}-${questionIndex + 1}`;
+        question.level = level;
+        questionById.set(question.id, question);
+      });
+    });
+  }
+
+  const storageKey = "algebra-quest-chen-3-v1";
+  const activeKey = `${storageKey}-active`;
+  const main = document.querySelector("#main");
+  const reviewCount = document.querySelector("#review-count");
+  const hudCount = document.querySelector("#hud-count");
+  const saveStatus = document.querySelector("#save-status");
+  const mapNav = document.querySelector("#map-nav");
+  const reviewNav = document.querySelector("#review-nav");
+  let canStore = true;
+  let state = loadState();
+  let demoStep = 0;
+  let view = initialView();
+
+  function emptyState() {
+    return { best: {}, wrong: {}, drafts: {} };
+  }
+
+  function initialView() {
+    try {
+      const key = sessionStorage.getItem(activeKey);
+      if (key && Object.hasOwn(state.drafts, key)) return { name: "quiz", key };
+    } catch {
+      // The chapter map still offers any saved draft.
+    }
+    return { name: "home" };
+  }
+
+  function isRecord(value) {
+    return value !== null && typeof value === "object" && !Array.isArray(value);
+  }
+
+  function loadState() {
+    const fresh = emptyState();
+    let savedText;
+    try {
+      savedText = localStorage.getItem(storageKey);
+    } catch {
+      canStore = false;
+      return fresh;
+    }
+
+    try {
+      const saved = JSON.parse(savedText);
+      if (!isRecord(saved)) return fresh;
+
+      if (isRecord(saved.best)) {
+        for (const [id, score] of Object.entries(saved.best)) {
+          const level = levelById.get(id);
+          if (level && Number.isInteger(score) && score >= 0 && score <= level.questions.length) fresh.best[id] = score;
+        }
+      }
+
+      if (isRecord(saved.wrong)) {
+        for (const [id, flag] of Object.entries(saved.wrong)) {
+          if (flag === true && questionById.has(id)) fresh.wrong[id] = true;
+        }
+      }
+
+      if (isRecord(saved.drafts)) {
+        for (const [key, draft] of Object.entries(saved.drafts)) {
+          const level = levelById.get(key);
+          if (!level && key !== "review") continue;
+          if (!isRecord(draft) || !Array.isArray(draft.answers)) continue;
+          const ids = level ? level.questions.map(question => question.id) : draft.ids;
+          if (!Array.isArray(ids) || !ids.length || !ids.every(id => questionById.has(id))) continue;
+          if (new Set(ids).size !== ids.length) continue;
+          const cursor = draft.cursor;
+          if (!Number.isInteger(cursor) || cursor < 0 || cursor >= ids.length) continue;
+          if (draft.answers.length < cursor || draft.answers.length > cursor + 1) continue;
+          const validAnswers = draft.answers.every((answer, index) =>
+            Number.isInteger(answer) && answer >= 0 && answer < questionById.get(ids[index]).options.length
+          );
+          if (!validAnswers) continue;
+          fresh.drafts[key] = {
+            ids, cursor, answers: draft.answers, hint: draft.hint === true,
+            updated: Number.isFinite(draft.updated) ? draft.updated : 0,
+          };
+        }
+      }
+    } catch {
+      return fresh;
+    }
+    return fresh;
+  }
+
+  function persist() {
+    if (canStore) {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(state));
+      } catch {
+        canStore = false;
+      }
+    }
+    updateHeader();
+  }
+
+  function escape(text) {
+    const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+    return String(text).replace(/[&<>"']/g, character => entities[character]);
+  }
+
+  function rich(text) {
+    const plain = value => escape(value).replace(/\n/g, "<br>");
+    let html = "";
+    let offset = 0;
+    for (const match of text.matchAll(/(det[ \t]+)?\[\[([^\]\r\n]+)\]\]/gi)) {
+      const [original, determinant, content] = match;
+      const start = match.index;
+      html += plain(text.slice(offset, start));
+      offset = start + original.length;
+      const rows = content.split(";").map(row => row.split(",").map(cell => cell.trim()));
+      const columnCount = rows[0].length;
+      if (!columnCount || rows.some(row => row.length !== columnCount)) {
+        html += plain(original);
+        continue;
+      }
+      const mathName = determinant ? "行列式" : "矩阵";
+      const label = `${mathName}，${rows.map(row => row.map(cell => cell === "|" ? "分隔" : cell).join("，")).join("；")}`;
+      const cells = rows.flat().map(cell => cell === "|" ?
+        '<span class="array-bar"></span>' : `<span>${escape(cell)}</span>`).join("");
+      html += `<span class="form-array${determinant ? " determinant" : ""}" role="img" aria-label="${escape(label)}"><span class="array-grid" aria-hidden="true" style="grid-template-columns:repeat(${columnCount},auto)">${cells}</span></span>`;
+    }
+    return html + plain(text.slice(offset));
+  }
+
+  function starsFor(score) {
+    return Math.max(0, (score ?? 0) - 2);
+  }
+
+  function starMarkup(count, extraClass = "") {
+    const icons = Array.from({ length: 3 }, (_, index) =>
+      `<span class="${index < count ? "lit" : ""}" aria-hidden="true">${index < count ? "★" : "☆"}</span>`
+    ).join("");
+    return `<span class="stars ${extraClass}" aria-label="${count} 星" role="img">${icons}</span>`;
+  }
+
+  function isPassed(level) {
+    return starsFor(state.best[level.id]) > 0;
+  }
+
+  function progress(chapter) {
+    return chapter.levels.filter(level => !level.challenge && isPassed(level)).length;
+  }
+
+  function challengeOpen(chapter) {
+    return progress(chapter) === chapter.levels.length - 1;
+  }
+
+  function isUnlocked(level) {
+    return !level.challenge || challengeOpen(level.chapter);
+  }
+
+  function track(value, max, label) {
+    return `<span class="track" role="progressbar" aria-label="${label}" aria-valuenow="${value}" aria-valuemin="0" aria-valuemax="${max}"><span style="width:${value * 100 / max}%"></span></span>`;
+  }
+
+  function themeStyle(chapter) {
+    const { accent, tone } = themes[chapter.id];
+    return `--accent:${accent};--tone:${tone}`;
+  }
+
+  function button(label, action, options = {}) {
+    const { primary = false, key = "", arrow = false, disabled = false } = options;
+    return `<button class="btn${primary ? " btn-primary" : ""}" type="button" data-action="${action}"${key ? ` data-key="${key}"` : ""}${disabled ? " disabled" : ""}>${label}${arrow ? ' <span aria-hidden="true">→</span>' : ""}</button>`;
+  }
+
+  function backButton(label, action, key = "") {
+    return `<button class="quiet back" type="button" data-action="${action}"${key ? ` data-key="${key}"` : ""}><span aria-hidden="true">←</span> ${label}</button>`;
+  }
+
+  function updateHeader() {
+    reviewCount.textContent = Object.keys(state.wrong).length;
+    hudCount.textContent = `${Array.from(levelById.values()).filter(isPassed).length} / ${levelById.size}`;
+    saveStatus.textContent = canStore ? "进度保存在当前浏览器" : "浏览器存储不可用，本次练习仍可继续";
+    if (view.name === "home") mapNav.setAttribute("aria-current", "page");
+    else mapNav.removeAttribute("aria-current");
+    if (view.name === "review") reviewNav.setAttribute("aria-current", "page");
+    else reviewNav.removeAttribute("aria-current");
+  }
+
+  function homeStart() {
+    const paused = Object.entries(state.drafts).filter(([key]) => levelById.has(key))
+      .sort((left, right) => right[1].updated - left[1].updated);
+    if (paused.length) return { label: "继续闯关", key: paused[0][0] };
+    const next = Array.from(levelById.values()).find(level => isUnlocked(level) && !isPassed(level));
+    const first = bank[0].levels[0];
+    if (!next) return { label: "重玩第一关", key: first.id };
+    return { label: next === first ? "开始第一关" : "继续闯关", key: next.id };
+  }
+
+  function renderHome() {
+    const target = homeStart();
+    const chapterCards = bank.map(chapter => {
+      const passed = progress(chapter);
+      const total = chapter.levels.length - 1;
+      return `<button class="chapter-card" style="${themeStyle(chapter)}" type="button" data-action="chapter" data-key="${chapter.id}">
+        <span class="card-head"><span class="symbol" aria-hidden="true">${themes[chapter.id].symbol}</span><span class="chapter-ref">${escape(chapter.reference)}</span></span>
+        <span class="card-title">${chapter.title}</span>
+        <span class="card-description">${escape(chapter.subtitle)}</span>
+        <span class="card-progress"><span>知识点</span><b>${passed} / ${total}</b></span>
+        ${track(passed, total, "知识点进度")}
+      </button>`;
+    }).join("");
+
+    main.innerHTML = `<section class="hero" aria-labelledby="screen-title">
+      <div class="hero-copy">
+        <h1 id="screen-title" tabindex="-1">高等代数<span>闯关练习</span></h1>
+        <p class="hero-edition">陈志杰《高等代数与解析几何》第三版</p>
+        <p class="hero-description">每关 5 题。答完看推导，卡住就点提示。</p>
+        <div class="actions hero-actions">
+          ${button(target.label, "level", { primary: true, key: target.key, arrow: true })}
+          <button class="btn" type="button" data-action="jump">选章节 <span aria-hidden="true">↓</span></button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="blueprint"></div><div class="orbit"></div><div class="orbit second"></div>
+        <div class="tiles"><span class="tile">|A|</span><span class="tile">Ax</span><span class="tile">AB</span><span class="tile">x²</span></div>
+        <i class="spark one"></i><i class="spark two"></i><i class="spark three"></i>
+      </div>
+    </section>
+    <section aria-labelledby="map-title">
+      <div class="section-heading"><h2 id="map-title" tabindex="-1">章节地图</h2><p>40 个知识点 · 4 个挑战 · 220 题</p></div>
+      <div class="chapter-grid">${chapterCards}</div>
+    </section>`;
+  }
+
+  function renderChapter(chapter) {
+    const passed = progress(chapter);
+    const total = chapter.levels.length - 1;
+    const cards = chapter.levels.map(level => {
+      const open = isUnlocked(level);
+      const best = state.best[level.id];
+      const draft = state.drafts[level.id];
+      const marker = level.challenge ? "◆" : String(level.index + 1).padStart(2, "0");
+      let detail = "5 题";
+      if (!open) detail = `还需通过 ${total - passed} 个知识点`;
+      else if (draft) detail = `续答 · 第 ${draft.cursor + 1} 题`;
+      else if (best !== undefined) detail = `最佳 ${best} / ${level.questions.length}`;
+      return `<button class="level-card${level.challenge ? " challenge" : ""}" type="button" data-action="level" data-key="${level.id}"${open ? "" : " disabled"}>
+        <span class="level-number" aria-hidden="true">${marker}</span>
+        <span><span class="level-title">${escape(level.title)}</span><span class="level-meta">${detail}</span></span>
+        ${open ? starMarkup(starsFor(best)) : '<span class="muted">待解锁</span>'}
+      </button>`;
+    }).join("");
+
+    main.innerHTML = `<div style="${themeStyle(chapter)}">
+      ${backButton("章节地图", "home")}
+      <section class="chapter-banner" aria-labelledby="screen-title">
+        <span class="symbol" aria-hidden="true">${themes[chapter.id].symbol}</span>
+        <div class="banner-copy">
+          <p class="muted">${escape(chapter.reference)}</p>
+          <h1 id="screen-title" tabindex="-1">${chapter.title}</h1>
+          <p class="muted">${escape(chapter.subtitle)}</p>
+        </div>
+        <div class="banner-progress"><p class="muted">知识点 <b class="score-stat">${passed} / ${total}</b></p>${track(passed, total, "知识点进度")}</div>
+      </section>
+      <details class="demo">
+        <summary>逐步算例</summary>
+        <div class="demo-panel" id="demo-panel"></div>
+      </details>
+      <div class="section-heading"><h2>知识点关卡</h2></div>
+      <div class="level-grid">${cards}</div>
+    </div>`;
+    renderDemo(chapter);
+  }
+
+  function renderDemo(chapter, stepped = false) {
+    const steps = demos[chapter.id];
+    const [title, explanation] = steps[demoStep];
+    document.querySelector("#demo-panel").innerHTML = `<p class="muted">第 ${demoStep + 1} 步 / ${steps.length}</p>
+      <h3 id="demo-step" tabindex="-1">${title}</h3>
+      <p class="demo-example">${rich(explanation)}</p>
+      <div class="demo-footer">
+        ${button("上一步", "demo-prev", { disabled: demoStep === 0 })}
+        ${button("下一步", "demo-next", { primary: true, arrow: true, disabled: demoStep === steps.length - 1 })}
+      </div>`;
+    if (stepped) document.querySelector("#demo-step").focus({ preventScroll: true });
+  }
+
+  function renderQuiz(key) {
+    const round = state.drafts[key];
+    const question = questionById.get(round.ids[round.cursor]);
+    const level = question.level;
+    const chapter = level.chapter;
+    const chosen = round.answers[round.cursor];
+    const answered = chosen !== undefined;
+    const correct = chosen === question.answer;
+    const binary = question.options.length === 2;
+    const review = key === "review";
+    const choices = question.options.map((option, index) => {
+      const isAnswer = answered && index === question.answer;
+      const isSelectedWrong = answered && !correct && index === chosen;
+      const marker = isAnswer ? '<span class="option-mark">正确答案</span>' : isSelectedWrong ? '<span class="option-mark">你的选项</span>' : "";
+      return `<button class="option${isAnswer ? " correct" : ""}${isSelectedWrong ? " incorrect" : ""}" data-action="answer" data-key="${index}" type="button"${answered ? " disabled" : ""}>
+        <span class="option-label" aria-hidden="true">${"ABCD"[index]}</span>
+        <span>${rich(option)}</span>${marker}
+      </button>`;
+    }).join("");
+
+    main.innerHTML = `<div style="${themeStyle(chapter)}">
+      ${review ? backButton("错题本", "review") : backButton(chapter.title, "chapter", chapter.id)}
+      <div class="quiz-layout">
+        <section class="quiz-card" aria-labelledby="screen-title">
+          <div class="quiz-header"><div><p class="muted">${review ? `${chapter.title} · ${escape(level.title)}` : chapter.title}</p>
+            <h1 id="screen-title" tabindex="-1">${review ? "错题重练" : escape(level.title)}</h1></div>
+            <span class="question-count" aria-label="第 ${round.cursor + 1} 题，共 ${round.ids.length} 题">${round.cursor + 1} / ${round.ids.length}</span></div>
+          ${track(round.answers.length, round.ids.length, "本轮答题进度")}
+          <p class="question-type">${binary ? "判断题" : "单选题"}</p>
+          <h2 class="prompt" tabindex="-1" id="question-prompt">${rich(question.prompt)}</h2>
+          <div class="options${binary ? " binary" : ""}" role="group" aria-labelledby="question-prompt">${choices}</div>
+          ${answered ? `<div class="feedback${correct ? "" : " miss"}" id="feedback" tabindex="-1">
+            <strong>${correct ? "答对了" : `答错了，正确答案是 ${"ABCD"[question.answer]}`}</strong><p>${rich(question.explanation)}</p></div>
+            <div class="next-row">${button(round.cursor + 1 === round.ids.length ? "查看结算" : "下一题", "advance", { primary: true, arrow: true })}</div>`
+            : `<div class="hint-bar">
+                <button class="quiet" type="button" data-action="hint" aria-controls="question-hint" aria-expanded="${round.hint}">${round.hint ? "收起提示" : "看提示"}</button>
+                <span class="muted">按 ${binary ? "1–2" : "1–4"} 也可选答案</span>
+              </div><p class="hint" id="question-hint"${round.hint ? "" : " hidden"}>${rich(question.help)}</p>`}
+        </section>
+        <aside class="note-card"><h2>知识卡</h2><p>${rich(level.summary)}</p></aside>
+      </div>
+    </div>`;
+  }
+
+  function orderedWrong() {
+    return Array.from(questionById.keys()).filter(id => state.wrong[id]);
+  }
+
+  function renderReview() {
+    const ids = orderedWrong();
+    const draft = state.drafts.review;
+    const list = ids.map(id => {
+      const question = questionById.get(id);
+      return `<li><span class="muted">${question.level.chapter.title} · ${escape(question.level.title)}</span>${rich(question.prompt)}</li>`;
+    }).join("");
+    main.innerHTML = `${backButton("章节地图", "home")}
+      <section class="review-card" aria-labelledby="screen-title">
+        <h1 id="screen-title" tabindex="-1">错题本</h1>
+        <p class="result-copy">${ids.length ? `${ids.length} 道错题。重练答对后，就会从这里移出。` : "目前没有待重练的错题。"}</p>
+        <div class="actions">${draft || ids.length
+          ? button(draft ? "继续重练" : "开始重练", "start-review", { primary: true, arrow: true })
+          : button("回到章节地图", "home", { primary: true, arrow: true })}</div>
+        ${ids.length ? `<ul class="review-list">${list}</ul>` : ""}
+      </section>`;
+  }
+
+  function renderResult(result) {
+    const { key, score, total, misses } = result;
+    const level = levelById.get(key);
+    if (!level) {
+      main.innerHTML = `${backButton("错题本", "review")}
+        <section class="result-card" aria-labelledby="screen-title">
+          <h1 id="screen-title" tabindex="-1">重练完成</h1>
+          <p class="result-copy">本轮答对 <b class="score-stat">${score} / ${total}</b> 题，错题本还剩 <b class="score-stat">${orderedWrong().length}</b> 道。</p>
+          <div class="actions">${button("回到错题本", "review", { primary: true })}${button("章节地图", "home")}</div>
+        </section>`;
+      return;
+    }
+
+    const count = starsFor(score);
+    const next = level.chapter.levels[level.index + 1];
+    const canAdvance = count > 0 && next && isUnlocked(next);
+    const challenge = level.chapter.levels.at(-1);
+    const suggestChallenge = Boolean(!level.challenge && isUnlocked(challenge) && !isPassed(challenge));
+    let mainAction = button("重练本关", "level", { key, primary: true });
+    if (canAdvance) mainAction = button(next.challenge ? "开始章末挑战" : "下一关", "level", { key: next.id, primary: true, arrow: true });
+    if (count && !canAdvance) {
+      mainAction = suggestChallenge ? button("开始章末挑战", "level", { key: challenge.id, primary: true, arrow: true }) :
+        button(`返回${level.chapter.title}`, "chapter", { key: level.chapter.id, primary: true });
+    }
+    const details = misses.map(id => `<li>${rich(questionById.get(id).prompt)}</li>`).join("");
+    main.innerHTML = `<div style="${themeStyle(level.chapter)}">
+      ${backButton(level.chapter.title, "chapter", level.chapter.id)}
+      <section class="result-card" aria-labelledby="screen-title">
+        <p class="muted">${escape(level.title)}</p>
+        <h1 id="screen-title" tabindex="-1">${count ? "闯关成功" : "再试一轮"}</h1>
+        ${starMarkup(count, "result-stars")}
+        <p class="result-copy">本轮答对 <b class="score-stat">${score} / ${total}</b> 题。${count ? `本关最佳 ${state.best[key]} / ${total}。` : "答对 3 题即可过关。"}</p>
+        <div class="actions">${mainAction}${count ? button("重练本关", "level", { key }) : button("返回本章", "chapter", { key: level.chapter.id })}${misses.length ? button("查看错题本", "review") : ""}</div>
+        ${misses.length ? `<div class="section-heading"><h2>本轮错题</h2></div><ul class="review-list">${details}</ul>` : ""}
+      </section>
+    </div>`;
+  }
+
+  function render() {
+    if (view.name === "chapter") renderChapter(chapterById.get(view.key));
+    else if (view.name === "quiz") renderQuiz(view.key);
+    else if (view.name === "result") renderResult(view.result);
+    else if (view.name === "review") renderReview();
+    else renderHome();
+    updateHeader();
+  }
+
+  function navigate(nextView) {
+    view = nextView;
+    try {
+      if (view.name === "quiz") sessionStorage.setItem(activeKey, view.key);
+      else sessionStorage.removeItem(activeKey);
+    } catch {
+      // The round stays available in memory if session storage is disabled.
+    }
+    render();
+    window.scrollTo(0, 0);
+    document.querySelector("#screen-title").focus({ preventScroll: true });
+  }
+
+  function start(levelId) {
+    const level = levelById.get(levelId);
+    if (!level || !isUnlocked(level)) return;
+    state.drafts[levelId] ??= { ids: level.questions.map(question => question.id), cursor: 0, answers: [], hint: false, updated: Date.now() };
+    state.drafts[levelId].updated = Date.now();
+    persist();
+    navigate({ name: "quiz", key: levelId });
+  }
+
+  function startReview() {
+    const ids = orderedWrong();
+    if (!state.drafts.review && !ids.length) return;
+    state.drafts.review ??= { ids, cursor: 0, answers: [], hint: false, updated: Date.now() };
+    persist();
+    navigate({ name: "quiz", key: "review" });
+  }
+
+  function choose(option) {
+    const round = state.drafts[view.key];
+    if (view.name !== "quiz" || !round || round.answers.length > round.cursor) return;
+    const question = questionById.get(round.ids[round.cursor]);
+    if (!Number.isInteger(option) || option < 0 || option >= question.options.length) return;
+    round.answers.push(option);
+    round.updated = Date.now();
+    if (option === question.answer) delete state.wrong[question.id];
+    else state.wrong[question.id] = true;
+    persist();
+    renderQuiz(view.key);
+    const feedback = document.querySelector("#feedback");
+    feedback.focus({ preventScroll: true });
+    feedback.scrollIntoView({ block: "nearest" });
+  }
+
+  function toggleHint() {
+    const round = state.drafts[view.key];
+    if (view.name !== "quiz" || !round || round.answers.length > round.cursor) return;
+    round.hint = !round.hint;
+    persist();
+    const hintButton = document.querySelector('[data-action="hint"]');
+    hintButton.setAttribute("aria-expanded", String(round.hint));
+    hintButton.textContent = round.hint ? "收起提示" : "看提示";
+    document.querySelector("#question-hint").hidden = !round.hint;
+  }
+
+  function advance() {
+    const key = view.key;
+    const round = state.drafts[key];
+    if (view.name !== "quiz" || !round || round.answers.length !== round.cursor + 1) return;
+    if (round.cursor + 1 < round.ids.length) {
+      round.cursor++;
+      round.hint = false;
+      round.updated = Date.now();
+      persist();
+      renderQuiz(key);
+      window.scrollTo(0, 0);
+      document.querySelector("#question-prompt").focus({ preventScroll: true });
+      return;
+    }
+
+    const misses = round.ids.filter((id, index) => round.answers[index] !== questionById.get(id).answer);
+    const total = round.ids.length;
+    const score = total - misses.length;
+    if (levelById.has(key)) state.best[key] = Math.max(state.best[key] ?? 0, score);
+    delete state.drafts[key];
+    persist();
+    navigate({ name: "result", result: { key, score, total, misses } });
+  }
+
+  document.addEventListener("click", event => {
+    const control = event.target.closest("button[data-action]");
+    if (!control || control.disabled) return;
+    const { action, key } = control.dataset;
+    switch (action) {
+      case "home":
+      case "review":
+        navigate({ name: action });
+        break;
+      case "chapter":
+        demoStep = 0;
+        navigate({ name: "chapter", key });
+        break;
+      case "level":
+        start(key);
+        break;
+      case "jump":
+        document.querySelector("#map-title").focus();
+        break;
+      case "hint":
+        toggleHint();
+        break;
+      case "answer":
+        choose(Number(key));
+        break;
+      case "advance":
+        advance();
+        break;
+      case "start-review":
+        startReview();
+        break;
+      case "demo-next":
+      case "demo-prev":
+        if (view.name === "chapter") {
+          demoStep += action === "demo-next" ? 1 : -1;
+          renderDemo(chapterById.get(view.key), true);
+        }
+        break;
+    }
+  });
+
+  document.addEventListener("keydown", event => {
+    if (view.name !== "quiz" || !/^[1-4]$/.test(event.key) ||
+        event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
+    choose(Number(event.key) - 1);
+  });
+
+  window.addEventListener("storage", event => {
+    if (!canStore || (event.key !== storageKey && event.key !== null)) return;
+    const previousRound = view.name === "quiz" ? state.drafts[view.key] : null;
+    const latest = loadState();
+    if (!canStore) return;
+    state = latest;
+    if (view.name === "quiz") {
+      const round = state.drafts[view.key];
+      if (!round) {
+        const level = levelById.get(view.key);
+        navigate(level ? { name: "chapter", key: level.chapter.id } : { name: "review" });
+        return;
+      }
+      if (JSON.stringify(previousRound) === JSON.stringify(round)) {
+        updateHeader();
+        return;
+      }
+    }
+    const demoOpen = document.querySelector(".demo")?.open;
+    render();
+    if (demoOpen) document.querySelector(".demo").open = true;
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
