@@ -1,1 +1,1049 @@
-This page is under construction.  
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f7f1">
+<meta name="description" content="上海教育出版社高中数学必修第一册前三章。先读白话讲解和分步例题，再用选择题和判断题练习。">
+<link rel="icon" href="data:,">
+<title>高中数学 · 先学再练</title>
+<style>
+:root {
+  color-scheme: light;
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  color: #182b2a;
+  background: #f7f6ef;
+  --paper: #fffefa;
+  --wash: #f1f5ef;
+  --ink: #182b2a;
+  --muted: #536760;
+  --line: #d9dfd3;
+  --green: #185840;
+  --accent: #185840;
+  --tint: #e8f3e9;
+  --red: #883f32;
+  --red-bg: #fbede7;
+  --radius: 19px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-width: 280px; line-height: 1.64; }
+button, summary { -webkit-tap-highlight-color: transparent; }
+button { color: inherit; font: inherit; cursor: pointer; }
+button:disabled { cursor: default; }
+button:focus-visible, a:focus-visible, summary:focus-visible {
+  outline: 3px solid #387d63;
+  outline-offset: 3px;
+}
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.28; }
+a { color: var(--green); }
+.wrapper { width: min(1060px, calc(100% - 56px)); margin-inline: auto; }
+.skip {
+  position: fixed; top: 10px; left: 10px; z-index: 4; transform: translateY(-160%);
+  background: var(--paper); padding: 8px 14px; border-radius: 7px;
+}
+.skip:focus { transform: none; }
+.site-header { background: #fffefaed; border-bottom: 1px solid var(--line); }
+.header-inner { min-height: 68px; display: flex; align-items: center; gap: 24px; }
+.brand {
+  display: flex; gap: 10px; align-items: center; border: 0; background: none; padding: 0;
+  font-weight: 760; white-space: nowrap;
+}
+.brand-icon {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px;
+  background: #194c3d; color: #eaf6cf; font: italic 700 1.37rem Cambria, serif;
+}
+.main-nav { display: flex; align-items: center; gap: 4px; }
+.nav, .quiet {
+  display: inline-flex; align-items: center; gap: 6px; background: transparent; border: 1px solid transparent;
+  border-radius: 8px; padding: 7px 10px; min-height: 42px; color: var(--muted); font-size: .9rem;
+}
+.nav[aria-current="page"], .nav:hover, .quiet:hover { background: #e8f0e5; color: #224f3c; }
+.pill {
+  display: inline-grid; place-items: center; min-width: 21px; height: 21px; border-radius: 20px;
+  padding-inline: 5px; font-size: .69rem; font-weight: 750; background: #e0ece0; color: #234d3b;
+}
+.header-progress {
+  margin-left: auto; color: var(--muted); font-size: .83rem; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.header-progress b { color: var(--green); margin-right: 3px; }
+main { min-height: 65vh; padding-top: 30px; }
+.hero {
+  position: relative; isolation: isolate; display: grid; align-items: center; min-height: 318px;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  padding: 30px 39px; border: 1px solid #245444; border-radius: 22px; overflow: hidden;
+  background: linear-gradient(110deg, #173831, #1a493d 74%, #205347); color: #fffef5;
+}
+.hero-copy { z-index: 1; }
+.book-line { color: #ccdcc7; font-size: .85rem; }
+.hero h1 {
+  font-size: clamp(2.85rem, 7.1vw, 4.55rem); letter-spacing: -.065em;
+  line-height: 1.05; margin: 10px 0 15px;
+}
+.hero h1 span { display: block; color: #ddefa9; }
+.hero-copy > p:not(.book-line) { color: #e1eadc; font-size: .98rem; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin-top: 19px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 43px;
+  gap: 9px; border: 1px solid #bbcbbb; border-radius: 9px; padding: 8px 14px;
+  background: var(--paper); color: #23493d; font-weight: 720; font-size: .9rem;
+  text-align: center; transition: background .14s, border-color .14s;
+}
+.btn:hover { background: #eef4eb; border-color: #809a87; }
+.btn.primary { color: #fff; background: #185840; border-color: #185840; }
+.btn.primary:hover { background: #24694e; border-color: #24694e; }
+.btn:disabled { opacity: .55; }
+.hero .btn { background: #ffffff0d; color: #fffefa; border-color: #b1cbb17c; }
+.hero .btn:hover { background: #ffffff22; }
+.hero .btn.primary { background: #deefaa; color: #173b2c; border-color: #deefaa; }
+.hero .btn.primary:hover { background: #edf8cb; border-color: #edf8cb; }
+.hero button:focus-visible { outline-color: #f2f5b6; }
+.hero-art {
+  position: absolute; inset: 0 0 0 auto; width: 52%; pointer-events: none;
+  background: radial-gradient(ellipse at 54% 49%, #6d9d7747, transparent 68%);
+}
+.graph-grid {
+  position: absolute; inset: 6px 0; opacity: .8;
+  background-image: linear-gradient(#b1d5a730 1px, transparent 1px), linear-gradient(90deg,#b1d5a730 1px,transparent 1px);
+  background-size: 25px 25px; mask-image: radial-gradient(ellipse at 55% 48%, #000 26%, transparent 78%);
+}
+.hero-rings { position: absolute; left: 47%; top: 44%; width: 230px; height: 155px; transform: translate(-45%,-46%) rotate(-11deg); }
+.hero-rings::before, .hero-rings::after {
+  content: ""; position: absolute; width: 150px; height: 150px; top: 0;
+  border: 1.5px solid #d8edaaad; border-radius: 50%; background: #c8e8a31f;
+}
+.hero-rings::before { left: 0; }
+.hero-rings::after { right: 0; border-color: #d4eac2b8; background: #cce9ce1c; }
+.hero-ring-label {
+  position: absolute; z-index: 1; left: 50%; top: 48%; transform: translate(-50%, -45%);
+  color: #f4ffe4; font: italic 700 1.48rem Cambria, serif; white-space: nowrap;
+}
+.hero-note {
+  position: absolute; right: 12%; bottom: 15%; transform: rotate(6deg);
+  background: #f5f5de; color: #234738; border-radius: 10px; padding: 11px 16px;
+  border: 1px solid #edf3ba; box-shadow: 0 10px 26px #0e201f45;
+  font: 700 1.03rem Cambria, serif; white-space: nowrap;
+}
+.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 24px 0 12px; }
+.section-head h2 { font-size: 1.26rem; letter-spacing: -.03em; }
+.small { color: var(--muted); font-size: .83rem; }
+.chapter-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; }
+.chapter-card {
+  display: grid; align-content: start; gap: 9px; min-width: 0; padding: 17px 17px 14px;
+  text-align: left; border: 1px solid #cdd8ca; border-radius: 15px;
+  background: var(--paper); transition: border-color .15s, transform .15s, background .15s;
+}
+.chapter-card:hover, .lesson-card:hover { background: var(--tint); border-color: var(--accent); transform: translateY(-2px); }
+.chapter-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.chapter-icon {
+  display: inline-grid; place-items: center; min-width: 44px; height: 39px; padding: 0 8px;
+  border-radius: 9px; background: var(--tint); color: var(--accent);
+  font: 700 1.22rem Cambria, Georgia, serif;
+}
+.chapter-name { color: var(--ink); font-size: 1.23rem; line-height: 1.25; font-weight: 770; }
+.chapter-description { color: var(--muted); font-size: .88rem; min-height: 2.75em; }
+.chapter-card-progress, .banner-progress { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .76rem; color: var(--muted); }
+.chapter-card-progress b, .banner-progress b { color: var(--accent); white-space: nowrap; }
+.track { display: block; height: 5px; overflow: hidden; border-radius: 100px; background: #e5e8df; }
+.track > span { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
+footer {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 8px 16px; flex-wrap: wrap;
+  padding: 15px 0 25px; margin-top: 35px !important; border-top: 1px solid var(--line); font-size: .78rem;
+  color: var(--muted);
+}
+footer a { text-underline-offset: .24em; }
+.back { margin: -5px 0 10px -9px; }
+.chapter-banner {
+  display: flex; gap: 14px; align-items: center; padding: 21px 23px; border-radius: var(--radius);
+  border: 1px solid var(--line); background: var(--tint);
+}
+.chapter-banner .chapter-icon { background: var(--paper); width: 55px; height: 51px; font-size: 1.48rem; }
+.banner-copy { flex: 1 1 auto; min-width: 0; }
+.chapter-banner h1 { font-size: clamp(1.7rem, 5vw, 2.6rem); letter-spacing: -.045em; margin-block: 3px 5px; }
+.banner-status { flex: 0 0 120px; align-self: end; padding-bottom: 4px; }
+.banner-status .track { margin-top: 6px; background: #fffefa; }
+.lesson-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+.lesson-card {
+  display: grid; grid-template-columns: 32px minmax(0,1fr) auto; align-items: center; gap: 9px;
+  min-width: 0; min-height: 59px; padding: 8px 10px; text-align: left;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+  transition: border-color .15s, transform .15s, background .15s;
+}
+.lesson-card.full { grid-column: 1 / -1; background: var(--tint); }
+.lesson-card-title { display: block; color: var(--ink); font-weight: 735; line-height: 1.4; }
+.lesson-card-state { color: var(--muted); display: block; font-size: .74rem; margin-top: 2px; }
+.lesson-num {
+  width: 28px; height: 28px; border-radius: 7px; display: inline-grid; place-items: center;
+  background: var(--tint); color: var(--accent); font: 750 .79rem Consolas, monospace;
+}
+.lesson-card.full .lesson-num { background: var(--paper); }
+.stars { display: inline-flex; gap: 1px; color: #77766a; font-size: .94rem; white-space: nowrap; }
+.stars b { color: #996100; }
+.study-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(210px,268px); gap: 15px; align-items: start; }
+.lesson-layout { grid-template-columns: minmax(0,1fr) minmax(250px,345px); }
+.quiz-focus { max-width: 820px; }
+.panel, .side-panel { border: 1px solid var(--line); background: var(--paper); border-radius: var(--radius); }
+.panel { padding: clamp(16px,3vw,28px); min-width: 0; }
+.side-panel { padding: 17px; min-width: 0; }
+.study-title { font-size: clamp(1.58rem,4vw,2.3rem); margin: 3px 0 15px; letter-spacing: -.04em; overflow-wrap: anywhere; }
+.study-text, .formula, .notice, .feedback, .answer-text { overflow-wrap: anywhere; }
+.math-cap { font-weight: 800; }
+.math-cap.number-set { font-family: "Cambria Math", "STIX Two Math", serif; -webkit-text-stroke: .22px currentColor; }
+.study-text { font-size: 1.04rem; color: #273d35; }
+.lesson-layout h2 { font-size: 1.12rem; margin-bottom: 7px; }
+.rule {
+  margin-top: 17px; padding: 13px 14px; border-radius: 10px; background: var(--tint);
+  border-inline-start: 3px solid var(--accent);
+}
+.rule h2 { color: var(--accent); }
+.notice { margin-top: 15px; padding: 10px 12px; border-radius: 9px; background: #faf0df; color: #6a481f; }
+.notice strong { display: block; margin-bottom: 2px; }
+.example-heading { margin: 20px 0 5px; }
+.example-prompt { font-weight: 670; margin-bottom: 11px; overflow-wrap: anywhere; }
+.steps { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 8px; }
+.steps li {
+  display: grid; grid-template-columns: 23px minmax(0,1fr); align-items: start;
+  gap: 8px; padding: 8px 9px; background: #f2f5ef; border-radius: 8px; overflow-wrap: anywhere;
+}
+.step-number { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: #dfebe0; color: #234e3a; font-size: .75rem; font-weight: 750; }
+.example-controls { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.example-controls .btn { border-color: #cbd5c7; min-height: 39px; }
+.practice-actions { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 18px; }
+.study-side h2 { margin-bottom: 9px; }
+.side-links { display: grid; gap: 4px; }
+.side-link {
+  background: none; border: 1px solid transparent; border-radius: 8px; padding: 7px 8px; min-height: 41px;
+  width: 100%; display: block; text-align: left; color: var(--muted); font-size: .84rem;
+}
+.side-link:hover { background: #f0f4ed; color: var(--ink); }
+.side-link[aria-current="true"] { background: var(--tint); color: var(--accent); font-weight: 750; }
+.quiz-top { display: flex; justify-content: space-between; align-items: start; gap: 8px; margin-bottom: 12px; }
+.quiz-top h1 { margin: 3px 0 0; font-size: clamp(1.3rem,3.2vw,1.9rem); letter-spacing: -.035em; }
+.counter { font: 700 .93rem Consolas,monospace; border-radius: 8px; background: var(--tint); color: var(--accent); padding: 6px 8px; flex: 0 0 auto; }
+.kind { margin-top: 16px; font-size: .83rem; color: var(--accent); font-weight: 750; }
+.prompt {
+  font-size: clamp(1.05rem,2.55vw,1.3rem); line-height: 1.57; margin: 5px 0 12px;
+  font-weight: 700; overflow-wrap: anywhere;
+}
+.options { display: grid; gap: 8px; }
+.options.binary { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.option {
+  display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center;
+  gap: 9px; min-height: 49px; padding: 8px 9px; border-radius: 10px;
+  border: 1px solid #cbd7cb; background: #fafbf7; width: 100%; text-align: left;
+}
+.option:not(:disabled):hover { border-color: var(--accent); background: var(--tint); }
+.option-key { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: #e6ede2; color: #35574a; font: 750 .78rem Consolas,monospace; }
+.option.correct { background: #e7f3e8; border-color: #7ea786; }
+.option.incorrect { background: var(--red-bg); border-color: #c78b7c; }
+.option-mark { font-size: .76rem; color: #255b3d; text-align: right; }
+.option.incorrect .option-mark { color: var(--red); }
+.key-note { margin-top: 10px; }
+.feedback { margin-top: 15px; padding: 11px 12px; border: 1px solid #afd0b4; border-radius: 10px; background: #edf6ea; color: #244a39; }
+.feedback.miss { border-color: #ddb3a5; background: #fdf3ed; color: #6e352a; }
+.feedback h2 { font-size: 1.04rem; margin-bottom: 7px; }
+.feedback h3 { font-size: .91rem; margin-top: 8px; }
+.feedback p { font-size: .92rem; margin-top: 3px; }
+.feedback-solution { margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: #edf5e9; color: #244a39; }
+.feedback-solution h3 { margin-top: 0; }
+.quiz-next { display: flex; justify-content: flex-end; margin-top: 10px; }
+.side-panel h2 { font-size: 1.02rem; margin-bottom: 7px; color: var(--accent); }
+.side-panel p { color: var(--muted); font-size: .86rem; overflow-wrap: anywhere; }
+.side-panel .btn { margin-top: 10px; }
+.result-panel { max-width: 770px; }
+.result-panel .stars { font-size: 1.95rem; }
+.result-panel .study-title { margin-bottom: 5px; }
+.result-stat { font-weight: 760; color: var(--green); }
+.review-list { display: grid; gap: 7px; padding: 0; margin: 15px 0 0; list-style: none; }
+.review-list li { border: 1px solid var(--line); padding: 8px 10px; border-radius: 8px; overflow-wrap: anywhere; }
+.review-list .small { display: block; }
+.demo {
+  margin-top: 14px; background: #f8faf4; border: 1px solid var(--line); border-radius: 12px;
+  padding: 11px 12px; overflow-wrap: anywhere;
+}
+.demo h3 { font-size: .99rem; margin-bottom: 8px; }
+.demo-choices { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.demo-choice {
+  background: var(--paper); border: 1px solid #baccc0; border-radius: 7px; padding: 5px 9px;
+  min-height: 39px; font-size: .8rem;
+}
+.demo-choice[aria-pressed="true"] { background: var(--tint); color: var(--accent); border-color: var(--accent); font-weight: 750; }
+.demo-result { min-height: 1.55em; margin-top: 6px; color: var(--accent); font-size: .89rem; font-weight: 690; }
+.venn {
+  display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px;
+  padding: 5px; border: 1px dashed #9baf9f; border-radius: 9px; text-align: center;
+}
+.venn span, .signs span { display: grid; place-items: center; min-height: 41px; background: #ecefe7; color: #4f6257; border-radius: 5px; font-size: .75rem; line-height: 1.4; }
+.venn span.on, .signs span.on { background: #d5ead5; color: #184d36; font-weight: 750; box-shadow: inset 0 0 0 1px #75aa81; }
+.signs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; text-align: center; }
+.signs span { font-size: .82rem; }
+.log-flip { border-radius: 8px; background: var(--tint); color: var(--accent); padding: 9px; text-align: center; font: 700 1.2rem Cambria,Georgia,serif; }
+@media (max-width: 860px) {
+  .hero { padding: 25px 28px; min-height: 288px; }
+  .study-layout,.lesson-layout { grid-template-columns: minmax(0,1fr) minmax(190px,240px); }
+  .chapter-description { min-height: 3.1em; }
+}
+@media (max-width: 640px) {
+  .wrapper { width: calc(100% - 30px); }
+  .header-inner { min-height: 57px; gap: 5px; justify-content: space-between; }
+  .brand { font-size: .89rem; gap: 6px; }
+  .brand-icon { width: 27px; height: 27px; border-radius: 7px; font-size: 1.08rem; }
+  .main-nav { gap: 1px; }
+  .nav { font-size: .82rem; padding-inline: 6px; }
+  .header-progress { display: none; }
+  main { padding-top: 13px; }
+  .hero { min-height: 282px; display: flex; padding: 19px; border-radius: 16px; }
+  .hero h1 { font-size: clamp(2.35rem,9.6vw,3.6rem); margin: 9px 0 10px; }
+  .book-line { font-size: .73rem; max-width: 24ch; }
+  .hero-copy > p:not(.book-line) { font-size: .87rem; max-width: 24ch; }
+  .hero-art { opacity: .6; width: 49%; }
+  .hero-rings { left: 62%; top: 41%; scale: .62; }
+  .hero-note { right: -4%; bottom: 20%; transform: rotate(7deg) scale(.79); }
+  .chapter-grid { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .chapter-card { padding: 12px; gap: 5px; }
+  .chapter-description { min-height: auto; }
+  .section-head { margin-top: 18px; }
+  .section-head h2 { font-size: 1.14rem; }
+  .section-head .small { font-size: .73rem; }
+  .chapter-banner { align-items: start; flex-wrap: wrap; padding: 13px; gap: 9px; }
+  .banner-copy { flex-basis: calc(100% - 58px); }
+  .chapter-banner .chapter-icon { width: 43px; height: 39px; }
+  .banner-status { flex-basis: 100%; }
+  .study-layout,.lesson-layout,.lesson-grid { grid-template-columns: minmax(0,1fr); }
+  footer { margin-top: 24px !important; }
+}
+@media (max-width: 360px) {
+  .wrapper { width: calc(100% - 22px); }
+  .hero { padding-inline: 13px; }
+  .hero-art { opacity: .39; }
+  .options.binary { grid-template-columns: minmax(0,1fr); }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior: auto !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrapper header-inner">
+    <button class="brand" type="button" data-action="home"><span class="brand-icon" aria-hidden="true">x</span>数学学习册</button>
+    <nav class="main-nav" aria-label="主导航">
+      <button class="nav" id="home-nav" type="button" data-action="home">课程目录</button>
+      <button class="nav" id="review-nav" type="button" data-action="review">错题本 <span id="review-badge" class="pill">0</span></button>
+    </nav>
+    <span class="header-progress"><b id="global-progress">0 / 31</b> 已完成</span>
+  </div>
+</header>
+<main class="wrapper" id="main" tabindex="-1"></main>
+<footer class="wrapper">
+  <span id="storage-note">学习进度保存在当前浏览器</span>
+  <span>上海教育出版社《数学》必修第一册 <a href="https://v3.ykt.cbern.com.cn/65/document/712cc45d64ad4af29d9f8250dde06bdd/pdf.pdf#page=6" target="_blank" rel="noopener noreferrer">教材目录</a></span>
+</footer>
+<noscript><p class="wrapper">启用浏览器的 JavaScript 后即可开始学习。</p></noscript>
+<script id="course-data" type="application/json">
+[{"id":"sets","title":"集合与逻辑","symbol":"∩","intro":"从用集合表示一组对象开始，练到看懂条件、找反例和用反证法说明理由。","lessons":[{"id":"sets-elements","section":"1.1","title":"集合、元素与常用数集","idea":"给定一条明确的规则，拿出一个对象，就能判断它是否在这组对象里。这一组对象是集合，里面的每个对象叫元素。规则还可以按对象的种类来定，比如所有整数形成一个集合。","rule":"a∈A 表示 a 属于 A，a∉A 表示 a 不属于 A。ℕ、ℤ、ℚ、ℝ 分别表示自然数、整数、有理数、实数集。集合元素确定、互异、无序。能数出元素总数的是有限集，像整数集这样数不完的是无限集。","pitfall":"一个元素写了两遍，仍只算一个。先判断对象是否满足规则，再决定写 ∈ 还是 ∉。","example":{"prompt":"设 A 是绝对值小于 3 的所有整数。−2、3、1/2 分别属于 A 吗？","steps":["−2 是整数，而且 |−2|=2\u003c3，因此 −2∈A。","3 是整数，但 |3|=3，达不到“小于 3”的要求，因此 3∉A。","1/2 虽然绝对值小于 3，却不在整数集中，因此 1/2∉A。"]},"questions":[{"prompt":"集合 {4,1} 和 {1,4} 相等。","options":[{"text":"正确","reason":"两个集合都只有 1 和 4 这两个元素。调换顺序没有更换元素。"},{"text":"错误","reason":"集合里的元素没有先后顺序，写在第一位的元素不同不会让集合变成两个。"}],"answer":0},{"prompt":"下面哪一组对象可以按给出的条件确定一个集合？","options":[{"text":"这条街上好看的招牌","reason":"“好看”没有给出统一标准，无法据此判断任意一块招牌是否属于这组对象。"},{"text":"学校附近的商店","reason":"没有指定“附近”要离学校多远，边界对象无法判断。"},{"text":"大于 1 且小于 6 的正奇数","reason":"每个数都能按三个确定的条件判断，符合条件的元素是 3 和 5。"},{"text":"本班比较爱运动的同学","reason":"“比较爱运动”没有确定的判定规则，不能据此确定成员。"}],"answer":2},{"prompt":"−2 不属于 ℚ，因为有理数必须是非整数分数。","options":[{"text":"正确","reason":"整数也能写成两个整数的商，不能用是否为整数来排除有理数。"},{"text":"错误","reason":"−2 可以写成 (−2)/1，分子和非零分母都是整数，所以 −2∈ℚ。"}],"answer":1},{"prompt":"哪个数属于 ℚ，却不属于 ℤ？","options":[{"text":"−3","reason":"−3 虽然属于 ℚ，也是整数。"},{"text":"1/3","reason":"1/3 是两个整数的商，属于 ℚ，它又不是整数。"},{"text":"√2","reason":"√2 是无理数，第一条条件就不成立。"},{"text":"2","reason":"2 既是有理数也是整数，第二条条件不成立。"}],"answer":1},{"prompt":"已知 −4∈A、√2∉A。A 可以是下面哪个集合？","options":[{"text":"ℕ","reason":"−4 是负整数，不是自然数。"},{"text":"ℝ","reason":"√2 虽然是无理数，却是实数，不能被排除。"},{"text":"{−3,−2,−1}","reason":"列出的三个元素里没有 −4，第一条条件不成立。"},{"text":"ℤ","reason":"−4 是整数，√2 不是整数，两个条件都满足。"}],"answer":3}]},{"id":"sets-notation","section":"1.1","title":"列举法与描述法","idea":"集合可以直接把成员写出来，也可以写出成员都得满足的条件。列举时每个成员只出现一次。描述时先看竖线左边写的是数还是点，再用右边的条件筛选。","rule":"列举法写成 {a,b,…}。描述法写成 {x∈D | x 满足条件}，D 给出所考察的范围。条件决定集合的全部元素。","pitfall":"{x∈ℤ | x>1} 只取整数。如果上文没有规定范围，漏写 x∈ℤ 就会让人拿不准取哪些数。比如误按实数理解，3/2 也会被选进去。","example":{"prompt":"把 {x∈ℤ | 6≤x\u003c19，x 是 4 的倍数} 改用列举法表示。","steps":["由 x∈ℤ 知道只需在整数中查找。","相邻的 4 的倍数依次是 4、8、12、16、20，其中 4 小于 6，20 不小于 19。","剩下的 8、12、16 都满足条件，故集合为 {8,12,16}。"]},"questions":[{"prompt":"用描述法表示集合时，也必须把每一个元素写在大括号里。","options":[{"text":"正确","reason":"把每个元素逐一写出是列举法，描述法只需要用充分明确的条件限定元素。"},{"text":"错误","reason":"例如 {x∈ℤ | x>0} 用一个条件表示了所有正整数，无需逐个写出。"}],"answer":1},{"prompt":"把 {x∈ℝ | (x−2)(x+3)=0} 改用列举法，结果是什么？","options":[{"text":"{−2,3}","reason":"两个因子分别等于零时，解是 2 和 −3，不能把两个符号换掉。"},{"text":"{2}","reason":"x=−3 也使第二个因子等于零，所以漏了一个元素。"},{"text":"{−3,2}","reason":"乘积为零时至少一个因子为零。x−2=0 得 2，x+3=0 得 −3。"},{"text":"{(−3,2)}","reason":"这里的元素是两个实数解，(−3,2) 放进大括号只会写成一个有序数对。"}],"answer":2},{"prompt":"{x∈ℤ | 1\u003cx\u003c3} 和 {x∈ℝ | 1\u003cx\u003c3} 表示不同的集合。","options":[{"text":"正确","reason":"2.5 满足 1\u003cx\u003c3 且是实数，但它不是整数，因此只出现在第二个集合中。"},{"text":"错误","reason":"虽然不等式相同，x 的范围不同。第一个集合只有整数 2，第二个还包含许多非整数。"}],"answer":0},{"prompt":"集合 {(x,y) | x∈{1,2}，y=2x} 等于什么？","options":[{"text":"{(1,2),(2,4)}","reason":"把 x=1、x=2 分别代入 y=2x，得到有序数对 (1,2) 和 (2,4)。"},{"text":"{1,2,4}","reason":"描述法竖线左侧写的是 (x,y)，所以元素是数对，不能拆成几个单独的数。"},{"text":"{(2,1),(4,2)}","reason":"数对的第一项是 x。这里把每个数对的 x 和 y 交换了。"},{"text":"{(1,1),(2,2)}","reason":"这些数对符合 y=x，这道题的条件是 y=2x。"}],"answer":0},{"prompt":"将 {3n+1 | n∈ℤ，0≤n≤3} 写成列举式，得到什么？","options":[{"text":"{0,1,2,3}","reason":"这些是参数 n 的取值。集合里的元素是计算后的 3n+1。"},{"text":"{1,4,7}","reason":"n=3 也符合 0≤n≤3，漏写了 3×3+1=10。"},{"text":"{4,7,10}","reason":"n=0 也符合 0≤n≤3，漏写了 3×0+1=1。"},{"text":"{1,4,7,10}","reason":"将 n=0、1、2、3 依次代入 3n+1，分别得到 1、4、7、10。"}],"answer":3}]},{"id":"sets-intervals","section":"1.1","title":"区间与数轴","idea":"区间把一整段数轴上的实数写成一对端点。空心点表示端点不取，实心点表示端点也取。向某个方向一直延伸时，用 ∞ 表示没有有限端点。","rule":"端点能取用方括号 [ ]，端点不能取用圆括号 ( )。例如 a≤x\u003cb 对应 [a,b)。−∞ 与 +∞ 总配圆括号。条件里有“或”时，可以用 ∪ 把对应的区间合在一起。","pitfall":"(a,b) 在区间语境下表示 a 与 b 之间的一整段数，它不把 a、b 两个端点包含在内。","example":{"prompt":"用区间表示 −3\u003cx≤2，并说明数轴端点怎样标。","steps":["x 是 −3 与 2 之间的实数，左端写 −3，右端写 2。","−3 不满足严格大于 −3 的条件，所以画空心点，写左圆括号。","2 满足两个条件，所以画实心点，写右方括号，结果是 (−3,2]。"]},"questions":[{"prompt":"用区间表示 x≥4 时，应写 [4,+∞)。","options":[{"text":"正确","reason":"4 能取，左端写方括号。右侧没有一个叫 +∞ 的实数端点，写圆括号。"},{"text":"错误","reason":"两个端点记号中，只有 4 代表可取的实数端点。+∞ 表示向右无限延伸，右端写圆括号。"}],"answer":0},{"prompt":"实数 x 满足 −2≤x\u003c3。对应的区间是什么？","options":[{"text":"(−2,3)","reason":"x=−2 满足原条件，左端应该包含。"},{"text":"(−2,3]","reason":"这个区间排除了 −2 却包含 3，正好把两个端点的取法写反了。"},{"text":"[−2,3]","reason":"原条件要求 x\u003c3，所以不能把 3 包含在内。"},{"text":"[−2,3)","reason":"左端的 ≤ 允许取 −2，右端的 \u003c 排除 3。"}],"answer":3},{"prompt":"区间 (−1,1) 在数轴上应把两个端点都画成实心点。","options":[{"text":"正确","reason":"实心点代表端点能取，但两个圆括号都排除了端点。"},{"text":"错误","reason":"要满足 −1\u003cx\u003c1，两个端点都不能取，应画空心点。"}],"answer":1},{"prompt":"用区间表示满足 x≤−1 或 2\u003cx≤4 的实数全体。","options":[{"text":"(−∞,−1)∪(2,4]","reason":"左边的条件含 x=−1，左区间的右端不能用圆括号。"},{"text":"(−∞,−1]∪(2,4]","reason":"第一段取 −1 及其左侧全部实数。第二段不取 2，但能取 4，两段用并集符号连接。"},{"text":"(−∞,−1]∪[2,4]","reason":"第二段要求 2\u003cx，不包含 2。"},{"text":"(−∞,4]","reason":"这样会把两段之间的 0 等数也算进去，0 不满足题目任一条件。"}],"answer":1},{"prompt":"哪些实数同时落在 [−2,3) 和 (0,5] 内？","options":[{"text":"[0,3)","reason":"0 被 (0,5] 排除，不能出现在两段的共同部分。"},{"text":"(0,3]","reason":"3 被 [−2,3) 排除，不能出现在两段的共同部分。"},{"text":"(0,3)","reason":"同时满足要求要大于较大的下端 0，并小于较小的上端 3，两个端点都排除。"},{"text":"[−2,5]","reason":"这从最左端画到了最右端，包含许多只落在一段内的数，例如 4。"}],"answer":2}]},{"id":"sets-subsets","section":"1.1","title":"空集、子集与相等","idea":"观察两个集合时，可以把第一个集合的元素逐个拿去第二个里找。每个都找得到，第一个就是第二个的子集。反过来也全部找得到，两者相等。","rule":"A⊆B 表示 A 的每个元素都在 B 中。若还满足 A≠B，则 A⊊B。A=B 等价于 A⊆B 且 B⊆A。空集 ∅ 是任一集合 B 的子集，因为根本找不到一个在 ∅ 里却不在 B 里的元素。","pitfall":"∅ 没有元素，{∅} 有一个元素。判断 ∈ 要找一个元素，判断 ⊆ 要检查整个集合的所有元素。","example":{"prompt":"设 A={1,3}，B={1,2,3}，C={3,1}。比较 A 与 B、A 与 C。","steps":["1 和 3 都在 B 中，因此 A⊆B。","2∈B 但 2∉A，说明 A≠B，所以 A⊊B。","A 和 C 的元素完全相同，只是写法顺序不同，所以 A=C。"]},"questions":[{"prompt":"因为 ∅ 是每个集合的子集，所以 ∅ 也是每个集合的元素。","options":[{"text":"正确","reason":"子集描述集合之间的包含关系，不能据此判断该集合本身是否被列为一个元素。"},{"text":"错误","reason":"例如 ∅⊆{1}，但 {1} 的唯一元素是 1，所以 ∅∉{1}。"}],"answer":1},{"prompt":"集合 {2,4} 的全部子集是哪一组？","options":[{"text":"∅、{2}、{4}、{2,4}","reason":"从两个元素中可以一个不选、只选 2、只选 4，或全选，对应这四个集合。"},{"text":"{2}、{4}","reason":"空集也是它的子集，整个 {2,4} 也是自己的子集。"},{"text":"∅、2、4、{2,4}","reason":"2、4 是数，子集要写成由元素组成的集合 {2}、{4}。"},{"text":"∅、{2}、{4}","reason":"题目要求全部子集，{2,4} 也包含于自身，不能省去。"}],"answer":0},{"prompt":"A⊆B 且 A≠B 时，A 是 B 的真子集。","options":[{"text":"正确","reason":"A⊆B 保证 A 的元素全在 B 里，A≠B 说明 B 至少多出一个 A 没有的元素。"},{"text":"错误","reason":"子集与不相等这两个已知条件合起来，恰好就是“真子集”的定义。"}],"answer":0},{"prompt":"若 {a,2}={2,3}，a 的值是多少？","options":[{"text":"2","reason":"这样左边会只有元素 2，无法包含右边的 3。"},{"text":"0","reason":"0 不属于右边的集合，而右边还需要元素 3。"},{"text":"3","reason":"右边的 2 在左边已有，3 只能由 a 提供。令 a=3 时两边元素完全相同。"},{"text":"任意实数 a","reason":"例如 a=4 时左边有 4，右边没有，不能相等。"}],"answer":2},{"prompt":"设 A={a−1,a+1}，B={0,2,4}。使 A⊊B 的所有实数 a 组成哪个集合？","options":[{"text":"{0,2,4}","reason":"这些数属于 B，但 a 本身并不是 A 的元素，应该让 a−1 和 a+1 落在 B 中。"},{"text":"{1,3}","reason":"A 的两个元素相差 2。B 中的候选相邻对是 0、2 和 2、4，分别得到 a=1、3，且 A 都比 B 少一个元素。"},{"text":"{2}","reason":"当 a=2 时 A={1,3}，两个元素都不在 B 内。"},{"text":"{1,2,3}","reason":"a=1、3 可行，但 a=2 时 A={1,3}，不包含于 B。"}],"answer":1}]},{"id":"sets-operations","section":"1.1","title":"交集、并集与补集","idea":"把两个集合想成两张名单。要同时出现在两张名单上，就取交集。只要至少上了一张名单，就取并集。补集从已规定的全部对象中找出没在指定名单里的对象。","rule":"A∩B 要求同时属于 A 与 B。A∪B 要求至少属于其中一个。已知 A⊆U，则 U 中 A 的补集记为 ∁ᵤA，且 ∁ᵤA={x∈U | x∉A}。","pitfall":"补集只在题目给定的全集里找。交集只留重叠，并集取两边的所有元素且不重复。","example":{"prompt":"在全集 U={1,2,3,4,5} 中取 A={1,2,4}，B={2,3,4}。用文氏图的区域理解交集、并集和 A 的补集。","steps":["两个圆的重叠部分只放 2 和 4，所以 A∩B={2,4}。","两个圆覆盖的全部位置放 1、2、3、4，所以 A∪B={1,2,3,4}。","U 中在 A 圆外的元素是 3 和 5，所以 ∁ᵤA={3,5}。"]},"questions":[{"prompt":"一个元素必须同时属于 A 和 B，才属于 A∪B。","options":[{"text":"正确","reason":"“同时属于”是交集条件。并集还包含只在其中一个集合里的元素。"},{"text":"错误","reason":"例如 A={1}、B={2}，1 不属于 B，但 1 仍属于并集 {1,2}。"}],"answer":1},{"prompt":"若 A=(−2,1]，B=[0,3)，则 A∩B 是什么？","options":[{"text":"(−2,3)","reason":"它覆盖了两段任何一边能取的实数，算出的是并集。"},{"text":"(0,1]","reason":"0 同时属于 A 和 B，左端应包含。"},{"text":"[0,1)","reason":"1 同时属于 A 和 B，右端应包含。"},{"text":"[0,1]","reason":"取共同部分，从 B 的左端 0 到 A 的右端 1，这两个端点均在两个区间内。"}],"answer":3},{"prompt":"若 A⊆B，则 A∩B=A。","options":[{"text":"正确","reason":"A 中的每个元素已在 B 里，所以它们全是共同元素。共同元素也不会超出 A。"},{"text":"错误","reason":"因为 A⊆B，B 的额外元素不在 A 中，不会进入交集。留下来的恰好是 A。"}],"answer":0},{"prompt":"全集 U={−2,−1,0,1,2,3}，A={−1,1,3}。∁ᵤA 等于什么？","options":[{"text":"{−2,2}","reason":"0 也属于 U 且不属于 A，应一起保留。"},{"text":"{−2,0,2}","reason":"在 U 里去掉 −1、1、3，剩下 −2、0、2。"},{"text":"{−1,1,3}","reason":"这是 A 本身。补集的元素必须不在 A 中。"},{"text":"所有偶整数","reason":"例如 4 是偶整数但不在 U 中，不能进入相对于 U 的补集。"}],"answer":1},{"prompt":"已知 U={1,2,3,4,5,6}，A={1,3,5}，B={3,4,5}。∁ᵤ(A∪B) 是什么？","options":[{"text":"{1,4}","reason":"1、4 分别在 A 或 B 内，即已属于并集，不能再放进并集的补集。"},{"text":"{1,2,4,6}","reason":"这是 A∩B 的补集，题目要求先算并集。"},{"text":"{2,6}","reason":"A∪B={1,3,4,5}，U 中去掉这四个元素后剩下 2、6。"},{"text":"{3,5}","reason":"3 和 5 是两个集合的共同元素，当然也属于并集。"}],"answer":2}]},{"id":"sets-propositions","section":"1.2","title":"命题、推出与反例","idea":"一句话只要能判断真假，就是命题。看到“如果……那么……”，先圈出条件，再问符合条件的对象是不是全都符合结论。只要找到一个符合条件却不符合结论的对象，就能推翻它。","rule":"若“如果 α，则 β”是真命题，记作 α⇒β。若能找到满足 α 但不满足 β 的对象，该对象是反例。若 α⇒β 且 β⇒γ，则 α⇒γ。","pitfall":"举出一个符合结论的例子只能说明有时成立。反例必须满足原条件，不能只找一个不满足结论的对象。","example":{"prompt":"判断命题“如果一个整数能被 8 整除，那么它能被 6 整除”。","steps":["条件是“能被 8 整除”，结论是“能被 6 整除”。","取整数 16，它是 8 的 2 倍，满足条件。","16 除以 6 余 4，结论失败。一个反例足以判定命题为假。"]},"questions":[{"prompt":"只知道 x∈ℝ，“x+1>2”本身就是一个真假确定的命题。","options":[{"text":"正确","reason":"写出 x∈ℝ 只是划定取值范围。同为实数，x=2 时成立，x=0 时却不成立。"},{"text":"错误","reason":"可以给 x 一个确定的值，也可以把它写成“对所有实数 x”或“存在一个实数 x”的完整语句，这样才有确定的真假。"}],"answer":1},{"prompt":"哪个数能反驳“每个大于 1 的正奇数都是质数”？","options":[{"text":"1","reason":"1 不大于 1，未满足原命题的条件。"},{"text":"2","reason":"2 是偶数，不是命题要求的正奇数。"},{"text":"3","reason":"3 大于 1 且是正奇数，但它也是质数，没有反驳结论。"},{"text":"9","reason":"9 是大于 1 的正奇数，但 9=3×3，不是质数。"}],"answer":3},{"prompt":"若 α⇒β 且 β⇒γ，则 α⇒γ。","options":[{"text":"正确","reason":"任取满足 α 的对象，它先满足 β，再由第二段推出满足 γ。"},{"text":"错误","reason":"两个条件的衔接点都是 β，因此从 α 可以依次走到 β、γ。"}],"answer":0},{"prompt":"“所有被 10 整除的整数都能被 5 整除”可改写成哪个同义命题？","options":[{"text":"若整数能被 5 整除，则它能被 10 整除。","reason":"这将条件和结论交换了。15 能被 5 整除却不能被 10 整除。"},{"text":"若整数能被 10 整除，则它能被 5 整除。","reason":"原话筛选的是能被 10 整除的数，再对这些数断言能被 5 整除。"},{"text":"若整数能被 10 整除，则它不能被 5 整除。","reason":"条件一致，但把结论的“能”改成了“不能”。"},{"text":"若整数不能被 10 整除，则它不能被 5 整除。","reason":"不能被 10 整除的整数也可能被 5 整除，比如 5。这句话没有保留原命题的意思。"}],"answer":1},{"prompt":"设 x∈ℝ。下列哪条推理中的两次推出都成立？","options":[{"text":"x²>9 ⇒ x>3 ⇒ x>1","reason":"x=−4 满足 x²>9，却不满足 x>3，第一个推出失败。"},{"text":"x≥0 ⇒ x>0 ⇒ x≥0","reason":"x=0 满足 x≥0，却不满足 x>0，第一个推出失败。"},{"text":"x>3 ⇒ x>1 ⇒ x²>1","reason":"大于 3 的数一定大于 1。而 x>1 时 x 与 x 都为正，x²>1。"},{"text":"x\u003c−2 ⇒ x²>4 ⇒ x>2","reason":"第一步成立，第二步失败。例如 x=−3 时 x²>4，但 x 不大于 2。"}],"answer":2}]},{"id":"sets-conditions","section":"1.2","title":"充分、必要与充要条件","idea":"说 A 够用来保证 B，就是说 A 是 B 的充分条件。说 B 成立离不开 A，就是说 A 是 B 的必要条件。方向拿不准时，先写两个推出箭头，再逐个检查。","rule":"A⇒B 时 A 是 B 的充分条件。B⇒A 时 A 是 B 的必要条件。两个方向都成立时记 A⇔B，A 是 B 的充要条件。","pitfall":"问“A 是 B 的什么条件”，先把 A 放在比较的主语位置。想证某个方向不成立，就给出满足该箭头起点却不满足终点的反例。","example":{"prompt":"在实数范围内，A 为 x=3，B 为 x²=9。判断 A 是 B 的什么条件。","steps":["从 A 到 B，代入 x=3 得 3²=9，所以 A⇒B。","从 B 到 A，发现 x=−3 也满足 x²=9，却不满足 x=3。","只成立 A⇒B，故 A 是 B 的充分非必要条件。"]},"questions":[{"prompt":"“x>5”是“x>2”的必要条件。","options":[{"text":"正确","reason":"必要性要检查能否由 x>2 推出 x>5。x=3 就可以否定这一步。"},{"text":"错误","reason":"x=3 满足 x>2，却不满足 x>5。实际上 x>5 能保证 x>2，所以它是充分非必要条件。"}],"answer":1},{"prompt":"对于四边形，“它是正方形”是“它是矩形”的什么条件？","options":[{"text":"充分非必要条件","reason":"每个正方形都有四个直角，是矩形。有长宽不相等的矩形，反向推不回来。"},{"text":"必要非充分条件","reason":"必要性没有成立，长宽不等的矩形是反例。正方形却一定能推出矩形。"},{"text":"充要条件","reason":"充要需要两个方向都成立，但矩形未必是正方形。"},{"text":"既非充分也非必要条件","reason":"正方形一定是矩形，至少充分性成立。"}],"answer":0},{"prompt":"条件 A 和 B 在同一范围内允许的对象完全相同，则 A 是 B 的充要条件。","options":[{"text":"正确","reason":"两个满足集合相同，满足 A 的对象全满足 B，反过来也成立。"},{"text":"错误","reason":"若两者的满足对象完全一样，找不到只满足一边的反例，两个箭头都成立。"}],"answer":0},{"prompt":"设 x∈ℝ。条件 A 为 x≥1，条件 B 为 x>1。A 是 B 的什么条件？","options":[{"text":"充分非必要条件","reason":"x=1 满足 A 却不满足 B，充分方向不成立。"},{"text":"充要条件","reason":"B⇒A 成立，可是 x=1 使 A⇒B 不成立。"},{"text":"既非充分也非必要条件","reason":"只要 x>1，就有 x≥1，因此 A 对 B 是必要的。"},{"text":"必要非充分条件","reason":"x>1 一定推出 x≥1，所以 A 必要。x=1 让 A 无法保证 B，所以 A 不充分。"}],"answer":3},{"prompt":"若“2≤x\u003c4”是“x≥m”的充分条件，实数 m 的取值范围是什么？","options":[{"text":"m\u003c2","reason":"m=2 也行。原区间内的每个 x 本来就满足 x≥2。"},{"text":"m≤2","reason":"x=2 在原区间内，必须有 2≥m。反过来 m≤2 时，区间里每个 x 均有 x≥2≥m。"},{"text":"m≥2","reason":"m=3 属于这个选项，但 x=2 满足原条件却不满足 x≥3。"},{"text":"m>2","reason":"任取 m>2，x=2 就成为反例，不可能是这个范围。"}],"answer":1}]},{"id":"sets-negation","section":"1.2","title":"常见语句的否定","idea":"一句话的否定，就是讲清楚它在哪种情形下不成立。说“全都合格”被推翻，只要有一个不合格。否定“至少一人到场”则需要连一个到场的人也没有。","rule":"否定“所有对象都满足 P”得到“至少一个对象不满足 P”。否定“至少一个对象满足 P”得到“所有对象都不满足 P”。否定“P 且 Q”用“不 P 或不 Q”，否定“P 或 Q”用“不 P 且不 Q”。","pitfall":"否定 x>2 要包括边界，写 x≤2。“只要 A 就有 B”的否定是“存在一个对象，使 A 成立而 B 不成立”。真能找出这个对象时，就得到了一个反例。","example":{"prompt":"把“每个整数 n 都满足 n≥0”改写成否定，并判断这个否定的真假。","steps":["原句用“每个”，使它失败只需要找一个例外。","n≥0 的否定是 n\u003c0，所以原句的否定是“至少存在一个整数 n\u003c0”。","n=−1 满足否定后的说法，因此否定是真命题，原说法是假命题。"]},"questions":[{"prompt":"“所有选手都到了”的否定是“所有选手都没到”。","options":[{"text":"正确","reason":"即使大部分选手到了，只要还有一个没到，原话就是假的。无需人人缺席。"},{"text":"错误","reason":"正确的否定是“至少有一名选手没到”。一人缺席已经能推翻原话。"}],"answer":1},{"prompt":"对实数 x，x\u003c−1 的否定是什么？","options":[{"text":"x>−1","reason":"漏掉了 x=−1。相等时 x\u003c−1 也不成立。"},{"text":"x≤−1","reason":"例如 x=−2 同时满足这句话与原话，不能互相否定。"},{"text":"x=−1","reason":"相等只覆盖一部分。x=0 同样让 x\u003c−1 不成立。"},{"text":"x≥−1","reason":"比 −1 大或等于 −1 的所有实数正好是 x\u003c−1 的补集。"}],"answer":3},{"prompt":"“至多有两人答错”的否定是“至少有三人答错”。","options":[{"text":"正确","reason":"答错人数是整数。原句包含 0、1、2 人，否定就包含 3 人及以上。"},{"text":"错误","reason":"有 3 人答错时已经超过两人，人数更多也超过两人。这个否定既没有遗漏，也没有重复原来的情况。"}],"answer":0},{"prompt":"“x>3 或 y>3”的否定是什么？","options":[{"text":"x≤3 或 y≤3","reason":"x=4、y=0 会同时满足这个选项和原句，说明用“或”没有排除原句。"},{"text":"x≤3 且 y≤3","reason":"要让“至少一个大于 3”失败，两个变量都得不大于 3。"},{"text":"x\u003c3 且 y\u003c3","reason":"x=3、y=3 也让原句失败，两个不等式都应允许等号。"},{"text":"x>3 且 y>3","reason":"两者都大于 3 时，原句反而成立。"}],"answer":1},{"prompt":"“对每个大于 2 的自然数 n，n+1 都是奇数”的否定是什么？","options":[{"text":"每个大于 2 的自然数 n，都使 n+1 为偶数。","reason":"一个例外就够了。实际 n=4 给出 n+1=5，说明不必所有这样的 n 都给出偶数。"},{"text":"存在一个不大于 2 的自然数 n，使 n+1 为偶数。","reason":"反例必须保留“大于 2”这个条件，否则它不是原话考察的对象。"},{"text":"存在一个大于 2 的自然数 n，使 n+1 为偶数。","reason":"从“每个都为奇数”变为“存在一个不为奇数”，并保留 n>2。实际 n=3 就是这样的数。"},{"text":"存在一个大于 2 的自然数 n，使 n+1 为奇数。","reason":"这只表示有个对象满足原话的结论，不能证明原话不成立。"}],"answer":2}]},{"id":"sets-contradiction","section":"1.2","title":"反证法","idea":"想证明结论时，可以先假设它不成立，看看由此会发生什么。已知条件仍然保留。如果这个假设撞上已知事实或推出来前后冲突的结果，假设就站不住了。","rule":"证明“若 A，则 B”时，反证法保留 A 并假设非 B。若能推出矛盾，就排除非 B，从而证明 B。","pitfall":"开头只否定需要证明的结论。结尾要指出哪两条事实冲突，不能只说结果看起来奇怪。","example":{"prompt":"用反证法说明，两条不同的直线至多有一个公共点。","steps":["保留两条直线不同，假设结论不成立，也就是它们至少有两个不同的公共点 P、Q。","两条直线都经过 P 和 Q。但通过两个不同点只有一条直线，因此这两条直线重合。","重合与“两条直线不同”矛盾，所以不能有两个不同的公共点。"]},"questions":[{"prompt":"用反证法证明“若 A，则 B”，开头应该同时否定 A 和 B。","options":[{"text":"正确","reason":"A 是给定的条件。把它也否定，推出的矛盾就不一定能说明原条件下的结论。"},{"text":"错误","reason":"反证需要保留已知 A，只另外假设 B 不成立，并从这两者出发找矛盾。"}],"answer":1},{"prompt":"用反证法证明“若整数 n 是奇数，则 n² 是奇数”，正确起点是什么？","options":[{"text":"假设 n 是奇数且 n² 是偶数。","reason":"n 为奇数是已知条件。n² 作为整数，若不为奇数就为偶数，因此这是正确的反设。"},{"text":"假设 n 是偶数且 n² 是奇数。","reason":"这把 n 为奇数的已知条件改掉了，并且没有否定原结论。"},{"text":"假设 n 和 n² 都是奇数。","reason":"这同时接受了条件与结论，缺少需要排除的反设。"},{"text":"假设 n 和 n² 都是偶数。","reason":"虽然否定了 n² 是奇数，但也改掉了 n 是奇数的已知条件。"}],"answer":0},{"prompt":"在反设成立期间，如果推出已知条件不成立，就已经得到矛盾。","options":[{"text":"正确","reason":"已知条件在整段证明中始终保留。一旦又推出它不成立，就出现了前后冲突。"},{"text":"错误","reason":"矛盾可以直接发生在推导结果与已知条件之间，不一定要另外找到两个彼此矛盾的新结论。"}],"answer":0},{"prompt":"反证 √3 是无理数时，假设 √3=p/q，其中 p、q 是互素正整数。推导出 p、q 都被 3 整除。矛盾在哪里？","options":[{"text":"p、q 都是正数。","reason":"两数都被 3 整除完全可以是正数，例如 6 与 9。"},{"text":"p、q 可能不是同一个数。","reason":"互素的假设没有要求 p=q。两个不同的数也可以共享因子。"},{"text":"p、q 至少有公因子 3，与互素矛盾。","reason":"互素表示最大公因数为 1。两者都被 3 整除说明最大公因数至少为 3。"},{"text":"分母 q 不能是 3 的倍数。","reason":"分母可以单独是 3 的倍数。真正被假设排除的是 p 和 q 同时共享因子 3。"}],"answer":2},{"prompt":"欲证明“若 a+b>8，则 a、b 至少有一个大于 4”。反设正确并能直接推出矛盾的是哪一项？","options":[{"text":"设 a≤4 或 b≤4，所以 a+b≤8。","reason":"至少一个不大于 4 不足以约束总和。例如 a=4、b=10 时总和超过 8。"},{"text":"设 a\u003c4 且 b\u003c4，所以 a+b\u003c8。","reason":"这个假设遗漏了 a=4 或 b=4 的边界，没有完整否定“至少一个大于 4”。"},{"text":"设 a>4 且 b>4，所以 a+b>8。","reason":"这没有否定要证明的结论，而且推导结果与已知一致，未出现矛盾。"},{"text":"设 a≤4 且 b≤4，所以 a+b≤8。","reason":"这是结论的完整否定。相加得到 a+b≤8，恰与保留的 a+b>8 矛盾。"}],"answer":3}]},{"id":"sets-review","section":"章末复习","title":"集合与逻辑章末复习","idea":"条件能化成集合时，就把满足两个条件的对象分别画出来。一个集合完全放进另一个，对应一个推出方向。若方向不成立，就从多出来的那部分挑一个反例。","rule":"设 A={x | α 成立}、B={x | β 成立}，两集合在同一范围内讨论。α⇒β 等价于 A⊆B。若 x∈A 且 x∉B，则 x 是 α⇒β 的反例。","pitfall":"画区间时先检查两端，再判断包含。哪怕只多一个端点，也足以让一个推出方向失败。","example":{"prompt":"分别判断“0\u003cx≤3”是不是“−1\u003cx\u003c3”的充分条件和必要条件。","steps":["两个条件的集合依次是 A=(0,3]、B=(−1,3)。","x=3 在 A 中却不在 B 中，所以 A⊆B 不成立，前者不充分。","x=0 在 B 中却不在 A 中，所以 B⊆A 不成立，前者也不必要。"]},"questions":[{"prompt":"A∩B=∅ 时，A 和 B 仍有可能都是非空集合。","options":[{"text":"正确","reason":"A={1}、B={2} 各自有一个元素，但没有共同元素，所以交集为空。"},{"text":"错误","reason":"交集为空说的是没有共同元素，也可以是两组各自有元素却互不重合。"}],"answer":0},{"prompt":"在全集 U=[0,5] 中，A=[1,4)。∁ᵤA 是什么？","options":[{"text":"[0,1]∪(4,5]","reason":"1 属于 A，本应从补集排除。4 不属于 A，本应放进补集。"},{"text":"(−∞,1)∪[4,+∞)","reason":"这个集合相当于把全集换成了 ℝ，题目限制只能从 [0,5] 里挑数。"},{"text":"[0,1)∪[4,5]","reason":"U 中比 1 小的数都没进入 A。4 被 A 的右圆括号排除，从 4 到 5 都在补集。"},{"text":"(0,1)∪[4,5)","reason":"0 和 5 属于全集且不属于 A，应一起进入补集。"}],"answer":2},{"prompt":"“x∈(1,2)”是“x∈[1,2]”的必要条件。","options":[{"text":"正确","reason":"试取 x=1。它属于 [1,2]，却不属于 (1,2)，必要性失败。"},{"text":"错误","reason":"必要性要求由 x∈[1,2] 推出 x∈(1,2)，端点 1 就能否定它。反过来开区间包含于闭区间，因此前者充分。"}],"answer":1},{"prompt":"α 为 x∈{1,2,3,4}，β 为 x∈{1,2} 或 x∈{3,4}。α 是 β 的什么条件？","options":[{"text":"充分非必要条件","reason":"若 β 成立，x 在两个小集合的并集里，仍在 {1,2,3,4} 里，所以必要性也成立。"},{"text":"必要非充分条件","reason":"任取 {1,2,3,4} 中的一项，它一定落在某个小集合里，所以充分性也成立。"},{"text":"既非充分也非必要条件","reason":"β 的允许集合恰是两个小集合的并集，也就是 α 的允许集合，因此两个方向都成立。"},{"text":"充要条件","reason":"β 的“或”对应并集，等于 {1,2,3,4}，与 α 的允许集合完全一样。"}],"answer":3},{"prompt":"命题“对所有实数 x，若 x²\u003c4，则 x>−1”是假的。哪个 x 能作为反例？","options":[{"text":"−2","reason":"x²=4，未满足 x²\u003c4，不能用作反例。"},{"text":"−1","reason":"x²=1\u003c4，但 x=−1 使 x>−1 不成立，条件成立而结论失败。"},{"text":"0","reason":"x²=0\u003c4 以及 x>−1 均成立，无法反驳原命题。"},{"text":"2","reason":"x²=4，没满足条件。它也没有否定 x>−1。"}],"answer":1}]}]},{"id":"inequalities","title":"等式与不等式","symbol":"≤","intro":"从判断变形是否同解开始，用数轴读出不等式的解，再用平均值不等式解决最值问题。","lessons":[{"id":"inequalities-equivalence","section":"2.1","title":"等式变形与方程解集","idea":"解集就是代回原方程以后能让等号成立的所有取值。解方程时，每一步都要留意新旧方程是否同解。遇到分母时先记下哪些取值没有意义。","rule":"在原方程有定义的范围内，两边加减同一个式子，或同乘、同除已知非零的同一个量，得到同解方程。","pitfall":"两边除以含未知数的因式前，先讨论因式等于零的情况。两边平方以后，把候选值代回原式验根。","example":{"prompt":"解方程 (x² − 1)/(x − 1) = 3。","steps":["分母是 x − 1，原式要求 x ≠ 1。","分子分解成 (x − 1)(x + 1)，在 x ≠ 1 时可以约去 x − 1，得到 x + 1 = 3。","解得 x = 2，满足原定义条件，代回原式得 3，解集为 {2}。"]},"questions":[{"prompt":"在原方程有定义的范围内，两边同时加上同一个有定义的式子，解集保持不变。","options":[{"text":"正确","reason":"可以在新等式的两边减去同一个式子得到原等式，所以每个取值在两个等式中的成立情况相同。"},{"text":"错误","reason":"加法这一步可以用减法撤回，不会丢失或增添原定义范围内的解。"}],"answer":0},{"prompt":"解方程 x + 4 = 2x − 3。","options":[{"text":"x = 1","reason":"代入得左边 5、右边 −1。将右边的 −3 移到左边时应加 3。"},{"text":"x = −7","reason":"两边减 x 后是 4 = x − 3，应再在两边加 3。"},{"text":"x = 7","reason":"两边先减 x，得到 4 = x − 3。再加 3 得 x = 7。代回两边都等于 11。"},{"text":"x = 7/3","reason":"x 从左边移到右边要相减，右边是 2x − x = x。"}],"answer":2},{"prompt":"将 x − 2 = 1 两边平方，所得方程一定与原方程同解。","options":[{"text":"正确","reason":"x = 1 时，平方后两边都等于 1，但原式左边为 −1，不能等于 1。"},{"text":"错误","reason":"平方得到 (x − 2)² = 1，所以 x − 2 可以等于 1 或 −1。新增的 x = 1 不满足原式，原解只有 x = 3。"}],"answer":1},{"prompt":"方程 (x² − 4)/(x − 2) = 4 的解集是什么？","options":[{"text":"∅","reason":"必须先限制 x ≠ 2。约分得 x + 2 = 4，唯一候选 x = 2 被定义范围排除，原方程无解。"},{"text":"{2}","reason":"x = 2 会使原分母为零，约分后的候选值不能直接代替原方程的解。"},{"text":"{−2}","reason":"x = −2 时原分子为零、分母为 −4，左边等于 0。"},{"text":"ℝ 中除 2 外的所有数","reason":"x ≠ 2 只保证原式有意义，还要满足约分后的等式 x + 2 = 4。"}],"answer":0},{"prompt":"解方程 x² − 5x = 0。","options":[{"text":"{5}","reason":"若直接除以 x，就会漏掉 x = 0。将 x = 0 代回原式，左边确实等于 0。"},{"text":"{−5, 0}","reason":"分解后第二个因式是 x − 5，使它等于零的数是 5。"},{"text":"{0}","reason":"当 x = 5 时，原式是 25 − 25，也等于零。"},{"text":"{0, 5}","reason":"提取公因式得 x(x − 5) = 0。令两个因式分别等于零，得到 x = 0 或 x = 5。"}],"answer":3}]},{"id":"inequalities-discriminant","section":"2.1","title":"一元二次方程与判别式","idea":"判别式让你在求根前就知道实根有几个。先把方程整理成右端为零，再按顺序认出二次项、一次项和常数项的系数。","rule":"对 ax² + bx + c = 0（a ≠ 0），Δ = b² − 4ac。Δ > 0 有两个不等实根，Δ = 0 有一个二重实根，Δ \u003c 0 无实根。Δ ≥ 0 时 x = (−b ± √Δ)/(2a)。","pitfall":"判别式中的 a、b、c 连同符号代入。一次项缺失时 b = 0。带参数时还需先确认 a ≠ 0。","example":{"prompt":"求 x² − 4x + 1 = 0 的实根。","steps":["系数依次为 a = 1、b = −4、c = 1。计算 Δ = 16 − 4 = 12。","Δ > 0，有两个不同的实根。把系数代入公式，得 (4 ± √12)/2。","利用 √12 = 2√3 化简，得到 x = 2 + √3 或 x = 2 − √3。"]},"questions":[{"prompt":"一元二次方程 Δ = 0 时，只有一个不同的实根。","options":[{"text":"正确","reason":"√Δ = 0，公式里的加号、减号给出同一个数 −b/(2a)，这个根是二重根。"},{"text":"错误","reason":"公式里的 ± 在 Δ = 0 时都加减 0。例如 (x − 2)² = 0 只有 x = 2 这一个实数解。"}],"answer":0},{"prompt":"方程 2x² − 3x + 1 = 0 的判别式是多少？","options":[{"text":"−17","reason":"b² = (−3)² = 9。先平方再减去 4ac，平方结果应为正。"},{"text":"1","reason":"a = 2、b = −3、c = 1，代入得 Δ = (−3)² − 4×2×1 = 9 − 8 = 1。"},{"text":"5","reason":"4ac = 4×2×1 = 8。计算该项时需要把二次项系数 2 乘进去。"},{"text":"17","reason":"b² = 9、4ac = 8，判别式要求 9 减 8。"}],"answer":1},{"prompt":"只要常数项 c \u003c 0，方程 ax² + bx + c = 0（a ≠ 0）就有两个不等实根。","options":[{"text":"正确","reason":"若 a 也为负，ac 为正。比如 −x² − 1 = 0 的常数项为 −1，方程没有实根。"},{"text":"错误","reason":"还要看 a 和 b。例如 a = −1、b = 0、c = −1 时，Δ = −4 \u003c 0，没有实根。"}],"answer":1},{"prompt":"方程 x² + 2x − 3 = 0 的两个根是哪些？","options":[{"text":"−1 和 3","reason":"这两个数的和是 2。原方程应分解成 (x + 3)(x − 1) = 0，一次项是 +2x。"},{"text":"−1 和 −3","reason":"x = −1 代入左边得 1 − 2 − 3 = −4，因此必须换掉 −1。"},{"text":"1 和 3","reason":"x = 3 代入左边得 9 + 6 − 3 = 12，因此 3 不是根。"},{"text":"1 和 −3","reason":"Δ = 2² − 4×1×(−3) = 16。代入公式得 (−2 + 4)/2 = 1 或 (−2 − 4)/2 = −3。"}],"answer":3},{"prompt":"方程 x² + (k − 1)x + 4 = 0 恰有一个不同的实根，k 可取哪些值？","options":[{"text":"k = −3 或 5","reason":"只有一个不同实根要求 Δ = 0，所以 (k − 1)² − 16 = 0。由 k − 1 = ±4 得 k = −3 或 5。"},{"text":"k = −4 或 4","reason":"正负 4 是 k − 1 的取值。还要给这两个数分别加 1。"},{"text":"只有 k = 5","reason":"k = 5 确实让判别式为零，k − 1 = −4 时同样能让平方等于 16。"},{"text":"k = −1 或 3","reason":"这些值使 (k − 1)² = 4，而判别式为零要求该平方等于 16。"}],"answer":0}]},{"id":"inequalities-vieta","section":"2.1","title":"根与系数的关系","idea":"很多题只问两个根的和或积，可以直接从系数读出。含有 x₁² + x₂² 这类对称式时，先把式子改写成和与积。","rule":"ax² + bx + c = 0（a ≠ 0）有实根 x₁、x₂ 时，x₁ + x₂ = −b/a，x₁x₂ = c/a。若已知两根和为 S、积为 P，可构造 x² − Sx + P = 0。","pitfall":"根的和前面带负号，根的积直接用 c/a。参数题若要求有两个实根，另查 Δ ≥ 0，要求两根不等时查 Δ > 0。","example":{"prompt":"若 x₁、x₂ 是 x² − 5x + 6 = 0 的两根，不逐个求根，计算 x₁² + x₂²。","steps":["判别式为 25 − 24 = 1，确有两个实根。","由根与系数关系，x₁ + x₂ = 5，x₁x₂ = 6。","用恒等式 x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂，得到 25 − 12 = 13。"]},"questions":[{"prompt":"一元二次方程 ax² + bx + c = 0 的两个实根之和为 b/a。","options":[{"text":"正确","reason":"展开 a(x − x₁)(x − x₂) 时，一次项系数为 −a(x₁ + x₂)，所以和式要带负号。"},{"text":"错误","reason":"比较一次项系数得 b = −a(x₁ + x₂)，所以 x₁ + x₂ = −b/a。"}],"answer":1},{"prompt":"方程 2x² + x − 3 = 0 的两根之和与两根之积依次是多少？","options":[{"text":"1/2，−3/2","reason":"积算对了。一次项系数是 1，根的和要取 −b/a，故为负。"},{"text":"−1，−3","reason":"和与积都要除以二次项系数 2。"},{"text":"−1/2，−3/2","reason":"根的和是 −1/2，根的积是 (−3)/2，分别用 −b/a 和 c/a 得到。"},{"text":"−1/2，3/2","reason":"根的和算对了。积是 c/a = (−3)/2，应保留常数项的负号。"}],"answer":2},{"prompt":"若 a、c 异号，ax² + bx + c = 0 一定有两个异号实根。","options":[{"text":"正确","reason":"ac \u003c 0 使 Δ = b² − 4ac > 0，得到两个实根。它们的积 c/a \u003c 0，故一正一负。"},{"text":"错误","reason":"这一条件同时解决了两件事。ac \u003c 0 保证判别式大于零，c/a \u003c 0 保证实根异号。"}],"answer":0},{"prompt":"两根之和为 3、两根之积为 2，求两根的平方和。","options":[{"text":"5","reason":"平方和 = (两根之和)² − 2×两根之积 = 3² − 2×2 = 5。"},{"text":"9","reason":"9 是和的平方，其中还含有两倍的乘积。需要再减去 4。"},{"text":"7","reason":"展开和的平方时交叉项是 2x₁x₂，因此要减去两倍乘积。"},{"text":"13","reason":"平方和从和的平方中去掉交叉项，应算 9 − 4。"}],"answer":0},{"prompt":"首项系数为 1 的一元二次方程有一个根为 3，且两根之和为 1。原方程是哪一个？","options":[{"text":"x² + x − 6 = 0","reason":"该方程的两根和为 −1，和的符号不符。"},{"text":"x² − x + 6 = 0","reason":"另一个根应为 1 − 3 = −2，因此两根之积为 −6。"},{"text":"x² + x + 6 = 0","reason":"构造方程时一次项系数为 −1，常数项为 3×(−2) = −6。"},{"text":"x² − x − 6 = 0","reason":"另一个根是 1 − 3 = −2。两根的和为 1，积为 −6，故方程为 x² − x − 6 = 0。"}],"answer":3}]},{"id":"inequalities-transformations","section":"2.1","title":"作差比较与不等式变形","idea":"要比较两个式子的大小，可以将其中一个减去另一个，再看结果的正负。移项时保持方向，乘除时先辨认乘数的正负。","rule":"A > B 等价于 A − B > 0。两边加减同一个量，方向保持。同乘或同除正数，方向保持。同乘或同除负数，方向反转。","pitfall":"同乘零可能抹掉原有的大小信息。乘数带未知数时，先确定它的符号，或另选一种变形。","example":{"prompt":"对任意实数 x，比较 x² + 4 与 4x。","steps":["用前者减后者，得 x² − 4x + 4。","将差配方为 (x − 2)²。实数的平方大于或等于零。","所以 x² + 4 ≥ 4x，且只有 x = 2 时两边相等。"]},"questions":[{"prompt":"若 A \u003c B，则对任意实数 t，都有 A + t \u003c B + t。","options":[{"text":"正确","reason":"两边相减时新增的 t 相互抵消，(B + t) − (A + t) = B − A > 0。"},{"text":"错误","reason":"t 即使为负数，两边也只是向同一方向移动相同距离，大小顺序保持。"}],"answer":0},{"prompt":"解不等式 −3x > 6。","options":[{"text":"x > −2","reason":"两边除以 −3 后要反转不等号方向。x = 0 可用来检验，此时 0 > 6 不成立。"},{"text":"x \u003c 2","reason":"6 除以 −3 得 −2，边界要保留负号。"},{"text":"x ≥ −2","reason":"除以负数后方向要反转，且原式是严格不等式。x = −2 时两边相等。"},{"text":"x \u003c −2","reason":"两边同时除以负数 −3，方向反转，右边为 6/(−3) = −2。"}],"answer":3},{"prompt":"由 A > B 可以推出对任意实数 x 都有 xA > xB。","options":[{"text":"正确","reason":"取 A = 2、B = 1、x = −1，新两边为 −2 和 −1，顺序反过来了。"},{"text":"错误","reason":"x > 0 时方向保持，x \u003c 0 时方向反转，x = 0 时两边都为零。"}],"answer":1},{"prompt":"已知 x > 0，以下哪个结论对所有这样的 x 成立？","options":[{"text":"x + 1/x ≤ 2","reason":"x = 2 时左边等于 5/2，超过 2。"},{"text":"x + 1/x ≥ 2","reason":"左边减 2 得 (x − 1)²/x。分母为正，分子非负，所以差非负，并在 x = 1 时等于零。"},{"text":"x + 1/x > 2","reason":"x = 1 时左边正好为 2，因此结论必须允许等号。"},{"text":"x + 1/x = 2","reason":"两边只在 x = 1 时相等，例如 x = 2 时左边是 5/2。"}],"answer":1},{"prompt":"已知 −1 \u003c a \u003c 2，求 b = 3 − 2a 的取值范围。","options":[{"text":"(1, 7)","reason":"这个范围对应把 a 乘以正数 2 再加 3。题里的系数是 −2。"},{"text":"[−1, 5]","reason":"a 的两个端点都不能取，因此 b 对应的两个边界也不能取。"},{"text":"(−1, 5)","reason":"三边乘 −2 并反转方向，整理为 −4 \u003c −2a \u003c 2。三边加 3 得 −1 \u003c b \u003c 5。"},{"text":"(−4, 2)","reason":"这是 −2a 的范围。还需要把两个边界各加 3。"}],"answer":2}]},{"id":"inequalities-linear-system","section":"2.2","title":"一次不等式与不等式组","idea":"一次不等式可以通过移项和除以系数，得到一个数轴方向上的范围。不等式组要求所有条件同时成立，画在同一条数轴上就能看出公共部分。","rule":"解一次不等式时，除以负系数要反转方向。用“且”连接的条件取交集，用“或”连接的条件取并集。严格不等式的边界不取。","pitfall":"取交集时，端点必须通过不等式组的每个条件。条件互相冲突时，解集可以是空集。","example":{"prompt":"解不等式组 −2x + 1 ≥ 5，且 x + 3 > 0。","steps":["第一式减 1 得 −2x ≥ 4。再除以 −2 并反向，得到 x ≤ −2。","第二式两边减 3，得到 x > −3。","取两者交集，得到 −3 \u003c x ≤ −2，区间写成 (−3, −2]。"]},"questions":[{"prompt":"同时满足两个不等式的取值，应从两个解集中取公共部分。","options":[{"text":"正确","reason":"取公共部分就是取交集。交集中的每个数都在两个解集中，因此满足两个条件。"},{"text":"错误","reason":"只满足其中一条的数无法通过另一条。必须找两个解集重合的位置。"}],"answer":0},{"prompt":"解不等式 3x − 4 ≤ 2x + 5。","options":[{"text":"x ≤ 9","reason":"两边减 2x 得 x − 4 ≤ 5，再加 4 得 x ≤ 9。"},{"text":"x ≤ 1","reason":"分离 x 后右边应为 5 + 4 = 9。用减 4 会改变原式的解集。"},{"text":"x ≥ 9","reason":"这里仅进行减 2x、加 4，没有除以负数，不等号方向保持。"},{"text":"x \u003c 9","reason":"原式允许等号，而且 x = 9 时两边都是 23。"}],"answer":0},{"prompt":"若要求 x ≥ 1 或 x ≤ −2，只满足其中一个条件的数也在解集中。","options":[{"text":"正确","reason":"“或”表示至少有一个条件成立。比如 x = 3 只满足 x ≥ 1，也属于并集。"},{"text":"错误","reason":"只有“且”才要求两个条件都成立。“或”连接的两个解集应取并集。"}],"answer":0},{"prompt":"不等式组 x − 1 \u003c 2 且 2x + 3 ≥ −1 的解集是什么？","options":[{"text":"(−2, 3]","reason":"x = −2 时第二式取等成立，x = 3 时第一式变成 2 \u003c 2。两个端点的取舍写反了。"},{"text":"(−∞, 3)","reason":"只使用第一式会留下 x \u003c −2 的数，这些数不满足第二式。"},{"text":"[−2, +∞)","reason":"只使用第二式会留下 x ≥ 3 的数，这些数无法通过第一式。"},{"text":"[−2, 3)","reason":"第一式得 x \u003c 3，第二式得 2x ≥ −4，即 x ≥ −2。交集为 [−2, 3)。"}],"answer":3},{"prompt":"不等式组 x ≤ a 且 x > 2 有解，实数 a 必须满足什么条件？","options":[{"text":"a ≥ 2","reason":"a = 2 时要求 x 同时大于 2 又小于或等于 2，没有这样的数。"},{"text":"a > 2","reason":"只有上界 a 高于 2 才留下区间 (2, a]。此时取 x = a 就能同时满足两条。"},{"text":"a \u003c 2","reason":"a \u003c 2 时，x ≤ a 会迫使 x \u003c 2，和 x > 2 冲突。"},{"text":"所有实数 a","reason":"例如 a = 0 时，x ≤ 0 和 x > 2 没有公共解。"}],"answer":1}]},{"id":"inequalities-quadratic-sign","section":"2.2","title":"二次不等式的数轴判号","idea":"两个不等实根把数轴分成三个区间。先确认每个区间中两个因式的符号，再根据乘积的正负挑选区间。也可以从抛物线在横轴上方还是下方来判断。","rule":"若 x₁ \u003c x₂ 且 a > 0，则 a(x − x₁)(x − x₂) 在两根外为正、两根间为负。a \u003c 0 时这一符号模式反转。两根上的值为零。","pitfall":"先确认二次项系数的符号，再判断哪一段满足条件。出现 ≤ 或 ≥ 时，可把满足等号的根加入解集。","example":{"prompt":"解不等式 2x² − x − 3 ≤ 0。","steps":["因式分解得 (2x − 3)(x + 1) ≤ 0，零点为 −1 和 3/2。","在两根之间，比如 x = 0，因式一负一正，乘积为负。在两根外因式同号，乘积为正。","两根处乘积为零，原不等式允许等号，故解为 [−1, 3/2]。"]},"questions":[{"prompt":"开口向上的二次函数有两个不同的零点时，函数在两个零点之间恒为正。","options":[{"text":"正确","reason":"想想 f(x) = x(x − 2)。取两根之间的 x = 1，得到 f(1) = −1。"},{"text":"错误","reason":"两根之间，因式 x − x₁ 为正、x − x₂ 为负，乘积为负。前面再乘正系数，仍为负。"}],"answer":1},{"prompt":"不等式 (x − 3)(x + 2) > 0 的解集是什么？","options":[{"text":"(−2, 3)","reason":"在区间内，例如 x = 0，两个因式异号，乘积为负。"},{"text":"(−∞, −2) ∪ (3, +∞)","reason":"左段两个因式都负，右段都正。两段的乘积都为正，且零点 −2、3 不能取。"},{"text":"(−∞, −2] ∪ [3, +∞)","reason":"方向判断对了。两根处乘积等于零，严格的 > 0 排除端点。"},{"text":"(3, +∞)","reason":"还需包含 x \u003c −2 的左段，例如 x = −3 时两个因式都为负，乘积为正。"}],"answer":1},{"prompt":"一个有两个不等实根的二次式整体乘以 −1 后，原来值为正的区间变成值为负的区间。","options":[{"text":"正确","reason":"每个函数值被乘以 −1，所有非零值的符号反转，而两个零点仍在原处。"},{"text":"错误","reason":"整体乘以 −1 会让图像关于横轴翻折。原来在横轴上方的图像会落到横轴下方。"}],"answer":0},{"prompt":"解不等式 −x² + 5x − 6 ≥ 0。","options":[{"text":"(2, 3)","reason":"区间方向正确，但 x = 2 和 x = 3 使左边为零，两个端点应加入。"},{"text":"(−∞, 2] ∪ [3, +∞)","reason":"左式二次项系数为负，两根外的函数值为负。例如取 x = 0，得到 −6。"},{"text":"[2, 3]","reason":"两边乘 −1，得到 (x − 2)(x − 3) ≤ 0。两根之间乘积为负，两端为零，得到 [2, 3]。"},{"text":"[−3, −2]","reason":"正确的因式分解是 −(x − 2)(x − 3)，零点在数轴的正半轴。"}],"answer":2},{"prompt":"解不等式 (2x − 1)(x + 4) \u003c 0。","options":[{"text":"(−4, 1/2)","reason":"零点依次为 −4 和 1/2。两根之间有 x + 4 > 0 与 2x − 1 \u003c 0，只有这一段乘积为负。"},{"text":"(−4, 1)","reason":"第一因式的零点由 2x − 1 = 0 得 x = 1/2。区间延长到 1 会包含不满足的数。"},{"text":"(−∞, −4) ∪ (1/2, +∞)","reason":"这两个区间中因式同号，乘积为正。"},{"text":"[−4, 1/2]","reason":"两个端点使乘积等于零，而题目要求严格小于零。"}],"answer":0}]},{"id":"inequalities-quadratic-endpoints","section":"2.2","title":"重根、无实根与端点","idea":"二次函数只有一个二重根时，抛物线只在那一点碰到横轴。没有实根时，整条抛物线都在横轴的同一侧。遇到这些情况，先看平方是否可能等于零，再处理不等号。","rule":"Δ = 0 时 ax² + bx + c = a(x + b/(2a))²。Δ \u003c 0 时，二次式始终与 a 同号。严格不等式排除零点，非严格不等式允许零点。","pitfall":"没有实根只说明表达式不会等于零。求不等式解集时还要判断整个数轴上的值是正还是负。","example":{"prompt":"解不等式 4x² + 4x + 1 ≥ 0。","steps":["左边是 (2x + 1)²，判别式为零。","任何实数的平方都非负，因此每个实数都满足 ≥ 0。","只有 x = −1/2 使等号成立。若题目改成 > 0，就应将 −1/2 从解集中去掉。"]},"questions":[{"prompt":"二次函数经过一个二重根时，函数值的正负会在该根两侧反转。","options":[{"text":"正确","reason":"例如 f(x) = (x − 1)²，在 1 左右的非零处都是正数。"},{"text":"错误","reason":"在重根 r 两边，(x − r)² 都是正数，函数 a(x − r)² 的符号一直由 a 决定。"}],"answer":1},{"prompt":"不等式 x² − 6x + 9 ≤ 0 的解集是什么？","options":[{"text":"∅","reason":"平方不能小于零，但原不等式还允许等于零，应检查 x = 3。"},{"text":"ℝ","reason":"平方恒成立的是 ≥ 0。当 x = 0 时，左边为 9，无法满足 ≤ 0。"},{"text":"{3}","reason":"左边为 (x − 3)²，从而非负。要同时小于或等于零，只能令平方等于零，得到 x = 3。"},{"text":"(−∞, 3]","reason":"在 3 的左边，例如 x = 2，平方仍为正，只有重根处等于零。"}],"answer":2},{"prompt":"一元二次式的判别式小于零时，二次式对所有实数都与其二次项系数同号。","options":[{"text":"正确","reason":"配方得到 a[(x + b/(2a))² − Δ/(4a²)]。Δ \u003c 0 使方括号严格为正，整体符号由 a 决定。"},{"text":"错误","reason":"二次式无实零点，图像也连续，无法穿过横轴改变符号。远离顶点时二次项决定高低，因此符号与 a 相同。"}],"answer":0},{"prompt":"不等式 −x² + 2x − 3 \u003c 0 的解集是什么？","options":[{"text":"ℝ","reason":"左边配方为 −(x − 1)² − 2，最大值也只有 −2。因此每个实数都满足。"},{"text":"∅","reason":"取 x = 1，左边为 −2，已经能验证解集至少有这个取值。"},{"text":"{1}","reason":"x = 1 是图像顶点的横坐标，其他 x 会使左式更小，也满足不等式。"},{"text":"(−∞, 1) ∪ (1, +∞)","reason":"顶点 x = 1 处，左式等于 −2，小于零，仍应计入解集。"}],"answer":0},{"prompt":"若 x² − 4x + k > 0 对每个实数 x 都成立，则 k 应满足什么条件？","options":[{"text":"k ≥ 4","reason":"k = 4 时 x = 2 使左式等于零，无法满足严格大于零。"},{"text":"k > 0","reason":"k > 0 只筛掉了 x = 0 时不成立的情况。例如 k = 1、x = 2 时左边是 −3。"},{"text":"k \u003c 4","reason":"此时取 x = 2，左边等于 k − 4 \u003c 0，已经违背题意。"},{"text":"k > 4","reason":"左式写成 (x − 2)² + k − 4，最小值为 k − 4。对所有 x 严格为正等价于 k − 4 > 0。"}],"answer":3}]},{"id":"inequalities-rational","section":"2.2","title":"分式不等式","idea":"分式的正负由分子和分母的符号共同决定。分母为零的点必须删掉，即使约分后看不见这个分母。先把一边整理成零，再利用分子和分母的临界点划分数轴。","rule":"在 g(x) ≠ 0 时，f(x)/g(x) 与 f(x)g(x) 同号。可以同乘正数 g(x)² 来去分母，所得条件仍须保留 g(x) ≠ 0。","pitfall":"分母的符号未知时，直接两边同乘分母可能使不等号用错方向。即使是 ≤ 或 ≥，分母为零的点也不能取。","example":{"prompt":"解不等式 (x − 2)/(x + 1) ≥ 0。","steps":["分母要求 x ≠ −1，分子在 x = 2 时为零。用 −1 和 2 划分数轴。","x \u003c −1 时两个因式都负，分式为正。−1 \u003c x \u003c 2 时分子负而分母正，分式为负。x > 2 时两者都正。","分子零点 2 可取，分母零点 −1 排除，得到 (−∞, −1) ∪ [2, +∞)。"]},"questions":[{"prompt":"分式不等式的解集中不会包含原分母等于零的点。","options":[{"text":"正确","reason":"分母为零时分式没有意义，任何不等号都无法让该点满足原式。"},{"text":"错误","reason":"即使通过约分把某个分母消去了，原式在使该分母为零的点仍然没有定义。"}],"answer":0},{"prompt":"解不等式 (x − 3)/(x − 1) \u003c 0。","options":[{"text":"(1, 3)","reason":"只有 1 \u003c x \u003c 3 时分子为负、分母为正。其余有定义的区间两者同号。由于严格小于零，x = 3 也不取。"},{"text":"[1, 3)","reason":"x = 1 时分母为零，左端点无定义。"},{"text":"(1, 3]","reason":"x = 3 时分式等于零，严格不等式排除这个点。"},{"text":"(−∞, 1) ∪ (3, +∞)","reason":"在两个外侧区间，分子和分母同号，商为正。"}],"answer":0},{"prompt":"解分式不等式时，直接两边同乘分母总能保留原不等号方向。","options":[{"text":"正确","reason":"例如 x = 0 时，(x − 3)/(x − 1) > 0 成立，但乘负数 x − 1 后得到的 x − 3 > 0 不成立。"},{"text":"错误","reason":"分母为负时要反转方向。可以先讨论分母的符号，或在分母非零的前提下同乘分母的平方。"}],"answer":1},{"prompt":"解不等式 (x + 2)/(x − 4) ≤ 0。","options":[{"text":"(−2, 4)","reason":"x = −2 时分母非零，分式等于零，允许取这个端点。"},{"text":"(−2, 4]","reason":"x = 4 处分母为零，不能取。x = −2 才是可以取等的分子零点。"},{"text":"[−2, 4)","reason":"在 −2 与 4 之间，分子为正、分母为负。−2 处等于零可取，4 处无意义，解集为 [−2, 4)。"},{"text":"(−∞, −2] ∪ (4, +∞)","reason":"在两侧开区间，分子与分母同号，分式为正，无法满足 ≤ 0。"}],"answer":2},{"prompt":"解不等式 (x² − 9)/(x − 3) ≥ 4。","options":[{"text":"[1, +∞)","reason":"约分后确实得到 x ≥ 1，但区间中的 x = 3 会令原分母为零。"},{"text":"(1, 3) ∪ (3, +∞)","reason":"x = 1 有定义，代入左边等于 4，非严格不等式允许这个端点。"},{"text":"(−∞, 1]","reason":"约分后为 x + 3 ≥ 4，两边减 3 得 x ≥ 1，方向保持。"},{"text":"[1, 3) ∪ (3, +∞)","reason":"先排除 x = 3。剩余范围内左式约成 x + 3，于是 x ≥ 1，再删去 3。"}],"answer":3}]},{"id":"inequalities-absolute-value","section":"2.2","title":"含绝对值的不等式","idea":"|x − c| 表示点 x 到 c 的距离。距离不超过指定边界的点在 c 两侧围成一段，距离更远的点在这段的两外侧。两边都是绝对值时，也可以利用平方比较。","rule":"对 a ≥ 0，|u| ≤ a 等价于 −a ≤ u ≤ a。|u| > a 等价于 u \u003c −a 或 u > a。比较两个绝对值可比较它们的平方，因为两边都非负。","pitfall":"右边为负数时，先利用绝对值恒非负判断。拆成两段后，注意取交集还是并集。","example":{"prompt":"解不等式 |2x − 1| ≤ 3。","steps":["绝对值不超过 3，意味着 −3 ≤ 2x − 1 ≤ 3。","三边加 1 得 −2 ≤ 2x ≤ 4，再除以正数 2。","解集为 [−1, 2]，两个端点都能使绝对值恰好等于 3。"]},"questions":[{"prompt":"当 a ≥ 0 时，|x| ≤ a 等价于 −a ≤ x ≤ a。","options":[{"text":"正确","reason":"|x| ≤ a 同时要求 x ≤ a 和 −x ≤ a。后一条可改写为 x ≥ −a，合起来正是该区间。"},{"text":"错误","reason":"|x| 是 x 到 0 的距离，不超过 a 的点正好落在 −a 与 a 之间，并可取端点。"}],"answer":0},{"prompt":"解不等式 |x − 2| > 3。","options":[{"text":"(−1, 5)","reason":"这个区间内 x 到 2 的距离小于 3，例如 x = 2 的距离为零。"},{"text":"(−∞, −1] ∪ [5, +∞)","reason":"方向判断对了。x = −1 和 x = 5 的距离刚好是 3，不能计入严格大于 3 的解集。"},{"text":"(5, +∞)","reason":"向右走超过 3 个单位可以，向左走超过 3 个单位也可以，所以还缺 x \u003c −1 的一段。"},{"text":"(−∞, −1) ∪ (5, +∞)","reason":"绝对值大于 3 等价于 x − 2 \u003c −3 或 x − 2 > 3。两式分别得到 x \u003c −1 或 x > 5。"}],"answer":3},{"prompt":"x = 0 能满足 |x| \u003c −1。","options":[{"text":"正确","reason":"代入得到 0 \u003c −1，而数轴上 0 在 −1 的右边。"},{"text":"错误","reason":"当 x = 0 时 |x| = 0。绝对值的最小值就是 0，所以这个不等式没有实数解。"}],"answer":1},{"prompt":"解不等式 |3x + 2| \u003c 4。","options":[{"text":"(−4/3, 4/3)","reason":"不能只将边界除以 3。必须先从 3x + 2 中去掉常数项 +2，区间中心因此发生移动。"},{"text":"(−2, 2/3)","reason":"由 −4 \u003c 3x + 2 \u003c 4 得 −6 \u003c 3x \u003c 2，除以 3 得 −2 \u003c x \u003c 2/3。"},{"text":"[−2, 2/3]","reason":"在两个端点，绝对值都恰好是 4。原式严格小于 4，排除端点。"},{"text":"(−2/3, 2)","reason":"三边应同时减 2。这个区间的中心是 +2/3，而使 3x + 2 为零的中心是 −2/3。"}],"answer":1},{"prompt":"解不等式 |x − 1| ≥ |x + 3|。","options":[{"text":"x ≥ −1","reason":"这是离 1 更近的一侧。例如 x = 1 时，左右分别为 0 和 4，不满足原式。"},{"text":"x ≤ 1","reason":"比较的是离 1 和离 −3 的两段距离。等距的分界点在两点中点 −1。"},{"text":"x ≤ −1","reason":"两边非负，可平方比较。作差得 (x − 1)² − (x + 3)² = −8x − 8 ≥ 0，所以 x ≤ −1。"},{"text":"x \u003c −1","reason":"x = −1 到 1 和到 −3 的距离都是 2，等号允许该点加入。"}],"answer":2}]},{"id":"inequalities-amgm","section":"2.3","title":"平均值不等式的条件与取等","idea":"两个非负数的算术平均数至少与几何平均数一样大，这就是常用的基本不等式。题目问最值时，先用它找下界，再检查相等时需要的取值是否在题目的范围内。","rule":"a、b ≥ 0 时，(a + b)/2 ≥ √(ab)，等号当且仅当 a = b。若式子含 1/x，还要根据题意限制 x 的符号并避开零。","pitfall":"得到一个下界后，还要把相等条件代回原约束。能取到这个下界时，才能把它写成最小值。","example":{"prompt":"当 x > 0 时，求 x + 9/x 的最小值。","steps":["x、9/x 都是正数，乘积为定值 9。","由平均值不等式，x + 9/x ≥ 2√9 = 6。","取等要求 x = 9/x。由 x > 0 得 x = 3，此时确实取到 6，所以最小值为 6。"]},"questions":[{"prompt":"对非负实数 a、b，(a + b)/2 ≥ √(ab)，并且只有 a = b 时能取等号。","options":[{"text":"正确","reason":"(√a − √b)² ≥ 0，展开得 a + b ≥ 2√(ab)。平方等于零时恰有 √a = √b，也就是 a = b。"},{"text":"错误","reason":"就算有一个数等于零，平方证明仍成立。若 a = 0、b > 0，左边严格为正，右边为零。只有 a = b 才取等。"}],"answer":0},{"prompt":"正数 a、b 满足 ab = 16，a + b 的最小值是多少？","options":[{"text":"4","reason":"4 是 √(ab)，对应平均值的下界。题目要求两数之和，还要乘以 2。"},{"text":"16","reason":"16 是给定的乘积。取 a = b = 4 时，两数之和已经小于 16。"},{"text":"8","reason":"a + b ≥ 2√(ab) = 8。取 a = b = 4 满足积为 16，并使两数之和恰好为 8。"},{"text":"32","reason":"不能直接将乘积 16 乘以 2。平均值不等式中的下界是 2√(ab)。"}],"answer":2},{"prompt":"只要 ab ≥ 0，即使 a、b 都是负数，也有 (a + b)/2 ≥ √(ab)。","options":[{"text":"正确","reason":"取 a = −1、b = −4，乘积为正，但左边 −5/2 小于右边 2。"},{"text":"错误","reason":"a 和 b 都为负时，左边为负，右边为正。平均值不等式的条件要求 a、b 分别非负。"}],"answer":1},{"prompt":"对 x > 0，哪项给出 x + 4/x 的最小值及取到它的 x？","options":[{"text":"最小值 2，x = 1","reason":"x = 1 时值为 5。两个正项之积为 4，因此它们的和至少是 2√4 = 4。"},{"text":"最小值 4，x = 2","reason":"x + 4/x ≥ 2√4 = 4。等号要求 x = 4/x，即 x² = 4，结合 x > 0 得 x = 2。"},{"text":"最小值 4，x = 4","reason":"下界 4 算对了。x = 4 时两项分别为 4 与 1，无法取等。"},{"text":"最小值 2，x = 2","reason":"x = 2 时每一项都是 2，两项相加为 4。"}],"answer":1},{"prompt":"将条件改成 x > 1，关于 x + 1/x 的最小值，哪个说法成立？","options":[{"text":"最小值为 2，在 x = 1 时取得","reason":"x = 1 确实使和为 2，但条件严格要求 x > 1，不能使用这个取值。"},{"text":"最小值为 5/2，在 x = 2 时取得","reason":"x = 2 时确实为 5/2，但 x = 3/2 时得到 13/6，比 5/2 更小。"},{"text":"它可以无限接近 2，但没有最小值","reason":"由 x + 1/x − 2 = (x − 1)²/x 可知在 x > 1 时差严格为正。让 x 从右侧越来越接近 1，差会越来越接近零，所以取不到 2，也没有更大的最小值。"},{"text":"它没有任何下界","reason":"两项都为正且乘积为 1，因此它们的和始终大于或等于 2。"}],"answer":2}]},{"id":"inequalities-fixed-sum-product","section":"2.3","title":"定和、定积求最值","idea":"两项之和固定时，可以找乘积的最大值。两项乘积固定时，可以找和的最小值。遇到 2x、3y 这样的系数，先选出真正满足定和或定积的两项，再列取等条件。","rule":"a、b ≥ 0 且 a + b = S 时，ab ≤ S²/4。a、b > 0 且 ab = P 时，a + b ≥ 2√P。两式均在 a = b 时取等。","pitfall":"有系数时应对参与定和的两项取等。比如 x + 2y 固定，取等需要 x = 2y，随后还要把这些取值代回原约束。","example":{"prompt":"正数 x、y 满足 x + y = 10，求 xy 的最大值。","steps":["定值是两数的和，所求是积。由平均值不等式，√(xy) ≤ (x + y)/2。","代入 x + y = 10，得到 √(xy) ≤ 5。两边非负，可以平方得到 xy ≤ 25。","x = y = 5 满足原条件并能取等，因此最大值为 25。"]},"questions":[{"prompt":"若 x、y 为正数且 xy = 9，则 x + y 的最小值为 6。","options":[{"text":"正确","reason":"由 x + y ≥ 2√9 = 6，且 x = y = 3 满足 xy = 9，所以 6 可以取到。"},{"text":"错误","reason":"取 x = y = 3 时确实能得到 6。任何其他满足 xy = 9 的正数对都不能让和低于这一界。"}],"answer":0},{"prompt":"两个正数的积为 25，它们的和最小是多少？","options":[{"text":"5","reason":"5 对应和的一半的下界。所求是两数的和，应该乘以 2。"},{"text":"25","reason":"25 是积。取两个数都为 5，就能得到比 25 更小的和。"},{"text":"12.5","reason":"定积时应对 25 开平方后乘以 2。直接用积除以 2 得不到和的下界。"},{"text":"10","reason":"两数之和 ≥ 2√25 = 10，两个数各为 5 时符合积为 25，也能取到 10。"}],"answer":3},{"prompt":"正数 x、y 满足 x + y = 6 时，xy 的最小值是 9。","options":[{"text":"正确","reason":"x = 1、y = 5 也满足和为 6，乘积只有 5，因此 9 无法成为最小值。"},{"text":"错误","reason":"定和时，xy ≤ ((x + y)/2)² = 9。9 在 x = y = 3 时取到，它是上界也是最大值。"}],"answer":1},{"prompt":"一个长方形的周长为 24，面积的最大值是多少？","options":[{"text":"24","reason":"周长和面积是不同的量。取长、宽都为 6，面积就达到 36。"},{"text":"72","reason":"长与宽的和为 12，它们的平均数只有 6，乘积最多为 6²。"},{"text":"36","reason":"设长、宽为 x、y，则 2(x + y) = 24，从而 xy ≤ (12/2)² = 36。边长都为 6 时能取到。"},{"text":"144","reason":"周长 24 对应的长宽和为 12。求最大积时要先把 12 平分，而不能直接平方。"}],"answer":2},{"prompt":"已知正数 x、y 满足 x + 2y = 8，求 xy 的最大值。","options":[{"text":"8","reason":"将 x 和 2y 作为两项，得 x·2y ≤ (8/2)² = 16。所以 xy ≤ 8。取 x = 2y = 4，即 x = 4、y = 2 时取等。"},{"text":"16","reason":"16 是 x·2y 的最大值，求 xy 还要除以 2。"},{"text":"64/9","reason":"让 x = y = 8/3 可以算出这个值，但平均值不等式的取等条件是 x = 2y，因为定和的两项是 x、2y。"},{"text":"4","reason":"取 x = 4、y = 2，定和条件成为 4 + 2×2 = 8，乘积为 8。这组可行值足以排除最大值 4。"}],"answer":0}]},{"id":"inequalities-triangle-distance","section":"2.3","title":"三角不等式与距离","idea":"|x − a| 是数轴上 x 到 a 的距离。想一想从点 a 经过 x 再到 b 的路程，直走的距离是两个端点的间距，所以绕路不会更短。","rule":"对实数 a、b，有 |a + b| ≤ |a| + |b|，当且仅当 ab ≥ 0 时取等。对任意实数 x，|x − a| + |x − b| ≥ |a − b|，当 x 位于 a 与 b 之间或等于端点时取等。","pitfall":"在一串点上，经过中间点时可能取等。求最值后，还要给出所有能使等号成立的 x。","example":{"prompt":"求 |x − 1| + |x − 5| 的最小值及取到它的所有 x。","steps":["|x − 5| = |5 − x|，所以可对 x − 1 和 5 − x 使用三角不等式。","有 |x − 1| + |5 − x| ≥ |(x − 1) + (5 − x)| = 4。","当 1 ≤ x ≤ 5 时，两段距离正好拼成从 1 到 5 的距离。范围外会多走一段来回，因此最小值 4 在 [1, 5] 上取到。"]},"questions":[{"prompt":"对任意实数 a、b，都有 |a + b| ≤ |a| + |b|。","options":[{"text":"正确","reason":"两边都非负，可以比较平方。右边平方比左边平方多 2(|ab| − ab)，这个差非负，故原不等式成立。"},{"text":"错误","reason":"将 a、b 看成数轴上的两次有向移动，两步的长度之和至少等于起点到终点的距离。"}],"answer":0},{"prompt":"到数轴上的点 −1 的距离不超过 4 的实数 x，组成什么区间？","options":[{"text":"[−3, 5]","reason":"该区间中心是 1。题目给的中心是 −1。"},{"text":"(−5, 3)","reason":"“不超过”包含刚好相距 4 的情况，应该保留两个端点。"},{"text":"[−5, 3]","reason":"从中心 −1 向左、向右各走 4 个单位，边界分别是 −5 与 3，且两边界可取。"},{"text":"[−4, 4]","reason":"这个区间描述到 0 的距离不超过 4，需要把整个区间向左平移 1。"}],"answer":2},{"prompt":"任意两个实数 a、b 都有 |a + b| = |a| + |b|。","options":[{"text":"正确","reason":"取 a = 2、b = −1，左边为 1，右边为 3。两次移动方向相反时会抵消一部分距离。"},{"text":"错误","reason":"当 a、b 同号或其中之一为零时才取等。异号且都非零时，取绝对值前的相加会抵消部分长度。"}],"answer":1},{"prompt":"哪项给出了 |x + 2| + |x − 3| 的最小值及所有取等点？","options":[{"text":"最小值为 5，x ∈ [−2, 3]","reason":"这是 x 到 −2 与 3 的距离之和，至少等于两端点的距离 5。当 x 在两端点之间或等于端点时，两段距离之和正好为 5。"},{"text":"最小值为 0，x = −2 或 3","reason":"在这两个端点，一个距离是 0，另一个距离仍为 5。"},{"text":"最小值为 1，x = 0","reason":"当 x = 0 时两段距离分别是 2 和 3，它们相加为 5。"},{"text":"最小值为 5，只有 x = 1/2","reason":"中点确实能取到 5。区间内任一点都可以把总长 5 分成两段，所以取值不唯一。"}],"answer":0},{"prompt":"方程 |x − 2| + |x + 2| = 6 的解集是什么？","options":[{"text":"{3}","reason":"x = 3 可取。式子关于 0 对称，x = −3 得到同样的距离和，也必须算入。"},{"text":"[−3, 3]","reason":"要求距离和等于 6。比如 x = 0 时和只有 4，不能把整个区间算进去。"},{"text":"{−2, 2}","reason":"当 x 位于两个端点之一时，总距离等于端点之间的距离 4。"},{"text":"{−3, 3}","reason":"−2 ≤ x ≤ 2 时距离和为 4。x > 2 时距离和为 2x，解得 x = 3。x \u003c −2 时距离和为 −2x，解得 x = −3。"}],"answer":3}]},{"id":"inequalities-review","section":"章末复习","title":"等式与不等式章末复习","idea":"先明确变量在哪些范围内有意义，再判断每步变形能否反过来。求解集时找边界和各区间的符号。求最值时找合适的界，再确认在哪些位置取等。","rule":"解含分母的不等式要留下分母非零的约束。二次式可用因式分解判号，也可配方找最值。使用平均值不等式时先检查非负，再核对取等条件。","pitfall":"参数题中，“存在一个 x”与“对所有 x”要求不同。后一种情况可先找适用范围内的最值，特别注意严格不等式排除等号。","example":{"prompt":"设 (x − 1)(x − 4) ≤ 0，求 (x − 1)(4 − x) 的最大值。","steps":["两个零点为 1、4，且原式首项系数为正。两根之间原式非正，故 1 ≤ x ≤ 4。","此时 x − 1、4 − x 都非负，两项的和固定为 3。它们的积不超过 (3/2)² = 9/4。","取等要求 x − 1 = 4 − x，解得 x = 5/2，位于 [1, 4]，所以最大值为 9/4。"]},"questions":[{"prompt":"在 x > 0 的前提下，x² ≤ 4 与 x ≤ 2 同解。","options":[{"text":"正确","reason":"在 x > 0 的范围内，x + 2 > 0。由 x² − 4 = (x − 2)(x + 2)，左式非正等价于 x − 2 ≤ 0。"},{"text":"错误","reason":"x² ≤ 4 在全体实数中的解为 [−2, 2]。题中要求 x > 0，和该范围取交集后，确实等价于在 x > 0 下要求 x ≤ 2。"}],"answer":0},{"prompt":"解不等式 (x² − 4)/(x + 1) \u003c 0。","options":[{"text":"(−2, −1) ∪ (2, +∞)","reason":"这两段商反而为正。取 x = −3/2 时，分子和分母都负，所得商为正。"},{"text":"(−∞, −2) ∪ (−1, 2)","reason":"把分子分解为 (x − 2)(x + 2)，临界点是 −2、−1、2。四段从左到右的商符号依次为负、正、负、正。三个端点都不能取。"},{"text":"(−∞, −2] ∪ [−1, 2]","reason":"区间方向正确，但 −2、2 使分式等于零，−1 使分母等于零，三个点都应排除。"},{"text":"(−2, 2)","reason":"分子在该区间为负。但 −2 \u003c x \u003c −1 时分母也为负，商为正。此外 x \u003c −2 时有分子正、分母负的解。"}],"answer":1},{"prompt":"只要 ax² + bx + c 的判别式小于零，二次不等式 ax² + bx + c > 0 就无实数解。","options":[{"text":"正确","reason":"例如 x² + 1 的判别式是 −4，但 x² + 1 对每个实数都为正。"},{"text":"错误","reason":"判别式小于零表示二次式始终与 a 同号。a > 0 时解集是 ℝ，a \u003c 0 时解集才是空集。"}],"answer":1},{"prompt":"正数 x、y 满足 2x + y = 12，xy 的最大值是多少？","options":[{"text":"36","reason":"36 是 (2x)·y 的最大值。换成 xy 时应除以 2。"},{"text":"16","reason":"让 x = y = 4 可得到 16，但定和的两项为 2x、y，取等条件应写成 2x = y。"},{"text":"12","reason":"12 是 2x 与 y 的和。符合条件的 x = 3、y = 6 已能给出比 12 大的积。"},{"text":"18","reason":"有 (2x)·y ≤ ((2x + y)/2)² = 36，故 xy ≤ 18。令 2x = y = 6，则 x = 3、y = 6，条件成立且取等。"}],"answer":3},{"prompt":"要求 x² − 2(t + 1)x + 4 > 0 对所有实数 x 成立，实数 t 的范围是什么？","options":[{"text":"[−3, 1]","reason":"在 t = −3 或 t = 1 时，二次式在顶点为零，不满足严格大于零。"},{"text":"(−2, 2)","reason":"−2 与 2 是 t + 1 的边界，换成 t 时三边要各减 1。"},{"text":"(−3, 1)","reason":"配方得 (x − (t + 1))² + 4 − (t + 1)²。顶点处取到最小值，因此必须有 4 − (t + 1)² > 0，即 −2 \u003c t + 1 \u003c 2，得到 −3 \u003c t \u003c 1。"},{"text":"(−∞, −3) ∪ (1, +∞)","reason":"在两侧区间，|t + 1| > 2，顶点处的最小值 4 − (t + 1)² 为负。"}],"answer":2}]}]},{"id":"powers","title":"幂、指数与对数","symbol":"log","intro":"从几次相乘学到怎么开根，再反过来用对数寻找指数。","lessons":[{"id":"powers-integers","section":"3.1","title":"整数指数与运算","idea":"3⁴ 表示四个 3 相乘。底数不变时，指数每减 1，幂就除以一次底数。这样就能接着算出零指数和负指数的值。","rule":"当 a、b 非零，m、n 是整数时，a⁰ = 1，a⁻ⁿ = 1/aⁿ。\n同底相乘加指数，同底相除减指数：aᵐ·aⁿ = a^(m+n)，aᵐ÷aⁿ = a^(m−n)。\n幂的乘方是 (aᵐ)ⁿ = a^(mn)，积的乘方是 (ab)ⁿ = aⁿbⁿ。","pitfall":"负指数表示取倒数。读带负号的式子要看括号：(−2)² 的底数是 −2，−2² 是给 2² 的结果加负号。","example":{"prompt":"计算 3²·3⁻⁴。","steps":["两个幂的底数都是 3，可以把指数相加。","2 + (−4) = −2，所以 3²·3⁻⁴ = 3⁻²。","指数为负，取正指数幂的倒数，得到 3⁻² = 1/3² = 1/9。"]},"questions":[{"prompt":"任何实数的零次幂都等于 1，因此 0⁰ = 1。","options":[{"text":"正确","reason":"零次幂等于 1 的规则要求底数非零，不能把 0 代进去。"},{"text":"错误","reason":"a⁰ = 1 的前提是 a ≠ 0。教材在这里没有给 0⁰ 定义。"}],"answer":1},{"prompt":"(−3)⁻² 等于多少？","options":[{"text":"−1/9","reason":"在括号内的 −3 要先按偶数次幂计算，(−3)² = 9，所以倒数也是正数。"},{"text":"9","reason":"9 是 (−3)²，原题还有负指数，要取倒数。"},{"text":"1/9","reason":"(−3)² = 9，负指数使结果成为 9 的倒数。"},{"text":"−9","reason":"负号在底数括号内，偶次幂是正的；同时负指数还要求倒数。"}],"answer":2},{"prompt":"对任意非零实数 a，都有 (a³)² = a⁶。","options":[{"text":"正确","reason":"(a³)² = a³·a³ = a⁶，所以幂的乘方可以把两个指数相乘。"},{"text":"错误","reason":"3 和 2 分别表示每组因子的个数和组数，乘起来共有 6 个 a。"}],"answer":0},{"prompt":"计算 (5⁴ ÷ 5⁶)·5。","options":[{"text":"5","reason":"除法产生 4−6 = −2，最后再加 1，指数不会回到 1。"},{"text":"1/5","reason":"总指数是 4−6+1 = −1，得到 5⁻¹ = 1/5。"},{"text":"25","reason":"4−6 = −2，只算出指数差的绝对值会丢掉倒数信息。"},{"text":"−5","reason":"指数是 −1 意味着取倒数，底数 5 为正，结果仍为正。"}],"answer":1},{"prompt":"−2⁴ 和 (−2)⁴ 的值依次是什么？","options":[{"text":"16，16","reason":"前一个式子的负号在乘方外，2⁴ 算完后还要取相反数。"},{"text":"−16，−16","reason":"后一个式子的负号在括号内，四个负因子相乘得到正数。"},{"text":"16，−16","reason":"判断底数时要看括号，前一个是 2，后一个才是 −2。"},{"text":"−16，16","reason":"−2⁴ = −(2⁴) = −16；(−2) 的四次幂等于 16。"}],"answer":3}]},{"id":"powers-roots","section":"3.1","title":"奇次根和偶次根","idea":"开 n 次方是在问哪个数乘方后会得到指定结果。奇数次幂保留底数的正负，偶数次幂会把互为相反数的底数变成同一个结果。根号给出约定的一个值，求方程的根要考虑所有满足条件的值。","rule":"n 为大于 1 的整数。奇次方根唯一，偶数 n 时正数 a 有两个 n 次方根 ±ⁿ√a，根式 ⁿ√a 本身表示正根。负数没有实偶次方根，0 的 n 次方根为 0。\n先算 aⁿ 再开 n 次方，n 为奇数得到 a，n 为偶数得到 |a|。","pitfall":"根式值与方程解要分开。√49 是 7，而 x² = 49 的解有 7 和 −7。","example":{"prompt":"求 x⁴ = 625 的全部实数解，并给出 ⁴√625 的值。","steps":["5⁴ = 625，所以 5 是一个解。","偶数次幂使 (−5)⁴ 也等于 625。正数的四次幂随正底数增大而增大，除了 ±5 没有别的实数解。","根号 ⁴√625 按约定取正根，所以它等于 5。"]},"questions":[{"prompt":"任意负实数都有一个负的立方根。","options":[{"text":"正确","reason":"负数的立方仍为负，且立方在实数上严格递增，所以存在唯一的负立方根。"},{"text":"错误","reason":"不存在实根的限制发生在对负数开偶次方时。立方保留符号。"}],"answer":0},{"prompt":"³√(−216) 等于多少？","options":[{"text":"−6","reason":"(−6)³ = −216，奇次方根保留负号。"},{"text":"6","reason":"6³ = 216，符号与被开方数相反。"},{"text":"±6","reason":"两个相反数的三次幂不同，只有负的那个满足。"},{"text":"没有实数值","reason":"这是奇次根，负数也有实数值。"}],"answer":0},{"prompt":"√((−11)²) = −11。","options":[{"text":"正确","reason":"平方先得 121，平方根符号要求取非负的主值。"},{"text":"错误","reason":"√((−11)²) = √121 = 11。一般有 √(a²) = |a|。"}],"answer":1},{"prompt":"x⁶ = 64 的全部实数解是什么？","options":[{"text":"只有 2","reason":"2 的六次幂确实为 64，但 −2 的六次幂也是 64。"},{"text":"只有 −2","reason":"−2 满足方程，正数 2 也满足。"},{"text":"没有实数解","reason":"正数 64 可以取偶次方根，2⁶ = 64。"},{"text":"2 和 −2","reason":"六次为偶次，2 和 −2 的六次幂都为 64，且 |x| 只能为 2。"}],"answer":3},{"prompt":"若 x \u003c 4，√((x−4)²) 可化为什么？","options":[{"text":"x−4","reason":"此时 x−4 为负，平方根的值必须非负。"},{"text":"4−x","reason":"√((x−4)²) = |x−4|，而 x−4 \u003c 0，故等于 4−x。"},{"text":"x+4","reason":"平方根给出 x−4 的绝对值，括号内常数的符号不能单独改变。"},{"text":"−x−4","reason":"取 x−4 的相反数时，要分配负号得到 −x+4。"}],"answer":1}]},{"id":"powers-rational","section":"3.1","title":"分数指数与根式互化","idea":"分数指数把开根和乘方写进了同一个记号。分母告诉你开几次方，分子告诉你做几次幂。指数为负时，还要取倒数。","rule":"当 a > 0，m 是整数，n 是大于 1 的整数时，a^(m/n) = (ⁿ√a)ᵐ = ⁿ√(aᵐ)。例如 a^(−2/3) = 1/(³√a)²。","pitfall":"先读分子和分母的位置。a^(2/3) 对应三次根与二次幂。","example":{"prompt":"计算 64^(−2/3)。","steps":["分母是 3，先开立方根。因为 4³ = 64，所以 ³√64 = 4。","分子的绝对值是 2，对 4 平方得 16。","指数带负号，取 16 的倒数，所以原式是 1/16。"]},"questions":[{"prompt":"实数 a > 0 时，a^(2/5) 可以写成 ⁵√(a²)。","options":[{"text":"正确","reason":"分母 5 表示第五次根，分子 2 表示二次幂；这里两种计算顺序结果相同。"},{"text":"错误","reason":"正底数满足 a^(m/n) = ⁿ√(aᵐ)，可代入 m=2、n=5。"}],"answer":0},{"prompt":"81^(3/4) 等于多少？","options":[{"text":"3","reason":"3 是 81 的四次方根，还要对它做三次幂。"},{"text":"9","reason":"先得到 3 以后，应当乘三个 3。9 只算了两次幂。"},{"text":"1/27","reason":"这里指数是正的 3/4，无须取倒数。"},{"text":"27","reason":"81 的四次方根为 3，再做三次幂得到 3³ = 27。"}],"answer":3},{"prompt":"25^(3/2) 可以写成 ³√(25²)。","options":[{"text":"正确","reason":"这里交换了分子与分母的作用，会变成指数 2/3。"},{"text":"错误","reason":"3/2 对应开平方后做三次幂，25^(3/2) = 5³ = 125。"}],"answer":1},{"prompt":"对所有 a > 0，√a·³√a 恒等于哪个幂？","options":[{"text":"a^(1/6)","reason":"1/6 是两个指数的乘积。相同底数的两个幂相乘时，指数应相加。"},{"text":"a^(2/5)","reason":"分数相加需要先通分，不能把分子和分母分别相加。"},{"text":"a^(5/6)","reason":"√a = a^(1/2)，³√a = a^(1/3)，指数相加得到 3/6 + 2/6 = 5/6。"},{"text":"a^(1/5)","reason":"两个根式相乘不能把根指数 2 和 3 相加后再开根。"}],"answer":2},{"prompt":"计算 (16/81)^(−3/4)。","options":[{"text":"27/8","reason":"四次方根为 2/3，负三次幂等于 (3/2)³ = 27/8。"},{"text":"8/27","reason":"这是 (2/3)³，原题是负三次幂，还要再取倒数。"},{"text":"3/2","reason":"对四次方根取倒数后得到 3/2，但分子 3 还要求做三次幂。"},{"text":"81/16","reason":"这里只对底数取了倒数。指数还有 3/4，需要继续开根和乘方。"}],"answer":0}]},{"id":"powers-real","section":"3.1","title":"实数指数与幂的基本不等式","idea":"指数可以是整数、分数，也可以是 √2 一类无理数。对正底数，这些指数仍遵守同样的乘方规则。判断一个幂比 1 大还是小，可以从底数在哪一侧开始。","rule":"当 a,b > 0，s,t 为实数时，aˢ·aᵗ = a^(s+t)，(aˢ)ᵗ = a^(st)，(ab)ᵗ = aᵗbᵗ。当 a > 1 且 s > 0，aˢ > 1；当 0 \u003c a \u003c 1 且 s > 0，0 \u003c aˢ \u003c 1。","pitfall":"比较两个同底幂时，可作商比较指数差。指数差为正时，商比 1 大还是小取决于底数。","example":{"prompt":"比较 5^(√3) 与 5 的大小。","steps":["两个数都是正数，先用它们的商来比较。","5^(√3) ÷ 5 = 5^(√3−1)。因为 √3 > 1，所以新指数大于 0。","底数 5 > 1，依据幂的基本不等式，商大于 1，所以 5^(√3) > 5。"]},"questions":[{"prompt":"对任意 a > 0 和 s > 0，都有 aˢ > 1。","options":[{"text":"正确","reason":"这个结论还需要 a > 1。例如 a=1 时，aˢ 恒为 1。"},{"text":"错误","reason":"取 a=1/2、s=1，得到 aˢ=1/2。要保证结论通常要检查底数是否大于 1。"}],"answer":1},{"prompt":"计算 2^(√2)·2^(3−√2)。","options":[{"text":"2","reason":"相加后 √2 抵消，但常数 3 仍在指数上。"},{"text":"8","reason":"两个幂同底，指数相加得到 √2 + 3−√2 = 3，所以是 2³ = 8。"},{"text":"4","reason":"指数和是 3，只有指数和为 2 时结果才为 4。"},{"text":"16","reason":"16 是 2⁴。原式指数和没有额外的 1。"}],"answer":1},{"prompt":"a,b > 0 时，(ab)^(√2) = a^(√2)·b^(√2)。","options":[{"text":"正确","reason":"积的幂法则对正底数和任意实指数成立，√2 属于实数。"},{"text":"错误","reason":"积的幂法则在正底数下可推广到实指数，不局限于整数。"}],"answer":0},{"prompt":"(1/3)^(√5) 落在哪个范围内？","options":[{"text":"小于 0","reason":"正底数的实数次幂始终为正。"},{"text":"等于 1","reason":"底数小于 1、指数严格为正，因此值会小于 1。"},{"text":"大于 0 且小于 1","reason":"(1/3)^(√5) 是 3^(√5) 的倒数。后者大于 1，倒数就在 0 和 1 之间。"},{"text":"大于 1","reason":"√5 为正，但底数是 1/3。这个幂是大于 1 的数的倒数。"}],"answer":2},{"prompt":"设 R = 3^(√5) ÷ 3²。R 的范围是什么？","options":[{"text":"1 \u003c R \u003c 3","reason":"R=3^(√5−2)，指数为正，所以 R>1。3/R=3^(3−√5) 也大于 1，所以 R\u003c3。"},{"text":"0 \u003c R \u003c 1","reason":"√5 > 2，因此分子比分母大，商大于 1。"},{"text":"R = 1","reason":"√5 不等于 2，指数差大于 0。"},{"text":"R ≥ 3","reason":"√5 小于 3，因此指数差 √5−2 小于 1，商还不到 3。"}],"answer":0}]},{"id":"powers-log-definition","section":"3.2","title":"对数的定义与指对互化","idea":"知道底数和幂的结果，反过来问指数是多少，就是在算对数。比如 2³ = 8，意思也是以 2 为底、8 的对数是 3。互换写法时，底数固定，指数从幂的右上方移到对数式的等号另一边。","rule":"当 a > 0、a ≠ 1、N > 0 时，aˣ = N ⇔ log_a N = x。log_a 1 = 0，log_a a = 1。lg 以 10 为底，ln 以 e 为底。","pitfall":"合法的底数也可以在 0 与 1 之间，例如 1/5。真数必须为正；对数的值可以是负数。","example":{"prompt":"计算 log_(1/5)25。","steps":["底 1/5 为正且不等于 1，真数 25 为正，所以这个对数有意义。","令结果为 x，按定义就要解 (1/5)ˣ = 25。","25 = 5² = (1/5)⁻²，因此所求的指数为 −2。"]},"questions":[{"prompt":"因为 1⁰ = 1，所以 log₁ 1 是有定义的，且等于 0。","options":[{"text":"正确","reason":"1 的任意实数次幂都是 1，无法由结果 1 确定唯一指数。"},{"text":"错误","reason":"对数底数必须不等于 1。方程 1ˣ=1 有无限多个解，无法定义这个对数。"}],"answer":1},{"prompt":"与 4⁻³ = 1/64 等价的对数式是哪一个？","options":[{"text":"log₄(1/64) = 3","reason":"底与真数摆对了，但指数原本是 −3。"},{"text":"log₄(1/64) = −3","reason":"底数保留为 4，幂的结果 1/64 成为真数，原指数 −3 成为对数值。"},{"text":"log₄64 = −3","reason":"4⁻³ 的结果是 1/64，真数不能改成 64。"},{"text":"log₆₄4 = −3","reason":"对数底仍应是原来做乘方的底数 4。"}],"answer":1},{"prompt":"ln e = 1。","options":[{"text":"正确","reason":"ln 是以 e 为底的对数，e¹ = e，所以 ln e = 1。"},{"text":"错误","reason":"自然对数的底是 e。若把 ln 读成十进对数，就会错认底数。"}],"answer":0},{"prompt":"lg 0.001 等于多少？","options":[{"text":"−3","reason":"lg 的底是 10，而 0.001 = 10⁻³。"},{"text":"3","reason":"10³ = 1000；这里的真数比 1 小。"},{"text":"0.001","reason":"0.001 是真数。题目要求找使 10 的幂等于 0.001 的指数。"},{"text":"没有实数值","reason":"真数 0.001 严格大于 0。对数有定义，而且结果可以是负数。"}],"answer":0},{"prompt":"使 log₃(x−2) 有实数值的 x 的完整范围是什么？","options":[{"text":"x ≥ 2","reason":"x=2 使真数为 0，必须排除这个端点。"},{"text":"x > 0","reason":"真数是整个 x−2。例如 x=1 虽然为正，x−2 仍然是负数。"},{"text":"x ≠ 2","reason":"排除 0 还不够，负真数也不允许。"},{"text":"x > 2","reason":"底 3 合法，真数条件为 x−2>0，因此 x>2。"}],"answer":3}]},{"id":"powers-log-rules","section":"3.2","title":"对数的积商幂法则","idea":"对数问的是指数。两个同底幂相乘会把指数相加，所以同底对数能够把真数相乘改写成对数相加。除法和乘方也能用相似思路改写。","rule":"当 a > 0、a ≠ 1，M,N > 0 时，log_a(MN) = log_a M + log_a N，log_a(M/N) = log_a M − log_a N，log_a(Nᶜ) = c·log_a N（c 为实数）。","pitfall":"和、差不能拆进对数。合并对数前检查底相同，且每个原真数都大于 0。","example":{"prompt":"计算 log₂48 − log₂3。","steps":["两个对数的底都是 2，且真数都为正，可以合并。","同底对数相减对应真数相除，因此得到 log₂(48/3) = log₂16。","因为 2⁴ = 16，所以结果是 4。"]},"questions":[{"prompt":"当 a > 0、a ≠ 1，M,N > 0 时，log_a M + log_a N = log_a(MN)。","options":[{"text":"正确","reason":"令 M=aᵐ、N=aⁿ，就有 MN=a^(m+n)，所以真数相乘对应对数相加。"},{"text":"错误","reason":"底相同且两个真数都为正，已经满足对数积法则的条件。"}],"answer":0},{"prompt":"计算 log₃6 + log₃(9/2)。","options":[{"text":"1","reason":"两个真数应相乘，所得真数不是 3。"},{"text":"2","reason":"2 是 9 的以 3 为底的对数。这里要乘上另一个真数，积为 27。"},{"text":"3","reason":"6×(9/2)=27，因此合并后是 log₃27=3。"},{"text":"4","reason":"4 对应的真数是 3⁴=81，而此题真数相乘得到 27。"}],"answer":2},{"prompt":"log₅(2+3) = log₅2 + log₅3。","options":[{"text":"正确","reason":"右边能合成 log₅(2×3)，和左边的 log₅(2+3) 真数不同。"},{"text":"错误","reason":"左边是 log₅5，右边是 log₅6。只有真数的乘积能拆成对数之和。"}],"answer":1},{"prompt":"log₂(√32) 等于多少？","options":[{"text":"5","reason":"5 是 log₂32，根号还会把对应指数减半。"},{"text":"5/2","reason":"√32 = 32^(1/2)，所以 log₂(√32) = (1/2)log₂32 = 5/2。"},{"text":"2/5","reason":"应当把 5 乘以 1/2，开平方不会把原指数翻成倒数。"},{"text":"10","reason":"乘 2 对应对真数平方。平方根对应乘 1/2。"}],"answer":1},{"prompt":"计算 log₄12 − log₄3 + 2log₄2。","options":[{"text":"0","reason":"前两个对数相减得到 log₄4=1，后面还要加上另一个正数。"},{"text":"1","reason":"1 只是前两项的差。最后一项 2log₄2 也等于 1。"},{"text":"3","reason":"2log₄2 = log₄(2²)=1，不能把系数 2 直接当作对数值。"},{"text":"2","reason":"前两项合为 log₄4=1，最后一项也等于 log₄4=1，合计为 2。"}],"answer":3}]},{"id":"powers-log-base","section":"3.2","title":"换底、估算与简单应用","idea":"换底让不同底数的对数能放在一起算。先把原真数和原底数分别用同一个新底来取对数，再做除法。它也能把“翻了几次”或“相差几个数量级”的问题化成一个数。","rule":"当 a,b > 0，a,b 都不等于 1 且 N > 0 时，log_b N = (log_a N)/(log_a b)。用常用对数换底就是 lg N ÷ lg b。","pitfall":"分子对应原真数，分母对应原底数。求首次超过某个数量的整数次数时，要看题目是否允许刚好相等。","example":{"prompt":"计算 log₄7 · log₇16。","steps":["把两个对数都用 lg 换底，写成 (lg 7 / lg 4)·(lg 16 / lg 7)。","lg 7 非零，约去后得到 lg 16 / lg 4。","这个商是 log₄16。因为 4² = 16，所以原式等于 2。"]},"questions":[{"prompt":"用常用对数换底，log₈12 = lg 8 ÷ lg 12。","options":[{"text":"正确","reason":"换底时原真数 12 应在分子，原底 8 应在分母。"},{"text":"错误","reason":"正确顺序是 lg 12 ÷ lg 8。题目写出的商反而等于 log₁₂8。"}],"answer":1},{"prompt":"已知 lg 2 ≈ 0.3010，lg 5 ≈ 0.6990。log₂5 保留两位小数约为多少？","options":[{"text":"0.43","reason":"这近似于 0.3010 ÷ 0.6990，把真数和底数的次序倒过来了。"},{"text":"0.40","reason":"这近似于两个已知对数的差。换底应当做除法。"},{"text":"2.32","reason":"log₂5 = lg 5 ÷ lg 2 ≈ 0.6990 ÷ 0.3010 ≈ 2.32。"},{"text":"3.00","reason":"2³ = 8，而 5 在 2² 和 2³ 之间。用给定数值计算约为 2.32。"}],"answer":2},{"prompt":"log₃7 · log₇3 = 1。","options":[{"text":"正确","reason":"同时改成以 10 为底，乘积为 (lg 7/lg 3)·(lg 3/lg 7)，约分得到 1。"},{"text":"错误","reason":"这两个对数互为倒数，乘积是 1。"}],"answer":0},{"prompt":"游戏道具每完成一轮就翻倍。从 1 个开始，完成多少轮后恰好有 128 个？","options":[{"text":"6 轮","reason":"2⁶ = 64，只达到目标的一半。"},{"text":"7 轮","reason":"设轮数为 n，则 2ⁿ=128。因为 2⁷=128，所以 n=log₂128=7。"},{"text":"8 轮","reason":"2⁸ = 256，比题目要的数量多了一次翻倍。"},{"text":"64 轮","reason":"每轮乘 2。要问 2 的几次幂等于 128，不能用 128 直接除以 2。"}],"answer":1},{"prompt":"若声强级 S = 10 lg(I/I₀)，同一基准 I₀ 下，声强级增加 20 dB，声强 I 变为原来的几倍？","options":[{"text":"20 倍","reason":"20 是声强级的差，声强的倍数要通过指数式求出。"},{"text":"200 倍","reason":"应先用 20 除以公式系数 10，求得对数差为 2。"},{"text":"10 倍","reason":"增加 10 dB 才对应对数差 1 和声强 10 倍。"},{"text":"100 倍","reason":"相减得到 20 = 10 lg(I新/I旧)，所以 lg(I新/I旧)=2，声强比为 10²=100。"}],"answer":3}]},{"id":"powers-recap","section":"章末复习","title":"幂、指数与对数章末复习","idea":"先看题目中未知量处在底数、指数还是真数的位置，再决定计算方向。幂的题常可改成相同底数；遇到带未知数的对数，先写真数和底数的限制，最后再查候选解。","rule":"求对数式中的未知量：检查底数和真数条件 → 合并或指对互化 → 解所得方程 → 筛掉不满足原条件的解。","pitfall":"合并后的一个真数可能为正，但合并前的两个真数却都为负。验根要回到原式。","example":{"prompt":"求 log₂(x−1) + log₂(x−3) = 3 的解。","steps":["原式要求 x−1 > 0 和 x−3 > 0，合起来是 x > 3。","把两个对数合并并转成指数式，得到 (x−1)(x−3) = 2³ = 8。","整理为 (x−5)(x+1) = 0，候选解为 5、−1。只有 5 满足 x > 3，代回有 log₂4 + log₂2 = 3。"]},"questions":[{"prompt":"对任意非零实数 a，a⁻² > 0。","options":[{"text":"正确","reason":"a⁻² 是 a² 的倒数。平方严格为正，它的倒数也为正。"},{"text":"错误","reason":"指数上的负号表示倒数，不能据此判断结果是负数。"}],"answer":0},{"prompt":"计算 27^(2/3) · 3⁻¹。","options":[{"text":"3","reason":"27^(2/3) = (³√27)² = 9，乘以 3 的倒数，得到 3。"},{"text":"1","reason":"³√27 = 3 之后要再平方才能完成 2/3 次幂。"},{"text":"9","reason":"9 只是 27^(2/3)，后面还有因子 3⁻¹ = 1/3。"},{"text":"27","reason":"把 3⁻¹ 当成 3 会得到 27，负指数要求取倒数。"}],"answer":0},{"prompt":"log₃(x−1) + log₃(x−2) 与 log₃((x−1)(x−2)) 的定义域相同。","options":[{"text":"正确","reason":"两个负数相乘也为正，因此右式有定义时，左式的两个真数不一定分别为正。"},{"text":"错误","reason":"例如 x=0，右式的真数是 2，左式的两个真数却是 −1 和 −2。"}],"answer":1},{"prompt":"方程 log₂(x−1) = 4 的解是什么？","options":[{"text":"9","reason":"x=9 时真数为 8，log₂8=3。"},{"text":"15","reason":"由 x−1=16 求 x 时，等式两边应加 1。"},{"text":"16","reason":"16 是真数 x−1 的值，还需要求出 x。"},{"text":"17","reason":"指对互化后有 x−1=2⁴=16，因此 x=17，且真数为正。"}],"answer":3},{"prompt":"求 log₂(log₃ x) = 1 的实数解。","options":[{"text":"4","reason":"先转外层，得到 log₃ x = 2。求 x 时应改用内层底数 3。"},{"text":"9","reason":"外层给出 log₃ x=2¹=2，内层给出 x=3²=9。此时内层对数为正，外层有意义。"},{"text":"6","reason":"指数表示乘方。由 log₃ x=2 得到 x=3²，要把 3 乘两次。"},{"text":"27","reason":"x=27 时内层等于 3，外层是 log₂3，结果不等于 1。"}],"answer":1}]}]}]
+</script>
+<script>
+(function () {
+  "use strict";
+
+  const themes = {
+    sets: { color: "#20604b", tint: "#e5f2e9" },
+    inequalities: { color: "#804523", tint: "#f9ecdf" },
+    powers: { color: "#555193", tint: "#efedf9" },
+  };
+
+  const sections = {
+    "1.1": "集合初步",
+    "1.2": "常用逻辑用语",
+    "2.1": "等式与不等式的性质",
+    "2.2": "不等式的求解",
+    "2.3": "基本不等式及其应用",
+    "3.1": "幂与指数",
+    "3.2": "对数",
+    "章末复习": "章末复习",
+  };
+
+  const chapters = JSON.parse(document.querySelector("#course-data").textContent);
+  const byChapter = new Map();
+  const byLesson = new Map();
+  const byQuestion = new Map();
+  const lessons = [];
+  const optionLetters = "ABCD";
+
+  chapters.forEach((chapter, chapterIndex) => {
+    chapter.number = chapterIndex + 1;
+    byChapter.set(chapter.id, chapter);
+    for (const lesson of chapter.lessons) {
+      lesson.chapter = chapter;
+      lesson.index = lessons.length;
+      lessons.push(lesson);
+      byLesson.set(lesson.id, lesson);
+      lesson.questions.forEach((question, questionIndex) => {
+        question.id = `${lesson.id}:${questionIndex + 1}`;
+        question.lesson = lesson;
+        byQuestion.set(question.id, question);
+      });
+    }
+  });
+
+  const main = document.querySelector("#main");
+  const storageKey = "high-school-math-1-v1";
+  const activeKey = `${storageKey}-active`;
+  const reviewKey = "review";
+  let persistent = true;
+  let state = readState();
+  let view = restoreView();
+  let demoChoice = 0;
+
+  function record(value) {
+    return value !== null && typeof value === "object" && !Array.isArray(value);
+  }
+
+  function intBetween(value, low, high) {
+    return Number.isInteger(value) && value >= low && value <= high;
+  }
+
+  function validRound(round, questions) {
+    return record(round) && intBetween(round.cursor, 0, questions.length - 1) &&
+      Array.isArray(round.answers) && intBetween(round.answers.length, round.cursor, round.cursor + 1) &&
+      round.answers.every((choice, index) => intBetween(choice, 0, questions[index].options.length - 1));
+  }
+
+  function readState() {
+    const clean = { best: {}, wrong: {}, drafts: {}, review: null };
+    let saved;
+    try {
+      saved = localStorage.getItem(storageKey);
+    } catch {
+      persistent = false;
+      return clean;
+    }
+    try {
+      saved = JSON.parse(saved);
+    } catch {
+      return clean;
+    }
+    if (!record(saved)) return clean;
+    if (record(saved.best)) {
+      for (const [id, score] of Object.entries(saved.best)) {
+        const lesson = byLesson.get(id);
+        if (lesson && intBetween(score, 0, lesson.questions.length)) clean.best[id] = score;
+      }
+    }
+    if (record(saved.wrong)) {
+      for (const [id, flag] of Object.entries(saved.wrong)) {
+        if (flag === true && byQuestion.has(id)) clean.wrong[id] = true;
+      }
+    }
+    if (record(saved.drafts)) {
+      for (const [id, draft] of Object.entries(saved.drafts)) {
+        const lesson = byLesson.get(id);
+        if (!lesson || !validRound(draft, lesson.questions)) continue;
+        clean.drafts[id] = {
+          cursor: draft.cursor,
+          answers: draft.answers,
+          step: intBetween(draft.step, 0, lesson.example.steps.length) ? draft.step : 0,
+          practice: draft.practice === true || draft.answers.length > 0,
+          updated: Number.isFinite(draft.updated) ? draft.updated : 0,
+        };
+      }
+    }
+    const review = saved.review;
+    if (record(review) && Array.isArray(review.ids) && review.ids.length &&
+        new Set(review.ids).size === review.ids.length && review.ids.every(id => byQuestion.has(id)) &&
+        validRound(review, review.ids.map(id => byQuestion.get(id)))) {
+      clean.review = { ids: review.ids, cursor: review.cursor, answers: review.answers };
+    }
+    return clean;
+  }
+
+  function restoreView() {
+    try {
+      const stored = JSON.parse(sessionStorage.getItem(activeKey));
+      if (stored?.name === "lesson" && byLesson.has(stored.id)) {
+        if (stored.fromReview && state.review) {
+          const step = intBetween(stored.step, 0, byLesson.get(stored.id).example.steps.length) ? stored.step : 0;
+          return { name: "lesson", id: stored.id, fromReview: true, step };
+        }
+        if (Object.hasOwn(state.drafts, stored.id)) return { name: "lesson", id: stored.id };
+      }
+      if (stored?.name === "quiz") {
+        if (stored.id === reviewKey && state.review) return { name: "quiz", id: reviewKey };
+        if (Object.hasOwn(state.drafts, stored.id)) return { name: "quiz", id: stored.id };
+      }
+    } catch {
+      // The curriculum remains available when tab storage is unavailable.
+    }
+    return { name: "home" };
+  }
+
+  function stashView() {
+    try {
+      if (view.name === "lesson" || view.name === "quiz") {
+        const { name, id, fromReview, step } = view;
+        sessionStorage.setItem(activeKey, JSON.stringify({ name, id, fromReview, step }));
+      } else {
+        sessionStorage.removeItem(activeKey);
+      }
+    } catch {
+      // The current tab can continue without saving its screen.
+    }
+  }
+
+  function save() {
+    if (persistent) {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(state));
+      } catch {
+        persistent = false;
+      }
+    }
+    updateHeader();
+  }
+
+  function escape(value) {
+    const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+    return String(value).replace(/[&<>"']/g, character => entities[character]);
+  }
+
+  function rich(value) {
+    return escape(value)
+      .replace(/\^\(([^()<>\r\n]{1,28})\)/g, "<sup>$1</sup>")
+      .replace(/\^([−+-]?\d+|[a-zA-Z])/g, "<sup>$1</sup>")
+      .replace(/_\(([^()<>\r\n]{1,28})\)/g, "<sub>$1</sub>")
+      .replace(/_(\d+|[a-zA-Z])/g, "<sub>$1</sub>")
+      .replace(/\bdB\b|([ℕℤℚℝℂ])|[A-Z]+/g, (letters, numberSet) => letters === "dB" ? letters :
+        `<b class="math-cap${numberSet ? " number-set" : ""}">${letters}</b>`)
+      .replace(/\r?\n/g, "<br>");
+  }
+
+  function chapterStyle(chapter) {
+    const theme = themes[chapter.id];
+    return `--accent:${theme.color};--tint:${theme.tint}`;
+  }
+
+  function labelFor(lesson) {
+    return lesson.section === "章末复习" ? "章末复习" : `${lesson.section} ${sections[lesson.section]}`;
+  }
+
+  function button(label, action, config = {}) {
+    const { id = "", primary = false, arrow = false, disabled = false } = config;
+    return `<button class="btn${primary ? " primary" : ""}" type="button" data-action="${action}"${id ? ` data-id="${escape(id)}"` : ""}${disabled ? " disabled" : ""}>${escape(label)}${arrow ? '<span aria-hidden="true">→</span>' : ""}</button>`;
+  }
+
+  function back(label, action, id = "") {
+    return `<button class="quiet back" type="button" data-action="${action}" data-id="${escape(id)}"><span aria-hidden="true">←</span> ${escape(label)}</button>`;
+  }
+
+  function track(value, total, label) {
+    return `<span class="track" role="progressbar" aria-label="${escape(label)}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${value}"><span style="width:${value * 100 / total}%"></span></span>`;
+  }
+
+  function stars(score) {
+    const count = Math.max(0, (score ?? 0) - 2);
+    return `<span class="stars" role="img" aria-label="${count} 星"><b aria-hidden="true">${"★".repeat(count)}</b><span aria-hidden="true">${"☆".repeat(3 - count)}</span></span>`;
+  }
+
+  function completed(chapter) {
+    return chapter.lessons.filter(lesson => Object.hasOwn(state.best, lesson.id)).length;
+  }
+
+  function updateHeader() {
+    document.querySelector("#global-progress").textContent = `${Object.keys(state.best).length} / ${lessons.length}`;
+    document.querySelector("#review-badge").textContent = Object.keys(state.wrong).length;
+    document.querySelector("#storage-note").textContent = persistent ? "学习进度保存在当前浏览器" : "浏览器存储不可用，本次仍可继续学习";
+    for (const id of ["home", "review"]) {
+      const nav = document.querySelector(`#${id}-nav`);
+      if (view.name === id) nav.setAttribute("aria-current", "page");
+      else nav.removeAttribute("aria-current");
+    }
+  }
+
+  function recommendedLesson() {
+    const paused = Object.entries(state.drafts).sort((left, right) => right[1].updated - left[1].updated)[0];
+    if (paused) return { id: paused[0], label: "继续学习" };
+    const next = lessons.find(lesson => !Object.hasOwn(state.best, lesson.id));
+    if (!next) return { id: lessons[0].id, label: "重学第一课" };
+    return { id: next.id, label: next.index ? "继续学习" : "开始第一课" };
+  }
+
+  function renderHome() {
+    const target = recommendedLesson();
+    const cards = chapters.map(chapter => {
+      const done = completed(chapter);
+      return `<button class="chapter-card" style="${chapterStyle(chapter)}" type="button" data-action="chapter" data-id="${chapter.id}">
+        <span class="chapter-card-head"><span class="chapter-icon" aria-hidden="true">${escape(chapter.symbol)}</span><span class="small">第 ${chapter.number} 章</span></span>
+        <span class="chapter-name">${escape(chapter.title)}</span>
+        <span class="chapter-description">${escape(chapter.intro)}</span>
+        <span class="chapter-card-progress"><span>学习进度</span><b>${done} / ${chapter.lessons.length}</b></span>
+        ${track(done, chapter.lessons.length, "已完成课数")}
+      </button>`;
+    }).join("");
+    const lessonCount = lessons.filter(lesson => lesson.section !== "章末复习").length;
+    main.innerHTML = `<section class="hero" aria-labelledby="screen-title">
+      <div class="hero-copy">
+        <p class="book-line">沪教版 · 高中数学必修第一册</p>
+        <h1 id="screen-title" tabindex="-1">高中数学<span>先学，再练。</span></h1>
+        <p>每课先看白话讲解和例题，做完一题就看理由。</p>
+        <div class="actions">
+          ${button(target.label, "open-lesson", { id: target.id, primary: true, arrow: true })}
+          ${button("选章节 ↓", "jump")}
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="graph-grid"></div><div class="hero-rings"><span class="hero-ring-label">A ∩ B</span></div>
+        <div class="hero-note">2³ = 8　↔　log₂ 8 = 3</div>
+      </div>
+    </section>
+    <section aria-labelledby="course-index"><div class="section-head"><h2 id="course-index" tabindex="-1">课程目录</h2>
+      <p class="small">${lessonCount} 个知识点 · ${byQuestion.size} 道练习</p></div><div class="chapter-grid">${cards}</div>
+    </section>`;
+  }
+
+  function renderChapter(chapter) {
+    const done = completed(chapter);
+    const groupIds = new Set(chapter.lessons.map(lesson => lesson.section));
+    const content = Array.from(groupIds, id => {
+      const list = chapter.lessons.filter(lesson => lesson.section === id);
+      const recap = id === "章末复习";
+      const cards = list.map((lesson, index) => {
+        const score = state.best[lesson.id];
+        const draft = state.drafts[lesson.id];
+        const status = draft?.practice ? `练习做到第 ${draft.cursor + 1} 题` : draft ? "继续讲解" :
+          score === undefined ? "讲解 · 5 道练习" : `最高 ${score} / 5`;
+        return `<button class="lesson-card${recap ? " full" : ""}" type="button" data-action="open-lesson" data-id="${lesson.id}">
+          <span class="lesson-num" aria-hidden="true">${recap ? "◇" : String(index + 1).padStart(2, "0")}</span>
+          <span><span class="lesson-card-title">${escape(lesson.title)}</span><span class="lesson-card-state">${status}</span></span>
+          ${score === undefined ? '<span class="small" aria-hidden="true">→</span>' : stars(score)}
+        </button>`;
+      }).join("");
+      return `<section><div class="section-head"><h2>${recap ? "章末复习" : `${id} ${sections[id]}`}</h2></div><div class="lesson-grid">${cards}</div></section>`;
+    }).join("");
+    main.innerHTML = `<div style="${chapterStyle(chapter)}">
+      ${back("课程目录", "home")}
+      <section class="chapter-banner" aria-labelledby="screen-title">
+        <span class="chapter-icon" aria-hidden="true">${escape(chapter.symbol)}</span>
+        <div class="banner-copy"><p class="small">第 ${chapter.number} 章</p><h1 id="screen-title" tabindex="-1">${escape(chapter.title)}</h1>
+          <p class="small">${escape(chapter.intro)}</p></div>
+        <div class="banner-status"><p class="banner-progress"><span>已完成</span><b>${done} / ${chapter.lessons.length}</b></p>
+          ${track(done, chapter.lessons.length, "本章学习进度")}</div>
+      </section>${content}
+    </div>`;
+  }
+
+  function sectionNavigation(lesson) {
+    const sameSection = lesson.chapter.lessons.filter(item => item.section === lesson.section);
+    if (sameSection.length < 2) return "";
+    return `<aside class="side-panel study-side"><h2>本节知识点</h2><nav class="side-links" aria-label="本节知识点">
+      ${sameSection.map(item => `<button class="side-link" type="button" data-action="open-lesson" data-id="${item.id}"${item === lesson ? ' aria-current="true"' : ""}>${escape(item.title)}</button>`).join("")}
+    </nav></aside>`;
+  }
+
+  function renderExample(lesson, revealed) {
+    const count = lesson.example.steps.length;
+    document.querySelector("#example-steps").innerHTML = lesson.example.steps.slice(0, revealed).map((step, index) =>
+      `<li><span class="step-number" aria-hidden="true">${index + 1}</span><span>${rich(step)}</span></li>`).join("");
+    const revealButton = document.querySelector('[data-action="example-next"]');
+    revealButton.textContent = revealed === count ? "例题已展开" : revealed ? "看下一步" : "看第一步";
+    revealButton.disabled = revealed === count;
+    document.querySelector("#step-count").textContent = `${revealed} / ${count} 步`;
+  }
+
+  const demos = {
+    "sets-operations": {
+      title: "点一下，看看哪些数被选中",
+      prompt: "全集 U = {1, 2, 3, 4}，A = {1, 2}，B = {2, 3}。",
+      buttons: ["A ∩ B", "A ∪ B", "A 的补集"],
+      cells: ["1\n只在 A", "2\n在 A 和 B", "3\n只在 B", "4\n都不在"],
+      frames: [
+        { active: [1], result: "A ∩ B = {2}，两个集合都要有它。" },
+        { active: [0, 1, 2], result: "A ∪ B = {1, 2, 3}，至少在一个集合里。" },
+        { active: [2, 3], result: "A 在 U 中的补集是 {3, 4}，从全集里去掉 A。" },
+      ],
+      style: "venn",
+    },
+    "inequalities-quadratic-sign": {
+      title: "从每段挑一个数试符号",
+      prompt: "两个根 1 和 3 把数轴分成三段。点一段，检查 (x − 1)(x − 3)。",
+      buttons: ["x < 1", "1 < x < 3", "x > 3"],
+      cells: ["(−∞, 1)　+", "(1, 3)　−", "(3, +∞)　+"],
+      frames: [
+        { active: [0], result: "取 x = 0，两因式都负，乘积是正。" },
+        { active: [1], result: "取 x = 2，两因式一正一负，乘积是负。" },
+        { active: [2], result: "取 x = 4，两因式都正，乘积是正。" },
+      ],
+      style: "signs",
+    },
+    "powers-log-definition": {
+      title: "把同一个等式换一种读法",
+      prompt: "观察 5、−2 和 1/25 在两种写法中的位置。",
+      buttons: ["指数式", "对数式"],
+      frames: [
+        { equation: "5⁻² = 1/25", result: "已知底数和指数，求幂的值。" },
+        { equation: "log₅(1/25) = −2", result: "已知底数和幂的值，反过来问指数。" },
+      ],
+    },
+  };
+
+  function demoMarkup(demo) {
+    if (!demo) return "";
+    return `<section class="demo"><h3>${escape(demo.title)}</h3><p class="small">${rich(demo.prompt)}</p>
+      <div class="demo-choices">${demo.buttons.map((label, index) =>
+        `<button class="demo-choice" type="button" aria-pressed="false" data-action="demo" data-id="${index}">${rich(label)}</button>`).join("")}</div>
+      <div id="demo-media"></div><p id="demo-result" class="demo-result" aria-live="polite"></p></section>`;
+  }
+
+  function updateDemo(demo) {
+    const frame = demo.frames[demoChoice];
+    document.querySelectorAll('[data-action="demo"]').forEach((control, index) =>
+      control.setAttribute("aria-pressed", String(index === demoChoice)));
+    const media = document.querySelector("#demo-media");
+    media.innerHTML = demo.cells ? `<div class="${demo.style}" aria-hidden="true">${demo.cells.map((label, index) =>
+      `<span class="${frame.active.includes(index) ? "on" : ""}">${rich(label)}</span>`).join("")}</div>` :
+      `<p class="log-flip">${rich(frame.equation)}</p>`;
+    document.querySelector("#demo-result").innerHTML = rich(frame.result);
+  }
+
+  function renderLesson(lesson) {
+    const chapter = lesson.chapter;
+    const draft = state.drafts[lesson.id];
+    const revealed = view.fromReview ? view.step : draft.step;
+    const practiceLabel = view.fromReview ? "返回错题订正" : draft.practice ? `回到第 ${draft.cursor + 1} 题` : "开始练习";
+    const demo = demos[lesson.id];
+    main.innerHTML = `<div style="${chapterStyle(chapter)}">
+      ${view.fromReview ? back("返回错题订正", "start-review") : back(chapter.title, "chapter", chapter.id)}
+      <div class="study-layout lesson-layout">
+        <article class="panel" aria-labelledby="screen-title">
+          <p class="small">${escape(labelFor(lesson))} · 讲解</p>
+          <h1 class="study-title" id="screen-title" tabindex="-1">${escape(lesson.title)}</h1>
+          <p class="study-text">${rich(lesson.idea)}</p>
+          <section class="rule"><h2>怎么写，什么时候能用</h2><p class="formula">${rich(lesson.rule)}</p></section>
+          <p class="notice"><strong>容易弄混的地方</strong>${rich(lesson.pitfall)}</p>
+          ${demoMarkup(demo)}
+          <section class="example-heading">
+            <h2>跟着做一道例题</h2>
+            <p class="example-prompt">${rich(lesson.example.prompt)}</p>
+            <ol class="steps" id="example-steps" aria-live="polite"></ol>
+            <div class="example-controls">${button("看第一步", "example-next")}<span class="small" id="step-count"></span></div>
+          </section>
+          <div class="actions practice-actions">${button(practiceLabel, view.fromReview ? "start-review" : "practice", { id: lesson.id, primary: true, arrow: true })}</div>
+        </article>
+        ${sectionNavigation(lesson)}
+      </div>
+    </div>`;
+    renderExample(lesson, revealed);
+    if (demo) updateDemo(demo);
+  }
+
+  function quizContext(id) {
+    if (id === reviewKey) {
+      return { round: state.review, questions: state.review.ids.map(questionId => byQuestion.get(questionId)) };
+    }
+    return { round: state.drafts[id], questions: byLesson.get(id).questions };
+  }
+
+  function renderFeedback(question, choice) {
+    if (choice === undefined) return "";
+    const isCorrect = choice === question.answer;
+    const selected = question.options[choice];
+    const answer = question.options[question.answer];
+    return `<section class="feedback${isCorrect ? "" : " miss"}" id="feedback" tabindex="-1" aria-labelledby="feedback-title">
+      <h2 id="feedback-title">${isCorrect ? "答对了" : "答错了"}</h2>
+      ${isCorrect ? `<p id="selected-reason">${rich(selected.reason)}</p>` : `
+        <h3>你选的 ${optionLetters[choice]} 为什么不对</h3><p id="selected-reason">${rich(selected.reason)}</p>
+        <div class="feedback-solution"><h3>正确答案 ${optionLetters[question.answer]} · ${rich(answer.text)}</h3>
+        <p id="correct-reason">${rich(answer.reason)}</p></div>`}
+    </section>`;
+  }
+
+  function renderQuiz(id) {
+    const { round, questions } = quizContext(id);
+    const question = questions[round.cursor];
+    const lesson = question.lesson;
+    const chapter = lesson.chapter;
+    const reviewing = id === reviewKey;
+    const chosen = round.answers[round.cursor];
+    const answered = chosen !== undefined;
+    const binary = question.options.length === 2;
+    const options = question.options.map((option, index) => {
+      const isAnswer = answered && index === question.answer;
+      const isWrongPick = answered && index === chosen && !isAnswer;
+      const marker = isAnswer ? "正确答案" : isWrongPick ? "你的选项" : "";
+      return `<button class="option${isAnswer ? " correct" : ""}${isWrongPick ? " incorrect" : ""}" type="button"
+        data-action="answer" data-id="${index}"${answered ? " disabled" : ""}>
+        <span class="option-key" aria-hidden="true">${optionLetters[index]}</span><span class="answer-text">${rich(option.text)}</span>
+        ${marker ? `<span class="option-mark">${marker}</span>` : ""}
+      </button>`;
+    }).join("");
+    main.innerHTML = `<div style="${chapterStyle(chapter)}">
+      ${reviewing ? back("错题本", "review") : back("回看讲解", "lookback", lesson.id)}
+      <div class="${reviewing ? "study-layout" : "quiz-focus"}">
+        <section class="panel question-panel" aria-labelledby="screen-title">
+          <div class="quiz-top"><div><p class="small">${reviewing ? escape(chapter.title) : escape(labelFor(lesson))}</p>
+            <h1 id="screen-title" tabindex="-1">${reviewing ? "错题订正" : escape(lesson.title)}</h1></div>
+            <span class="counter" id="quiz-count" aria-label="第 ${round.cursor + 1} 题，共 ${questions.length} 题">${round.cursor + 1} / ${questions.length}</span>
+          </div>
+          ${track(round.answers.length, questions.length, "本轮答题进度")}
+          <p class="kind">${binary ? "判断题" : "单选题"}</p>
+          <h2 class="prompt" id="question-prompt" tabindex="-1">${rich(question.prompt)}</h2>
+          <div class="options${binary ? " binary" : ""}" role="group" aria-labelledby="question-prompt">${options}</div>
+          ${answered ? `${renderFeedback(question, chosen)}
+            <div class="quiz-next">${button(round.cursor + 1 === questions.length ? "查看小结" : "下一题", "advance", { primary: true, arrow: true })}</div>` :
+            `<p class="small key-note">也可按 ${binary ? "1–2" : "1–4"} 选择答案</p>`}
+        </section>
+        ${reviewing ? `<aside class="side-panel"><h2>这题对应的知识点</h2><p>${escape(lesson.title)}</p>
+          ${button("回看讲解", "lookback", { id: lesson.id })}</aside>` : ""}
+      </div>
+    </div>`;
+  }
+
+  function wrongIds() {
+    return Array.from(byQuestion.keys()).filter(id => state.wrong[id]);
+  }
+
+  function renderReview() {
+    const ids = wrongIds();
+    const list = ids.map(id => {
+      const question = byQuestion.get(id);
+      return `<li><span class="small">${escape(question.lesson.chapter.title)} · ${escape(question.lesson.title)}</span>${rich(question.prompt)}</li>`;
+    }).join("");
+    main.innerHTML = `${back("课程目录", "home")}
+      <section class="panel result-panel" aria-labelledby="screen-title">
+        <h1 class="study-title" id="screen-title" tabindex="-1">错题本</h1>
+        <p>${ids.length ? `${ids.length} 道待订正。重新答对后，这道题会从错题本移出。` : "现在没有待订正的错题。"}</p>
+        <div class="actions">${state.review || ids.length ?
+          button(state.review ? "继续订正" : "开始订正", "start-review", { primary: true, arrow: true }) :
+          button("回到课程目录", "home", { primary: true })}</div>
+        ${ids.length ? `<ul class="review-list">${list}</ul>` : ""}
+      </section>`;
+  }
+
+  function renderResult() {
+    const { id, score, total, missed } = view;
+    const lesson = byLesson.get(id);
+    if (!lesson) {
+      main.innerHTML = `${back("错题本", "review")}
+        <section class="panel result-panel" aria-labelledby="screen-title">
+          <h1 class="study-title" id="screen-title" tabindex="-1">订正小结</h1>
+          <p>本轮答对 <b class="result-stat">${score} / ${total}</b> 题，错题本还有 <b class="result-stat">${wrongIds().length}</b> 道。</p>
+          <div class="actions">${button("回到错题本", "review", { primary: true })}${button("课程目录", "home")}</div>
+        </section>`;
+      return;
+    }
+    const next = lessons[lesson.index + 1];
+    const rows = missed.map(question => `<li>${rich(question.prompt)}</li>`).join("");
+    main.innerHTML = `<div style="${chapterStyle(lesson.chapter)}">${back(lesson.chapter.title, "chapter", lesson.chapter.id)}
+      <section class="panel result-panel" aria-labelledby="screen-title">
+        <p class="small">${escape(lesson.title)}</p><h1 class="study-title" id="screen-title" tabindex="-1">练习小结</h1>${stars(score)}
+        <p>本轮答对 <b class="result-stat">${score} / ${total}</b> 题，最高 ${state.best[id] ?? score} / ${total}。</p>
+        <p class="small">答对 3、4、5 题分别得 1、2、3 星。</p>
+        <div class="actions">${next ? button("学下一课", "open-lesson", { id: next.id, primary: true, arrow: true }) :
+          button("返回课程目录", "home", { primary: true })}
+          ${button("重学这一课", "lookback", { id })}
+          ${missed.length ? button("查看错题本", "review") : ""}</div>
+        ${missed.length ? `<div class="section-head"><h2>本轮错题</h2></div><ul class="review-list">${rows}</ul>` : ""}
+      </section></div>`;
+  }
+
+  function render() {
+    if (view.name === "lesson") renderLesson(byLesson.get(view.id));
+    else if (view.name === "quiz") renderQuiz(view.id);
+    else if (view.name === "chapter") renderChapter(byChapter.get(view.id));
+    else if (view.name === "review") renderReview();
+    else if (view.name === "result") renderResult();
+    else renderHome();
+    updateHeader();
+  }
+
+  function focus(selector) {
+    document.querySelector(selector)?.focus({ preventScroll: true });
+  }
+
+  function navigate(next) {
+    view = next;
+    demoChoice = 0;
+    stashView();
+    render();
+    window.scrollTo(0, 0);
+    focus("#screen-title");
+  }
+
+  function openLesson(id, alwaysTeach = false) {
+    if (!byLesson.has(id)) return;
+    const draft = state.drafts[id] ??= { cursor: 0, answers: [], practice: false, step: 0, updated: 0 };
+    draft.updated = Date.now();
+    save();
+    navigate({ name: draft.practice && !alwaysTeach ? "quiz" : "lesson", id });
+  }
+
+  function revealStep() {
+    if (view.name !== "lesson") return;
+    const lesson = byLesson.get(view.id);
+    const study = view.fromReview ? view : state.drafts[lesson.id];
+    if (study.step >= lesson.example.steps.length) return;
+    study.step++;
+    if (view.fromReview) {
+      stashView();
+    } else {
+      study.updated = Date.now();
+      save();
+    }
+    renderExample(lesson, study.step);
+    if (study.step === lesson.example.steps.length) {
+      const finalStep = document.querySelector("#example-steps li:last-child");
+      finalStep.tabIndex = -1;
+      finalStep.focus({ preventScroll: true });
+    }
+  }
+
+  function beginPractice(id) {
+    const draft = state.drafts[id];
+    if (!draft) return;
+    draft.practice = true;
+    draft.updated = Date.now();
+    save();
+    navigate({ name: "quiz", id });
+  }
+
+  function beginReview() {
+    const ids = wrongIds();
+    if (!state.review && !ids.length) return;
+    if (!state.review) {
+      state.review = { ids, cursor: 0, answers: [] };
+      save();
+    }
+    navigate({ name: "quiz", id: reviewKey });
+  }
+
+  function choose(choice) {
+    if (view.name !== "quiz") return;
+    const { round, questions } = quizContext(view.id);
+    const question = questions[round.cursor];
+    if (round.answers.length > round.cursor || !intBetween(choice, 0, question.options.length - 1)) return;
+    round.answers.push(choice);
+    if (view.id !== reviewKey) round.updated = Date.now();
+    if (choice === question.answer) delete state.wrong[question.id];
+    else state.wrong[question.id] = true;
+    save();
+    renderQuiz(view.id);
+    focus("#feedback");
+    document.querySelector("#feedback").scrollIntoView({ block: "nearest" });
+  }
+
+  function advance() {
+    if (view.name !== "quiz") return;
+    const id = view.id;
+    const { round, questions } = quizContext(id);
+    if (round.answers.length !== round.cursor + 1) return;
+    if (round.cursor + 1 < questions.length) {
+      round.cursor++;
+      if (id !== reviewKey) round.updated = Date.now();
+      save();
+      renderQuiz(id);
+      window.scrollTo(0, 0);
+      focus("#question-prompt");
+      return;
+    }
+    const missed = questions.filter((question, index) => question.answer !== round.answers[index]);
+    const total = questions.length;
+    const score = total - missed.length;
+    if (id === reviewKey) state.review = null;
+    else {
+      state.best[id] = Math.max(state.best[id] ?? 0, score);
+      delete state.drafts[id];
+    }
+    save();
+    navigate({ name: "result", id, score, total, missed });
+  }
+
+  document.addEventListener("click", event => {
+    const control = event.target.closest("button[data-action]");
+    if (!control || control.disabled) return;
+    const { action, id } = control.dataset;
+    switch (action) {
+      case "home":
+      case "review":
+        navigate({ name: action });
+        break;
+      case "chapter":
+        if (byChapter.has(id)) navigate({ name: "chapter", id });
+        break;
+      case "jump":
+        document.querySelector("#course-index")?.focus();
+        break;
+      case "open-lesson":
+        openLesson(id);
+        break;
+      case "lookback":
+        if (view.name === "quiz" && view.id === reviewKey) {
+          navigate({ name: "lesson", id, fromReview: true, step: 0 });
+        } else {
+          openLesson(id, true);
+        }
+        break;
+      case "example-next":
+        revealStep();
+        break;
+      case "demo":
+        if (view.name === "lesson" && demos[view.id]) {
+          demoChoice = Number(id);
+          updateDemo(demos[view.id]);
+        }
+        break;
+      case "practice":
+        beginPractice(id);
+        break;
+      case "answer":
+        choose(Number(id));
+        break;
+      case "advance":
+        advance();
+        break;
+      case "start-review":
+        beginReview();
+        break;
+    }
+  });
+
+  document.addEventListener("keydown", event => {
+    if (view.name === "quiz" && event.target.closest?.(".question-panel") && !event.repeat &&
+        !event.altKey && !event.ctrlKey && !event.metaKey && /^[1-4]$/.test(event.key)) {
+      choose(Number(event.key) - 1);
+    }
+  });
+
+  window.addEventListener("storage", event => {
+    if (!persistent || (event.key !== storageKey && event.key !== null)) return;
+    const latest = readState();
+    if (!persistent) return;
+    const previousRound = view.id === reviewKey ? state.review : state.drafts[view.id];
+    const nextRound = view.id === reviewKey ? latest.review : latest.drafts[view.id];
+    state = latest;
+    if (view.fromReview && !state.review) {
+      navigate({ name: "review" });
+      return;
+    }
+    if ((view.name === "quiz" || view.name === "lesson") && !view.fromReview) {
+      if (!nextRound) {
+        const lesson = byLesson.get(view.id);
+        navigate(lesson ? { name: "chapter", id: lesson.chapter.id } : { name: "review" });
+        return;
+      }
+      if (JSON.stringify(previousRound) === JSON.stringify(nextRound)) {
+        updateHeader();
+        return;
+      }
+    }
+    render();
+  });
+
+  render();
+  if (view.name === "quiz") focus("#question-prompt");
+})();
+</script>
+</body>
+</html>
